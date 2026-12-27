@@ -2,7 +2,7 @@
 
 **Haibo Lu · Shanghai Institute of Technology** · 27 December 2026
 
-[**Read the article (PDF, 37 pages)**](Front-selection-illustrated.pdf) · [LaTeX source](paper/main.tex) · [Expanded reading source](reading/reading-copy.tex) · [Reproducibility archive](artifacts/front-selection-reproducibility.zip) · [Checksums](SHA256SUMS)
+[**Read the article (PDF, 37 pages)**](Front-selection-illustrated.pdf) · [LaTeX source](paper/main.tex) · [Expanded reading source](reading/reading-copy.tex) · [Reproducibility archive](artifacts/front-selection-reproducibility.zip) · [Checksums](SHA256SUMS) · [Zenodo archive (DOI: 10.5281/zenodo.25675919)](https://doi.org/10.5281/zenodo.25675919)
 
 **Main result.** A slowly varying invasion front can travel by a frozen nonlinear wave or by growth ahead of it. A constrained variational law selects its limiting position, instantaneous speed, and local profile. In the ramped Nagumo equation a step front leaves the continued pushed wave at slow time $s=1$, not at the frozen transition $s=1/2$.
 
