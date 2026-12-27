@@ -1,0 +1,377 @@
+\section{Departure from a continued pushed wave}\label{sec:paths}
+
+When a pushed branch meets the linear spreading speed, the
+least speed alone no longer specifies how to continue the
+branch. There are waves at every speed above the minimum.
+We specify the continuation by its spatial exponent and compare
+its integrated speed with the variational position.
+
+Let $b>0$ be continuous. Suppose a wave of right exponent
+$b(s)$ exists at speed $c_b(s)=b(s)+a(s)/b(s)$, and
+\begin{equation}\label{eq:branch}
+ c_*=\begin{cases}
+ c_b,&a\le b^2,\\
+ 2\sqrt a,&a>b^2 .
+ \end{cases}
+ \qquad C(s)=\int_0^s c_b(v)\dd v .
+\end{equation}
+By right exponent we mean the limit of $-W'/W$ at $+\infty$.
+Assume the hypotheses of Theorem~\ref{thm:selection} and
+$Z=X$. For $a(0)<b(0)^2$ define the
+departure time on the given slow interval by
+\[
+ \sd=\inf\{s>0:X(s)\ne C(s)\},\qquad \inf\varnothing=\infty .
+\]
+At a finite departure $X(\sd)=C(\sd)$ by continuity.
+When $0<\sd<S$, the velocity is continuous there if the
+one-sided derivatives of $X$ agree, and jumps upwards otherwise.
+On an open interval of equality, \eqref{eq:vel} gives this
+branch as the limiting local wave with speed $c_b$.
+The comparison of scaled positions gives no bound on the
+phase in physical space.
+
+Starting with the frozen wave at time zero gives a fixed
+trace of rate $b(0)$, by integration of its logarithmic
+derivative and the unit-interval bounds of Section~\ref{sec:law}.
+Its scaled position tends to $W_{b(0)}$ by
+Theorem~\ref{thm:selection}. Exact translation requires a
+separate check. Indeed if $W(s,z)=W_{s,c_b(s)}(z)$ is
+differentiable in $s$, then for
+$v(t,x)=W(t/T,x-TC(t/T))$,
+\[
+ v_t-v_{xx}-f(t/T,v)=T^{-1}W_s(t/T,x-TC(t/T))
+\]
+by \eqref{eq:tw}. Unless stated otherwise we use the step
+position $X=W_\infty$ in this section.
+
+\subsection{A constant exponent and nonmonotone growth}
+When $b$ is constant, the accumulated excess of growth above
+$b^2$ decides whether the front still follows the branch.
+It is the largest past excess that matters. Set
+\[
+ D_b(s)=A(s)-b^2s,\qquad M(s)=\max_{0\le v\le s}D_b(v).
+\]
+
+\begin{theorem}\label{thm:record}
+Under \eqref{eq:branch} with constant $b$, for every $s>0$
+in the time range,
+\begin{equation}\label{eq:deficit}
+ C(s)-W_\infty(s)\ge
+ \frac{M(s)^2}{b(b+\sqrt{\max a})^2s},\qquad
+ W_\infty(s)=C(s)\ \Longleftrightarrow\ M(s)=0.
+\end{equation}
+With cost $H(\ell)=b\ell$, $W_b=C$ throughout.
+\end{theorem}
+
+\begin{proof}
+The loss relative to $C$ on a wave interval is the integral
+of $(\sqrt a-b)_+^2/b$. On an ordinary linear segment of
+length $l$ it is $l(\lambda-b)^2/b$. Define $j=(D_b')_+$
+on each wave interval and $j=(\Delta D_b)_+/l$ on each linear
+one. In the second case $D_b$ stays below its chord by
+\eqref{eq:prefix}, and $\Delta D_b=l(\lambda^2-b^2)$. Hence
+\[
+ M(s)\le\int_0^s j\dd v,\qquad
+ C(s)-\text{total displacement}\ \ge\
+ \frac{\int_0^s j^2\dd v}{b(b+\sqrt{\max a})^2}.
+\]
+Cauchy--Schwarz and the supremum over partitions give the bound.
+
+Suppose $M(s)=0$. For $\eta>0$, a positive maximum of
+$C(v)-W_\infty(v)-\eta v$ on $[0,s]$ cannot occur where
+$a(v)\le b^2$. Indeed the increment of $C-W_\infty$ over
+$[v-l,v]$ is at most $\int_{v-l}^v(c_b-c_*)=o(l)$.
+Where $a(v)>b^2$, $D_b$ increases near $v$ and
+$D_b(v)\le D_b(0)$. There is a last $r<v$ with
+$D_b(r)=D_b(v)$, and $D_b$ stays below this value on
+$(r,v)$. The chord from $r$ to $v$ with $\lambda=b$ is
+therefore admissible with zero loss. This again excludes a
+positive maximum. Let $\eta\downarrow0$.
+
+For cost $b\ell$ the initial segment has the same loss
+$l(\lambda-b)^2/b$, since $b\ell=A(l)-l\lambda^2$.
+Consider a positive maximum of $C(v)-W_b(v)-\eta v$.
+As above, we exclude $a(v)\le b^2$ by appending a wave.
+If $a(v)>b^2$ and some $r<v$ satisfies $D_b(r)=D_b(v)$,
+the chord from the last such $r$ again gives zero loss.
+Otherwise $D_b(w)<D_b(v)$ for every $w<v$, since $D_b$
+increases near $v$. In particular $D_b(v)>D_b(0)=0$.
+The initial point $\ell=D_b(v)/b$ now gives an admissible
+segment with $\lambda=b$ and zero loss. This excludes a
+positive maximum in every case. Letting $\eta\downarrow0$
+gives $W_b=C$.
+\end{proof}
+
+For the step, suppose $M(r)=0$ and $a>b^2$ on $(r,s)$.
+Then $W_\infty=C$ throughout $[r,s]$ exactly when
+$\int_r^s(a-b^2)\dd v\le-D_b(r)$. Once $M$ is positive,
+a later decrease of $a$ cannot restore equality, even if
+the instantaneous velocity returns to the branch speed.
+\subsection{Identifying a launch time}
+Now suppose $a$ is strictly increasing. Every ordinary linear
+segment is admissible. For $r<s$ define
+\[
+ \bav(r,s)=\frac{A(s)-A(r)}{s-r},\qquad
+ \lambda_{r,s}=\sqrt{\bav(r,s)},\qquad
+ L(r,s)=2(s-r)\lambda_{r,s},
+\]
+using the continuous diagonal values. Strict concavity gives
+\begin{equation}\label{eq:jensen}
+ L(u,r)+L(r,s)<L(u,s)\qquad (u<r<s).
+\end{equation}
+An interior launch therefore has a precise relation to the
+frozen wave at that time.
+
+\begin{proposition}\label{prop:pair}
+For the step and strictly increasing $a$, every active
+segment from $0<r<s$ satisfies
+\begin{equation}\label{eq:pair}
+ X'(r)=c_*(r)>2\sqrt{a(r)},\qquad
+ \lambda_{r,s}=\beta_*(r).
+\end{equation}
+At a differentiability point $s$ its exponent is also
+$\nu_-(s,X'(s))$. In particular, under \eqref{eq:branch},
+on any open interval with $X=C$ and $a>b^2$,
+each $s$ satisfies either $b(s)=\lambda_{0,s}$ or
+$b(s)=b(r)=\lambda_{r,s}$ for an interior launch.
+\end{proposition}
+
+\begin{proof}
+No linear segment is active at $r$, since otherwise
+\eqref{eq:jensen} improves the arrival at $s$. Writing
+$V=V_{H_\infty}$, we have
+$c_*(r)\le V(r-)\le V(r)=c_*(r)$ by continuity of $c_*$
+and Proposition~\ref{prop:reg}. Thus $X'(r)=c_*(r)$. Differentiate $X(v)+L(v,s)$
+at its maximum $r$ using
+\begin{equation}\label{eq:Lder}
+ \partial_s L=\lambda_{r,s}+a(s)/\lambda_{r,s},\qquad
+ \partial_r L=-\lambda_{r,s}-a(r)/\lambda_{r,s}.
+\end{equation}
+We obtain $c_*(r)=\lambda_{r,s}+a(r)/\lambda_{r,s}$
+with $\lambda_{r,s}>\sqrt{a(r)}$. This proves \eqref{eq:pair}.
+The exponent at arrival follows from Proposition~\ref{prop:reg}.
+On the stated interval $X'=c_b>c_*$, so there is such a
+linear arrival, possibly from zero, with exponent $b(s)$.
+\end{proof}
+\subsection{A single frozen transition}
+Suppose \eqref{eq:branch} holds with $a$ strictly increasing,
+$a,b$ of class $C^1$ at positive times, and
+$a<b^2$ before $\sfz\in(0,S)$, $a>b^2$ afterwards.
+Define
+\begin{equation}\label{eq:G}
+ G(r,s)=b(r)^2-\bav(r,s),\qquad
+ R(s)=a(s)^2-b(s)^2\bav(0,s).
+\end{equation}
+For $0<r<\min(s,\sfz)$,
+\[
+ \partial_r(C(r)+L(r,s))=
+ (b(r)-\lambda_{r,s})\left(1-\frac{a(r)}{b(r)\lambda_{r,s}}\right).
+\]
+Its sign is that of $G$. The next two cases describe a
+maximizing launch that moves continuously and a jump to
+a disturbance from time zero.
+
+\begin{proposition}\label{prop:signs}
+Under these assumptions, for the step the following tests
+hold, with the signs of $G_r$ imposed on
+$0<r<\min(s,\sfz)$ for all $0<s\le S$.
+\begin{enumerate}
+\item If $G_r<0$, then $X=C$ up to $\sfz$. For $s>\sfz$,
+\begin{equation}\label{eq:single}
+ X(s)=C(r)+L(r,s),\qquad X'(s)=\lambda_{r,s}+a(s)/\lambda_{r,s},
+\end{equation}
+where $r=0$ if $G(0,s)\le0$, and otherwise $r$ is the unique
+zero of $G(\cdot,s)$ in $(0,\sfz)$.
+\item If $G_r>0$ and $R$ has a single zero in $(0,\sfz)$
+with $R<0$ before and $R>0$ after it in this interval, then
+$\sd$ is the unique solution of $C(s)=L(0,s)$ in $(0,\sfz)$.
+We have $X=C$ up to $\sd$ and $X(s)=L(0,s)$ thereafter.
+There is an upward corner at $\sd$.
+\end{enumerate}
+At $s=S$ the derivative in \eqref{eq:single} is from the left.
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} For $s\le\sfz$ we have $G(s,s)\ge0$, so
+$C(r)+L(r,s)\le C(s)$ for $0\le r\le s$. By induction
+no partition improves on $C$, and waves attain it.
+Now let $s>\sfz$. In a finite partition split any wave
+interval containing $\sfz$ in its interior at $\sfz$.
+Leave a linear interval crossing $\sfz$ intact. Let $r$ be
+the last partition point at or before $\sfz$. The sum up to
+$r$ is at most $C(r)$. Every wave interval after $r$ lies
+entirely in $[\sfz,s]$, so its displacement is at most the
+linear one by concavity of the square root and \eqref{eq:branch}.
+By \eqref{eq:jensen} the sum from $r$ onwards is at most
+$L(r,s)$, including any crossing chord. Conversely waves up
+to $r$ and one chord thereafter attain $C(r)+L(r,s)$ for
+each $r\in[0,\sfz]$. Hence
+\begin{equation}\label{eq:postmax}
+ X(s)=\max_{0\le r\le\sfz}\{C(r)+L(r,s)\}.
+\end{equation}
+Since $G(\sfz,s)<0$ and $G$ decreases in $r$, the derivative
+test gives the asserted unique maximizer. It depends
+continuously on $s$ by compactness.
+Bounding the difference of two maxima by the differences at
+their respective optimizers gives the derivative by \eqref{eq:Lder}.
+
+\head{(2)}
+For $s\le\sfz$ the maximum of $C(r)+L(r,s)$ over
+$0\le r\le s$ is at an endpoint since $G$ is increasing in $r$.
+At $s=\sfz$ the unique maximizer is zero since
+$G(\sfz,\sfz)=0$ and $G_r>0$. The derivative of
+$L(0,s)-C(s)$ has the sign of $R$ for $s\le\sfz$, as
+$\lambda_{0,s}<\sqrt{a(s)}\le b(s)$. The difference therefore
+crosses zero exactly once in $(0,\sfz)$ with positive derivative.
+
+The proposed position is attainable. It dominates every appended
+wave increment, since its derivative is at least $c_*$
+away from the corner, using $\partial_s L(0,s)>2\sqrt{a(s)}$
+after $\sfz$. For a linear increment starting on $L(0,r)$
+use \eqref{eq:jensen}. For a start on $C(r)$ use the endpoint
+maximum when $s\le\sfz$, and $G(r,s)<0$ for $r\le\sfz$
+when $s>\sfz$ by strict increase of the average with $s$.
+Induction gives the upper bound for all partitions.
+\end{proof}
+
+To apply Proposition~\ref{prop:signs}, consider the cubic in
+\cite[Sec.~IV.2, (26)]{TMvK},
+\begin{equation}\label{eq:power}
+ g(s,u)=a(s)+(1+a(s))u,\qquad
+ a(s)=s^\alpha,\qquad b(s)^2=(1+a(s))/2,\quad\alpha>0 .
+\end{equation}
+Here $\sfz=1$ and \eqref{eq:branch} follows from the
+$h=0$ calculation at the start of Appendix~\ref{sec:noncubic},
+which allows all ratios $a/b^2$. For $0<r<\min(s,1)$,
+\[
+ G_r(r,s)=\int_0^1(1-v)
+        \big[a'(r)-a'(r+v(s-r))\big]\dd v .
+\]
+For $0<\alpha<1$ we have $G_r>0$ and
+$R=a((2\alpha+1)a-1)/(2(\alpha+1))$. Thus departure
+precedes $1$ by Proposition~\ref{prop:signs}(2).
+
+For $\alpha>1$ we have $G_r<0$. By
+Proposition~\ref{prop:signs}(1) and
+$G(0,s)=1/2-s^\alpha/(1+\alpha)$ the launch is interior
+precisely on
+\[
+ 1<s<s_e:=((1+\alpha)/2)^{1/\alpha}.
+\]
+Here $G_s<0$, so the maximizing $r$ decreases from $1$ to
+zero. We have $\lambda_{r,s}=b(r)<b(s)<\sqrt{a(s)}$.
+Since $\lambda+a(s)/\lambda$ decreases on $(0,\sqrt{a(s)})$,
+\eqref{eq:single} gives $X'>c_b$. Thus $X>C$ by integration
+and $X>L(0,s)$ by uniqueness in \eqref{eq:postmax}.
+As $s\downarrow1$, $r\to1$ and $\lambda_{r,s}\to1$.
+Thus the velocity is continuous at departure, with both
+one-sided speeds equal to $2$. At $s_e$ and thereafter
+the launch is from zero.
+
+For $\alpha=1$ we have $G=(1-s)/2$ independently of $r$.
+For $s\le1$ the function $C(r)+L(r,s)$ is nondecreasing
+in $r$, so induction over the partition again gives $X=C$.
+Every $0\le r\le1$ gives $C(r)+L(r,1)=C(1)$. For $s>1$
+the merger in the proof of \eqref{eq:postmax} still applies,
+and the objective is strictly decreasing in $r$. Hence
+$X(s)=L(0,s)$ there. The left and right speeds at $1$ are
+$2$ and $3/\sqrt2$.
+These departure times concern the scaled step position.
+A crossing of a specified velocity fraction is a different
+observable.
+
+For comparison, start \eqref{eq:power} with its pushed wave
+$U(qx)$ at $s=0$, where $q=1/\sqrt2$. The frozen profile
+$U(b(s)x)$ now depends on $s$. Even agreement of the scaled
+position with $C$ fails at large $s$. Indeed $A(s)/s$ tends
+to infinity, so by \eqref{eq:Gkbest} and the formula for
+nondecreasing $a$ before \eqref{eq:kc},
+\[
+ W_q(s)\ge qs+\frac{s^{1+\alpha}}{q(1+\alpha)},
+ \qquad C(s)=O(s^{1+\alpha/2})
+ \qquad(s\to\infty).
+\]
+\subsection{Early, immediate and delayed departure in noncubic equations}
+We now keep the growth and the frozen transition time fixed.
+Consider the reactions
+\begin{equation}\label{eq:implicit}
+ g(s,u)=a(s)+2B(s)^2u+h(s,u),\qquad h(s,0)=h_u(s,0)=0.
+\end{equation}
+For $h=0$ the wave with $B=b$ has constant slope $P=b$.
+To continue this branch for small $h$, we determine $B$ and
+the wave together by requiring $P-b=O(U)$ at the right end.
+This condition specifies the rate of approach to the limiting
+slope and also selects a wave at the double root. The exact
+neighborhood and uniqueness statement are in
+Proposition~\ref{prop:implicit}.
+
+For $0\le s\le1$ take
+\begin{equation}\label{eq:kpaths}
+ a=\tfrac14+s,\quad b^2=\tfrac{13}{20}+\kappa(s-\tfrac25),
+ \qquad h(s,u)=0.015(1+s)u^2\cos u .
+\end{equation}
+For $\kappa=0.8,0.25,0$ we have $a<2b^2$ and
+$0.015(1+s)<b^2/20$, as can be checked at both endpoints.
+Since $|\cos u-u\sin u|\le1$ on $[0,1]$,
+Proposition~\ref{prop:implicit} constructs a smooth $B(s)$
+for each path satisfying \eqref{eq:branch}. In particular
+all three reactions have the same frozen crossing $\sfz=0.4$.
+\begin{corollary}\label{cor:three}
+For the step in \eqref{eq:implicit}--\eqref{eq:kpaths}, the
+departure times for $\kappa=0.8,0.25,0$ are respectively
+the unique positive root of $C(s)=L(0,s)$ in $(0,0.4)$,
+$0.4$ and $0.8$. The first departure has a velocity jump.
+The other two have continuous velocity, with $X'>c_b$
+just after the second departure and $X'<c_b$ just after
+the third.
+\end{corollary}
+
+\begin{proof}
+Here $G_r=\kappa-1/2$. At $\kappa=0.8$, $R$ is a quadratic
+with positive leading coefficient, negative at zero and
+positive at $0.4$. Proposition~\ref{prop:signs}(2) applies.
+For the two other paths the optimizer of
+Proposition~\ref{prop:signs}(1) after $\sfz$ is
+\[
+ r=\max\big(0,\sfz-(s-\sfz)/(1-2\kappa)\big).
+\]
+Its limit at $\sfz$ is $\sfz$, so the speed there is continuous.
+For $\kappa=0.25$ and $0.4<s<0.6$ we have
+$\lambda_{r,s}=b(r)<b(s)<\sqrt{a(s)}$. This gives the strict
+positive speed difference. For $\kappa=0$,
+$D_b(s)=s(s-0.8)/2$. Theorem~\ref{thm:record} gives equality
+up to $0.8$ and strict separation thereafter. At $0.8$ the
+start reaches zero continuously. For larger $s$,
+$b<\lambda_{0,s}<\sqrt{a(s)}$, giving the negative difference.
+\end{proof}
+
+For the first two examples allow small $C^1$ changes of $a,b$
+and small changes of $h$ in $C^1([0,1];C^2[0,1])$ within
+\eqref{eq:implicit}, recomputing $B$ by
+Proposition~\ref{prop:implicit}. Relative to the new frozen
+crossing, the first still has $\sd<\sfz$ and the second
+$\sd=\sfz$. Indeed $a-b^2$ has a transverse zero, the
+parameter bounds are strict and $G_r$ stays uniformly away
+from zero, since $\bav_r=\int_0^1(1-v)a'(r+v(s-r))\dd v$.
+In the first case the zero of $R$ is simple and its endpoint
+signs persist. In the second $b'$ stays strictly positive,
+so just after the crossing the interior launch again gives
+$\lambda_{r,s}<b(s)<\sqrt{a(s)}$.
+For equality $X=C$ to persist on an open interval with $a>b^2$,
+Proposition~\ref{prop:pair} requires at each $s$ there either
+$b(s)=\lambda_{0,s}$ or $b(s)=b(r)=\lambda_{r,s}$ for some
+$0<r<s$.
+
+Figure~\ref{fig:paths} compares the formulas with the motion
+at a finite ramp duration. For the early case the root is
+approximately $0.203645$. We give the computation and a mesh
+comparison in Appendix~\ref{sec:examples}.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{../figures/branches.pdf}
+ \caption{Limiting speeds relative to $c_b$ in \eqref{eq:kpaths}
+ (curves) and corresponding half-height estimates at
+ $T=6400$ (sample markers).}
+ \label{fig:paths}
+\end{figure}

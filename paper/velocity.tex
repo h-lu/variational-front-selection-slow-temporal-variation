@@ -1,0 +1,340 @@
+\section{From small amplitudes to instantaneous velocity}\label{sec:speed}
+
+To use \eqref{eq:x} we need to invert the solution in space.
+There may be many crossings of a given height at early times.
+We first find an interval about the right front on which the
+solution is strictly decreasing and obtain a quantitative
+bound on its slope. We then compare reciprocal slopes with
+those of frozen waves. We continue along the subsequence of
+\eqref{eq:subcost}.
+
+\subsection{Local order and inversion}
+We work over a compact slow interval in $(0,S]$ and use the
+results of Section~\ref{sec:exterior} on a slightly larger
+one. All bounds in the following lemma are on this time range.
+
+\begin{lemma}\label{lem:strip}
+For some $\gamma_0,\delta_0,m>0$ and all sufficiently large
+$T$, $u_x(t,x)<0$ for $|x/T-X(t/T)|\le\gamma_0$.
+The rightmost inverse there exists for $|y|\le\delta_0T$
+and satisfies
+\begin{equation}\label{eq:pbound}
+ m\le p(t,y)\le C\sqrt{1+|y|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove strict order by reflection, followed by a comparison
+for a normalized derivative.
+
+\head{Step 1. Reflection.}
+Fix $s=t/T$ and $x$ in the asserted band.
+Choose a small fixed $h>0$, then $\gamma_0$ sufficiently
+small compared with $h$ and $\min X$ on the interval. Thus
+\[
+ c_0h/2\le x/T-X(s-h)\le C h,\qquad 2Ch<z_0,
+ \qquad 2x/T\ge X(s)+\gamma_0 .
+\]
+We compare $u$ at $x-l,x+l$, $0\le l\le x$, from time
+$(s-h)T$ to $sT$. At the starting time, if
+$(x-l)/T\ge X(s-h)+\alpha$ with small fixed $\alpha>0$,
+the entire segment lies in a compact subset of the exterior
+band. There $u_x<0$ by Proposition~\ref{prop:rate} and the
+positive lower bound on minimizing half-slopes. Otherwise
+the value at $x+l$ is at most $\e^{-cT}$ for a fixed $c>0$
+independent of $\alpha$, by the same proposition at distance
+$c_0h/2$ and its uniform upper bound farther right.
+The value at $x-l$ is at least $\e^{-C_1\alpha T}$ for
+large $T$. Indeed use \eqref{eq:fill} up to slow position
+$X(s-h)-\alpha$. In the remaining band use the heat contribution
+of a seed at the half-height at time $(s-h-\alpha)T$,
+at distance at most $C_2\alpha T$ by \eqref{eq:position}
+and Lipschitz continuity of $X$. Choose $\alpha$ small to
+give strict initial order for $l>0$.
+
+At $l=x$ the order persists by filling at zero and exterior
+smallness at $2x$, using monotonicity of $X$. At $l=0$ there
+is equality. The difference solves a linear parabolic
+equation in $l$ with bounded potential. Comparison and the
+boundary point lemma at $l=0$ give $-2u_x(t,x)>0$.
+
+\head{Step 2. A lower bound entering from the right.}
+As in Step~2 of the proof of Lemma~\ref{lem:p}, choose $L>0$
+so that $\min_{[0,S]\times[0,1]}(g_u+Lg)>0$. Put
+$F_0(u)=u(1-u)\e^{-Lu}$ and $R=-u_x/F_0(u)$. Then
+\begin{equation}\label{eq:ratio}
+ R_t=R_{xx}-2F_0'(u)R R_x+
+ R F_0(u)\big((f/F_0)_u+F_0''(u)R^2\big).
+\end{equation}
+The last term is nonnegative for $0\le R\le m_1$ with
+$m_1$ sufficiently small. We work on short observation
+intervals and then take a finite cover. Start at $s_i>0$
+just before such an interval, choosing it so $X$ varies
+by less than $\gamma_0/4$ up to the right endpoint. We
+use Step~1 on this enlarged interval. For
+$0<\eta<\min(\gamma_0/4,z_0)$ set
+\[
+ B(t)=T(X(t/T)+\eta),\qquad
+ b(t)=B(s_iT)+(c_0/2)(t-s_iT).
+\]
+On $b(t)\le x\le B(t)$ the function
+$m_1(1-\e^{-\gamma(x-b(t))})$ is a lower solution of
+\eqref{eq:ratio} if $\gamma+2\|F_0'\|_\infty m_1<c_0/2$.
+Indeed its time derivative is $-c_0/2$ times its positive
+spatial derivative and its second derivative is $-\gamma$
+times that derivative. The interval expands from a point
+and stays within the band of Step~1. At $b(t)$ the trial
+vanishes. At $B(t)$ we have $R\ge-u_x/u$, bounded below by
+a positive constant independent of small fixed $\eta$ for
+sufficiently large $T$ depending on $\eta$, by
+Proposition~\ref{prop:rate}. Decrease $m_1$ to bound the
+trial there as well. Comparison is valid also at the initial
+vertex by strict positivity and continuity there.
+
+Take $\eta$ small compared with the slow time before the
+observation interval. Then $TX(t/T)-b(t)$ is bounded below
+there by a positive multiple of $T$, and the half-height
+differs from $TX(t/T)$ by $o(T)$. Hence $R\ge m_1/2$ for
+a physical distance of order $T$ on each side of that height.
+Integrating $-u_x/(u(1-u))\ge m_1\e^{-L}/2$ proves the
+existence of the inverse and its lower bound on a strip
+$|y|\le\delta_0 T$. Beyond the band on the right the upper
+estimate of Proposition~\ref{prop:rate} at a fixed distance
+less than $\min(\gamma_0,z_0)$ gives $u\le\e^{-cT}$.
+Decreasing $\delta_0$ ensures that all these levels are
+rightmost. The upper bound is \eqref{eq:grad}.
+\end{proof}
+\subsection{Boundary estimates in height}
+Fix a differentiability point $s_0\in(0,S)$ and put
+$c=X'(s_0)$, $a_0=a(s_0)$, $\beta=\beta_*(s_0)$.
+For $a_0>0$ set $n=\nu_-(s_0,c)$. For every $\eta>0$,
+on $|t/T-s_0|\le\sigma$ with $\sigma$ small enough,
+\begin{equation}\label{eq:edge}
+ p(t,\delta T)>n-\eta,\qquad
+ p(t,\delta T)<n+\eta\quad\text{if }c>c_*(s_0)
+\end{equation}
+for all sufficiently small fixed $\delta>0$ and then
+sufficiently large $T$. In fact
+\[
+ c_1\delta\le x(t,\delta T)/T-X(t/T)\le C_1\delta .
+\]
+The upper estimate follows from \eqref{eq:pbound} and
+\eqref{eq:position}. For the lower one use \eqref{eq:Ilaw}
+at slow distance $c_1\delta$ where $I\le Cc_1\delta<\delta$
+for small $c_1$. Apply Proposition~\ref{prop:rate} at the inverse
+points, first at fixed $\delta$, and use Lemma~\ref{lem:edge}
+with $1-u\to1$ there. This proves \eqref{eq:edge}.
+
+We also need a bound between bounded heights and this
+exterior boundary. The larger root of the least wave suffices.
+
+\begin{lemma}\label{lem:rightstrip}
+Given $\eta>0$, there is $Y_0$ such that for all sufficiently
+small $\sigma>0$, all sufficiently small fixed $\delta>0$
+depending on $\sigma$, and then large $T$,
+\begin{equation}\label{eq:rightstrip}
+ p(t,y)\le\beta+\eta\qquad
+ (|t/T-s_0|\le\sigma,\quad Y_0\le y\le\delta T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $B=\beta+\eta/3$. For $y\ge Y_0$ large enough,
+$|t/T-s_0|\le2\sigma$ small enough and $P\ge B$,
+\[
+ g-EP^2\le-\rho P^2,\qquad P(g_u-2P^2)J\le CP\e^{-y}
+\]
+for some $\rho>0$, since $\beta\ge\sqrt{a_0}$. Take $Y_0$
+also so large that $P_*(s_0,Y_0)<B$. By \eqref{eq:stepup}
+and continuity, $p(t,Y_0)\le B$ for small $\sigma$ and large
+$T$. Start at $t_i=(s_0-2\sigma)T$ and set $N=2\delta T$
+within the strip of Lemma~\ref{lem:strip}. On $[Y_0,N]$ take
+the upper function
+\[
+ B+\frac{\eta}{3}(1-\e^{-(y-Y_0)/2})
+ +C_1\sqrt{1+N}
+ \big(\e^{\gamma(y-Y_0-v(t-t_i))}+\e^{\gamma(y-N)}\big).
+\]
+At its value $P$ the operator
+$\partial_t-P^2\partial_{yy}-(g-EP^2)\partial_y$
+is nonnegative on both exponentials for
+$0<\gamma<\rho/2$, $0<v<\rho B^2/2$.
+On the increasing bounded term it gives at least
+$c_2\eta P^2\e^{-(y-Y_0)/2}$, enough to absorb the reaction
+in \eqref{eq:p} for large $Y_0$. Initial and boundary orders
+follow from \eqref{eq:pbound} for large $C_1$. Taking
+$\delta<v\sigma/2$ and restricting to $y\le N/2$ after
+time $\sigma T$ proves the estimate.
+\end{proof}
+\subsection{Comparison with a frozen slope}
+The equations for reciprocal slopes have a useful divergence
+form. For a fixed smooth $Q=Q(y)>0$ put
+\[
+ W=\frac1p-\frac1Q,\qquad D=pQ,\qquad b=g-ED,\qquad
+ S_Q=\partial_y(-Q'+EQ+g/Q).
+\]
+In this subsection $D$ is a diffusion coefficient in the height
+variable. Since $p-Q=-DW$ and $(1/p)_t=(x_t)_y$, we have
+\begin{equation}\label{eq:div}
+ W_t=(DW)_{yy}+(bW)_y+S_Q .
+\end{equation}
+The sign of $b/D$ far to the right decides whether a boundary
+estimate is needed there.
+
+\begin{lemma}\label{lem:kato}
+On a strip $[-N,N]$ suppose \eqref{eq:pbound} holds and $Q$
+is bounded above and away from zero, uniformly in $N$.
+Assume $b/D\ge\rho>0$ for $y<-Y_0$. On $y>Y_0$ assume either
+\[
+ \text{\rm(i)}\quad b/D\ge\rho,\qquad\text{or}\qquad
+ \text{\rm(ii)}\quad b/D\le-\rho.
+\]
+Let $H=W_+$ or $(-W)_+$, requiring in (i) that $H$ vanish
+near $N$ throughout the time interval.
+For sufficiently large $N$ there is a positive weight $\phi$,
+comparable to $\e^{\gamma y}$ in (i) and to $\e^{-\gamma|y|}$
+in (ii), such that for almost every $t$
+\begin{equation}\label{eq:kato}
+ M'(t)\le-\kappa M(t)+
+ \int_{-N}^N\phi|S_Q|\dd y+C\sqrt{1+N}\e^{-\gamma N}.
+\end{equation}
+For a fixed smooth nondecreasing $\chi$ equal to zero on
+$(-\infty,1/4]$ and one on $[1,\infty)$, we use
+\[
+ M(t)=\int_{-N}^N\chi_N\phi H\dd y,\qquad
+ \chi_N(y)=
+ \begin{cases}
+ \chi(y+N)&\text{in (i)},\\
+ \chi(y+N)\chi(N-y)&\text{in (ii)} .
+ \end{cases}
+\]
+Any sufficiently small fixed $\gamma>0$ works, with constants
+$C,\kappa>0$ independent of $N$ and time.
+\end{lemma}
+
+\begin{proof}
+We construct weights with $D\phi''-b\phi'\le-\kappa\phi$.
+Note that $\inf D>0$ and $|b/D|$ is bounded.
+
+\head{(i)}
+Take a nonnegative compactly supported smooth $\psi$ equal to
+one on $[-Y_0,Y_0]$ and let
+\[
+ \phi(y)=\int_{-\infty}^y
+ \exp\left(\gamma l-C_0\int_{-\infty}^l\psi(v)\dd v\right)\dd l .
+\]
+For large $C_0$ and small $\gamma$,
+$\phi''/\phi'-b/D=\gamma-C_0\psi-b/D$ is uniformly negative.
+Since $\inf\phi'/\phi>0$, this gives the estimate.
+
+\head{(ii)}
+Use $\phi(y)=\exp(-\gamma\int_0^y h(v)\dd v)$ with smooth
+nondecreasing $h$ equal to $-1,1$ at the two ends and to
+a small positive multiple of $\sinh(Ky)$ on $[-Y_0,Y_0]$.
+For $K>\sup |b/D|+1$ and small $\gamma$,
+$\gamma h^2-h'+(b/D)h$ is uniformly negative on the middle
+interval. Outside it the same holds by the signs of $b/D$
+and $h$ and the positive lower bound on $|h|$. Multiplying
+by $\gamma D\phi$ gives the estimate.
+
+In either case $H_t\le(DH)_{yy}+(bH)_y+|S_Q|$ in distributions.
+Indeed convex approximation and $D>0$ give
+\[
+ \1_{\{DW>0\}}(DW)_{yy}\le((DW)_+)_{yy}=(DW_+)_{yy}.
+\]
+The first derivatives obey the chain rule. The same applies to $-W$.
+Integrating against $\chi_N\phi$ produces the error
+\[
+ \int_{-N}^N H\big[D(\chi_N''\phi+2\chi_N'\phi')
+                      -b\chi_N'\phi\big]\dd y .
+\]
+In (i) there is no right endpoint term since $H$ vanishes
+there on a neighborhood. The first two derivatives of
+$\chi_N$ are uniformly bounded and supported on end intervals
+of length one where $\phi+|\phi'|\le C\e^{-\gamma N}$.
+Since $H$ is bounded and $|D|+|b|\le C\sqrt{1+|y|}$,
+the error is bounded by the last term in \eqref{eq:kato}.
+\end{proof}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:selection}]
+We prove \eqref{eq:vel} for $t/T\to s_0$. A strict speed
+perturbation permits the comparison even when the least
+wave has a double spatial root.
+
+\head{Case 1. Positive linear growth.}
+Suppose $a_0>0$. Use $c'=c+\eta$ with $\eta>0$.
+If $c>c_*(s_0)$, take $\eta<c-c_*(s_0)$ and use $c'=c-\eta$
+as well. For each speed used put $Q=P(s_0,c',\cdot)$ and
+$n'=\nu_-(s_0,c')$. We compare first at $N=\delta T$ on
+$|t/T-s_0|\le\sigma$. Choose $\varepsilon>0$ such that
+\[
+ 3\varepsilon<|n-n'|
+   =|\nu_-(s_0,c)-\nu_-(s_0,c')|
+\]
+for every speed used. The small root decreases strictly with
+speed even from a double root. By \eqref{eq:edge} with tolerance
+$\varepsilon$ and $|Q(N)-n'|<\varepsilon$ from \eqref{eq:proots},
+\[
+ \begin{array}{ll}
+ c'=c+\eta\!: & p(t,N)>n-\varepsilon>n'+\varepsilon>Q(N),\\
+ c'=c-\eta\!: & p(t,N)<n+\varepsilon<n'-\varepsilon<Q(N)
+                     \quad(c>c_*(s_0)).
+ \end{array}
+\]
+Thus $W_+$ in the first comparison and $(-W)_+$ in the second
+vanish near $N$ by continuity on the closed time interval.
+
+For the drift we use the product of the roots at the least
+speed. Since $c'>c_*(s_0)$ and $\beta=\nu_+(s_0,c_*(s_0))$,
+\begin{equation}\label{eq:gap}
+ \beta n'<\beta\,\nu_-(s_0,c_*(s_0))=a_0 .
+\end{equation}
+Choose $\omega>0$ with $(\beta+\omega)(n'+\omega)<a_0-2\omega$
+for each comparison. By \eqref{eq:rightstrip} and
+\eqref{eq:proots}, for $Y_0\le y\le N$ we can ensure
+$p\le\beta+\omega$, $Q\le n'+\omega$ and $g(t/T,U)\ge a_0-\omega$.
+Hence
+\[
+ b/D=g/(pQ)-E\ge\frac{a_0-\omega}{a_0-2\omega}-1>0.
+\]
+On the left use $-E\to1$. These estimates hold for fixed
+large $Y_0$, small $\sigma$, small fixed $\delta$ depending
+on $\sigma$, and then large $T$. In particular the drift
+bounds in Lemma~\ref{lem:kato}(i) are independent of
+$\sigma,\delta$ at fixed $\eta$.
+
+Since $Q$ solves \eqref{eq:ode} with $g(s_0,U)$,
+\[
+ |S_Q|=\left|\partial_y\frac{g(t/T,U)-g(s_0,U)}{Q}\right|
+ \le C\sigma^\zeta\min(1,\e^{-\rho_1 y})
+\]
+for some $\rho_1>0$ by Lemma~\ref{lem:frozen}. Choose
+$\gamma<\rho_1$ in \eqref{eq:kato}. The initial integral at
+$(s_0-\sigma)T$ is at most $C\e^{\gamma\delta T}$. By
+observation at least $\sigma T/2$ units of time have elapsed.
+Taking $\gamma\delta<\kappa\sigma/2$ and integrating
+\eqref{eq:kato} yields $\limsup M(t)\le C\sigma^\zeta$.
+Letting $\sigma\downarrow0$ bounds every local limit of $p$
+from below by $P(s_0,c+\eta,\cdot)$ and, when available,
+from above by $P(s_0,c-\eta,\cdot)$. For $c=c_*(s_0)$
+the upper bound is \eqref{eq:stepup}. Let $\eta\downarrow0$.
+
+\head{Case 2. Zero linear growth.}
+If $a_0=0$, no active segment can end there by
+\eqref{eq:support} and Lemma~\ref{lem:trim}. Thus $c=c_*(s_0)$.
+Take $Q=P_*(s_0,\cdot)$ and apply (ii) to both signs.
+Indeed $g/(pQ)$ is uniformly small far right for small $\sigma$
+by the uniform positive lower bounds on $p,Q$. The weight
+is now integrable, $|S_Q|\le C\sigma^\zeta$ suffices and no
+right boundary order is needed. The same integration gives
+the common limit $P_*(s_0,\cdot)$.
+
+The compactness from \eqref{eq:invertbound} upgrades the
+convergence of $p$ to local $C^1$ convergence in $y$.
+Hence \eqref{eq:x} and \eqref{eq:ode} give $x_t\to c$
+uniformly on compact height intervals. Integrating
+$x_y=1/p$ from zero and inverting gives the profile limit
+in $C^2_{\loc}$. Lemma~\ref{lem:strip} ensures that the
+rightmost crossings vary differentiably near the observations.
+Every sequence has a subsequence of the form
+\eqref{eq:subcost}, and the limits just obtained are independent
+of that choice. This completes \eqref{eq:vel}.
+\end{proof}

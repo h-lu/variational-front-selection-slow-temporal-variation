@@ -1,0 +1,172 @@
+\section{A noncubic branch specified by its tail}\label{sec:noncubic}
+
+We justify the construction used in Corollary~\ref{cor:three}.
+The unknown coefficient $B$ in \eqref{eq:implicit} allows
+us to prescribe how the slope approaches its limit at zero
+amplitude. We suppress the time variable and treat $a,b,h$
+as parameters. For $h=0$ one has $P=b$ at $B=b$ by
+\eqref{eq:ode}. When $b>\sqrt a$ this is the larger spatial
+root and hence the least wave by \eqref{eq:proots}. When
+$b\le\sqrt a$ the constant $\sqrt a$ is an upper function
+at speed $2\sqrt a$, proving \eqref{eq:branch} for this cubic
+without restriction on $a/b^2$.
+
+For a nonzero perturbation the following estimates include
+the double root. The derivative of $h(u)/u$ is understood by
+continuity at zero.
+
+\begin{proposition}\label{prop:implicit}
+Suppose $b>0$, $0\le a/b^2<2$ and $h\in C^2[0,1]$ satisfies
+$h(0)=h'(0)=0$ and
+\begin{equation}\label{eq:hsmall}
+ \|(h(u)/u)'\|_\infty\le b^2/20 .
+\end{equation}
+For $g=a+2B^2u+h(u)$ there is a unique pair $B>0$, $P$ solving
+\eqref{eq:ode} subject to
+\begin{equation}\label{eq:rapid}
+ c=b+a/b,\qquad P=b(1+Uw),\qquad
+ \max(\|w\|_\infty,|2B^2/b^2-2|)\le3/100 .
+\end{equation}
+The pair depends smoothly on the parameters, $\partial_b B>0$
+at fixed $a,h$, and \eqref{eq:branch} holds. The wave
+in \eqref{eq:rapid} has tail $K\e^{-bx}(1+o(1))$ for some
+$K>0$. For $a>b^2$ the least wave instead has tail
+$K_* x\e^{-\sqrt a\,x}(1+o(1))$, $K_*>0$.
+\end{proposition}
+\begin{proof}
+We solve a linear equation with one free constant and use
+its inverse in a contraction. We then vary $b$ to determine
+the least speed and its tail.
+
+\head{Step 1. A bounded inverse.}
+Write $u=U(y)$, $\eta=a/b^2$, $\gamma=2-\eta\in(0,2]$.
+For a bounded continuous $F$ on $\R$ consider
+\begin{equation}\label{eq:shootode}
+ w'=(\gamma-5u)w+\sigma+F(y),\qquad \sigma\in\R .
+\end{equation}
+Let $\mu=u^\gamma(1-u)^{5-\gamma}$, and denote the mean
+against $\mu(y)\dd y$ by angle brackets. Since
+$\mu'=(5u-\gamma)\mu$ and $\mu$ decays exponentially at
+both ends, the only bounded solution is
+\begin{equation}\label{eq:betaop}
+ \sigma=-\langle F\rangle,\qquad
+ w(y)=\mu(y)^{-1}\int_{-\infty}^y
+            \mu(v)(F(v)-\langle F\rangle)\dd v .
+\end{equation}
+This is bounded, using the complementary integral at the
+right end. In particular $\langle u\rangle=\gamma/5$.
+If $F$ as a function of $u$ has Lipschitz constant $L$,
+then $\|w\|_\infty\le L/5$. Indeed multiplying the numerator
+by $\int\mu$ gives
+\[
+ \int_{v\le y<z}\mu(v)\mu(z)(F(v)-F(z))\dd v\dd z .
+\]
+The absolute difference is bounded by $L(U(v)-U(z))$,
+and for $F=u$ the solution is $w=1/5$.
+
+A second bound avoids derivatives. If $|F|\le Lu$, then
+$\|w\|_\infty\le2L$. To verify it let
+$M_-=\int_{-\infty}^y\mu$, $M_+=\int_y^\infty\mu$.
+Integrating $5u\mu=\mu'+\gamma\mu$ from either side gives
+\[
+ |w(y)|\le\frac L5
+ \min\left(1+2\gamma M_-/\mu,\ -1+2\gamma M_+/\mu\right).
+\]
+Under $v=U(z)$ the density becomes
+$v^{\gamma-1}(1-v)^{4-\gamma}\dd v$ with reversed orientation.
+For $u\le\gamma/5$ bound the second factor by one on $[0,u]$
+to get
+$\gamma M_+/\mu\le(1-\gamma/5)^{\gamma-5}\le(5/3)^3$.
+For $u\ge\gamma/5$ bound the first factor on $[u,1]$
+by $\max(1,u^{\gamma-1})$ to get
+\[
+ \gamma M_-/\mu\le
+ \frac{\gamma}{5-\gamma}(5/\gamma)^{\max(1,\gamma)}
+ \le25/6 .
+\]
+The upper bounds as functions of $\gamma$ increase up to $2$,
+as follows by logarithmic differentiation on either side of $1$.
+This proves the second bound.
+
+\head{Step 2. The nonlinear problem.}
+Set $H_0(u)=h(u)/(b^2u)$, $\sigma=2B^2/b^2-2$.
+Substituting \eqref{eq:rapid} into \eqref{eq:ode} gives the
+equation \eqref{eq:shootode} with
+\begin{equation}\label{eq:betaerror}
+ F=H_0(u)+R,\qquad
+ R=\frac{uw}{1+uw}\big((\eta+2u)w-\sigma-H_0(u)\big).
+\end{equation}
+On the closed ball of radius $m=3/100$ in the maximum norm
+for $(w,\sigma)\in C_b(\R)\times\R$, with $C_b$ the space of
+bounded continuous functions, we have $|R|\le ru$,
+where
+\[
+ r=\frac{m(5m+1/20)}{1-m}<0.0062.
+\]
+Since $H_0(0)=0$ and $\Lip H_0\le1/20$, the pair obtained
+from \eqref{eq:betaop} has norm at most
+$\max(1/100+2r,\,2(1/20+r)/5)<m$.
+By the quotient rule the Lipschitz constant of $R/u$ with
+respect to the pair is at most $(10m+1/20+r)/(1-m)$.
+Applying the second bound in Step~1, the map has Lipschitz
+constant less than $0.74$. Thus a unique fixed point exists.
+It gives $B>0$, $P>0$ and $g\ge a+1.92b^2u$. Since
+$P-b=O(\e^{-y})$ on the right, integration of $1/P$ gives
+the asserted exponential tail.
+\head{Step 3. Dependence on the exponent.}
+The operator $(w,\sigma)\mapsto w'-(\gamma-5u)w-\sigma$
+from $C_b^1(\R)\times\R$ to $C_b(\R)$ is affine in $\gamma$
+and has bounded inverse by \eqref{eq:betaop}, locally for
+$0<\gamma<5$. Thus the inverse depends smoothly on $\gamma$.
+Smooth dependence of the fixed point follows by the implicit
+function theorem, since the derivative of the contraction
+has norm less than one. At boundary parameter values this
+means restriction of a smooth local extension.
+
+At fixed $a,h$ write $L=E-g/P^2$. Differentiation gives
+\[
+ (\partial_y-L)(P_b-1)=L-1+\eta+4B B_b U/P .
+\]
+Multiply by $\exp(-\int_0^y L)$ and integrate on the line.
+The boundary terms vanish since $L$ is strictly negative
+far left, $L(+\infty)=1-\eta>-1$ and $P_b-1=O(U)$ on
+the right. Also
+\[
+ 1-\eta-L=2U+g/P^2-\eta
+ \ge 2U+\frac{\eta+1.92U}{(1+mU)^2}-\eta>0.
+\]
+Hence $B_b>0$. In particular one may locally prescribe $B$
+and solve for $b$.
+
+\head{Step 4. The least wave.}
+For $b>\sqrt a$, \eqref{eq:proots} implies minimality of
+the wave with the larger root. For $b=\sqrt a$ its speed is
+the linear lower bound. If $b<\sqrt a$, increase $b$ to
+$\sqrt a$ at fixed $a,h$. The assumptions remain valid and
+$B$ increases by Step~3. The slope at the larger $B$ is
+an upper function at speed $2\sqrt a$ for the smaller
+reaction. Lemma~\ref{lem:frozen} and its construction give
+\eqref{eq:branch}.
+
+In this last case put $\lambda=\sqrt a$. Both waves we now
+compare have speed $2\lambda$. Let $P$ be the slope of the
+least-speed wave at the original, smaller $B$, and let
+$P_0=\lambda+O(\e^{-y})$ be the slope of the critical wave
+constructed at the larger $B$. With $g$ at the smaller $B$
+and $\delta_1>0$ the increase in $2B^2$, \eqref{eq:ode} gives
+\[
+ D=P_0-P,\qquad
+ D'=(E-g/(P_0P))D+\delta_1 U/P_0.
+\]
+By \eqref{eq:proots}, $D(-\infty)>0$. A first zero would
+have $D'>0$, so $D>0$ throughout. Both slopes tend to
+$\lambda$. Hence
+$D\ge c_\alpha\e^{-\alpha y}$ far right for every $\alpha>0$,
+as the coefficient of $D$ tends to zero. Expanding gives
+$D'=-D^2/\lambda+O(D^3+\e^{-y})$. First $(1/D)'\to1/\lambda$
+by the exponential lower bound. Substituting $D\sim\lambda/y$
+back gives $1/D=y/\lambda+O(\log y)$ and
+$D=\lambda/y+O(y^{-2}\log y)$. Integration of $1/P$ yields
+$x=(y+\log y)/\lambda+\mathrm{const}+o(1)$ and proves the
+claimed tail.
+\end{proof}

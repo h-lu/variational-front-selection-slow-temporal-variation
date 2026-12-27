@@ -1,0 +1,335 @@
+\section{Decay just ahead of the front}\label{sec:exterior}
+
+It remains to prove \eqref{eq:vel}. The $o(T)$ position error
+in \eqref{eq:position} may be large on a unit interval of
+physical time. We therefore work first with the logarithmic derivative
+at very small amplitudes. The initial costs may still oscillate
+when the position has a limit.
+
+Assume henceforth in Sections~\ref{sec:exterior}
+and~\ref{sec:speed} that $Z=X$ under the hypotheses of
+Theorem~\ref{thm:selection}. Given any sequence $T\to\infty$,
+pass to a subsequence on which $H_T$ converges at all
+positive rationals, allowing infinity. Put
+\begin{equation}\label{eq:subcost}
+ H(\ell)=\sup_{0<q<\ell,\,q\in\mathbb Q}\lim H_T(q)
+ \quad(\ell>0),\qquad H(0)=0 .
+\end{equation}
+This nondecreasing left continuous cost satisfies
+$\Hm\le H\le\Hp$ by regularity, so $X[H]=X$ by
+\eqref{eq:startcompact}. At any $x_T/T\to\ell>0$,
+\begin{equation}\label{eq:subone}
+ \liminf -T^{-1}\log u(1,x_T)\ge H(\ell),
+\end{equation}
+by \eqref{eq:envelope} applied from rational points to the
+left. The proof of \eqref{eq:line} uses only $X=X[H]$ and
+the constraint \eqref{eq:prefix}. Thus \eqref{eq:line} holds
+even if this $H$ fails \eqref{eq:lowercost}.
+
+By Lemma~\ref{lem:trim}, $\Hm(X(s))>A(s)$ for $s>0$.
+For every compact interval $K_0\subset(0,S]$ we may therefore
+choose $\rho,\delta>0$ such that
+\begin{equation}\label{eq:marginI}
+ H(\ell)\ge\Hm(\ell)\ge A(s)+\delta
+ \qquad(s\in K_0,\ \ell\ge X(s)-\rho).
+\end{equation}
+We work over such an interval, enlarged slightly at its
+interior endpoints when needed.
+\subsection{The cost of reaching an exterior point}
+Fix $\xi=X(s)+z$ with $0<z\le z_0$. Consider starts
+$(r,l,h)=(r,X(r),0)$, $0\le r<s$, and
+$(0,\ell,H(\ell))$ with $0<\ell\le\xi$, $H(\ell)<\infty$.
+Use only those for which the straight line from $(r,l)$
+to $(s,\xi)$ lies on or above $X$ throughout. Define
+\begin{equation}\label{eq:rate}
+ I(s,\xi)=\min\left\{h+\frac{(\xi-l)^2}{4(s-r)}
+                           -A(s)+A(r)\right\}.
+\end{equation}
+Write $K(s,\xi)$ for the set of half-slopes
+$k=(\xi-l)/(2(s-r))$ of minimizing lines.
+
+A line of duration $z/L$ from the front is available for fixed
+$L>\Lip(X)$ and small $z_0$, and gives $I\le C z$.
+Costs of ordinary lines tend to infinity as $r\uparrow s$
+locally uniformly for $z>0$. Hence the minimum is attained
+by compactness and lower semicontinuity, counting $\ell=0$
+as an ordinary start. All costs are nonnegative by
+\eqref{eq:line}, and equality would give a permitted arrival
+beyond $X(s)$. Thus $I>0$. Choose $Cz_0<\delta/4$ with
+$\delta$ as in \eqref{eq:marginI}. Every minimizing initial
+start then has $\ell<X(s)-\rho$. All minimizing half-slopes
+are bounded below by $\min(c_0/2,\rho/(2S))>0$.
+
+To estimate the solution from above we need to consider every
+emission time, including starts whose straight lines would
+cross the front. Remove the line constraint and allow initial
+starts beyond $\xi$ as well. With $k$ ranging over bounded,
+nonnegative, nonincreasing functions on $[r,s]$, put
+\begin{equation}\label{eq:dual}
+ \begin{split}
+ \cJ_{r,l,h}(s,\xi)=h+\sup_k\bigg\{&
+     \int_r^s (kX'-k^2-a)\dd v\\
+     &+k(s-)(\xi-X(s))-k(r+)(l-X(r))\bigg\}.
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{lem:dual}
+On this exterior region, $I=\inf_{r,l,h}\cJ_{r,l,h}$ and
+$I$ is continuous. For each fixed interior point and $b\to0$
+there are numbers $\mu_b$ such that
+\begin{equation}\label{eq:minor}
+ I(s,\xi+b)\ge I(s,\xi)+\mu_b b,\qquad
+ \dist(\mu_b,K(s,\xi))\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $l<\xi$ let $B$ be the least concave majorant of $X$ on
+$[r,s]$ with endpoint values raised to $l,\xi$. It is
+nondecreasing. Integration by parts against $-\dd k\ge0$
+bounds the linear terms in \eqref{eq:dual} by $\int_r^s kB'$.
+Equality holds for $k=B'/2$, whose variation in the interior
+is supported on contacts. Completing the square gives
+\begin{equation}\label{eq:termweight}
+ \begin{aligned}
+ \cJ_{r,l,h}&=h+\int_r^s((B')^2/4-a)\dd v,\\
+ k(s-)&=\tfrac12\min\left\{\frac{\xi-l}{s-r},\
+          \inf_{r<v<s}\frac{\xi-X(v)}{s-v}\right\}.
+ \end{aligned}
+\end{equation}
+The final straight portion of $B$ starts either at $r$ or at
+a later contact. In the latter case the preceding cost is
+nonnegative. Indeed on each interval off the contact set use
+\eqref{eq:line}, paying $h$ on the first if $l>X(r)$,
+and on the contact set use $X'\ge2\sqrt a$ almost everywhere.
+Thus $\cJ_{r,l,h}\ge I$, with the straight line cost itself
+when the line is permitted. For $l\ge\xi$, $k=0$ already
+gives a lower bound $\delta$ by \eqref{eq:marginI}.
+This proves the equality of infima.
+
+Lower semicontinuity of $I$ follows by compactness of minimizing
+starts. For upper semicontinuity keep such a start fixed in
+\eqref{eq:dual}. Nearby maximizing weights are bounded by
+half the larger of $\Lip(X)$ and $(\xi-l)/(s-r)$ at the
+corresponding endpoint. This follows from the initial slope
+in \eqref{eq:endpoints}, since $l\ge X(r)$. Rescale
+to a common interval. The linear part varies uniformly on
+this bounded monotone class by integration by parts and
+continuity of $X$, and the remaining integrals do also.
+Hence $\cJ$ at the fixed start is continuous.
+
+For \eqref{eq:minor} select a minimizing start at $\xi+b$.
+In its dual functional use the maximizing weight for $\xi$
+at that same start. Its terminal value $\mu_b$ gives the
+inequality. Each limit of these starts minimizes at $\xi$
+by continuity and lower semicontinuity of the initial cost.
+The terminal weight in \eqref{eq:termweight} varies continuously
+with the start near these limits. Indeed $\xi-X(s)>0$, so
+$(\xi-X(v))/(s-v)\to\infty$ as $v\uparrow s$. Thus we may
+restrict the infimum to times bounded away from $s$, including
+$v=r$ by continuity. For a permitted limiting line the terminal
+weight is its half-slope. This gives the distance assertion.
+\end{proof}
+\subsection{Exponential order and logarithmic slopes}
+The minimization describes both the size of $u$ and a range
+of possible spatial derivatives. The derivative estimate needs
+a separate argument even where the minimizing line is unique.
+
+\begin{proposition}\label{prop:rate}
+Along the subsequence of \eqref{eq:subcost}, locally uniformly
+for $s\in K_0$ and $0<\xi-X(s)<z_0$,
+\begin{equation}\label{eq:Ilaw}
+ -T^{-1}\log u(sT,\xi T)\longrightarrow I(s,\xi).
+\end{equation}
+At converging slow coordinates in this region the values of
+$-u_x/u$ are bounded, with all limits in
+$[\min K(s,\xi),\max K(s,\xi)]$ at the limiting point.
+The limit \eqref{eq:Ilaw} also holds with $u(sT,\xi T)$
+replaced by $\sup_{x\ge T\xi}u(sT,x)$.
+\end{proposition}
+
+\begin{proof}
+We establish the lower and upper bounds on the solution, then
+estimate its derivative over a shorter final time interval.
+
+\head{Step 1. Lower bound on the solution.}
+At the limit of the observation points choose a minimizing line
+with half-slope $k>0$. For an ordinary start $r>0$ we have
+a seed at distance $o(T)$ from $TX(r)$ by \eqref{eq:position}
+and \eqref{eq:grad}. For $(r,l,h)=(0,0,0)$ use
+\eqref{eq:seedmass}. For $(0,\ell,H(\ell))$ with $\ell>0$
+we must locate mass near $T\ell$.
+We have
+$H(\ell+\alpha)>H(\ell)$ for all $\alpha>0$. Indeed if $H$
+were constant just to the right, increasing the start slightly
+would preserve the line constraint and strictly reduce the
+cost. Thus there are rational points arbitrarily close on the
+left and right with limiting costs respectively at most and
+strictly above $H(\ell)$. For small $\tau>0$ this gives a unit
+interval at distance at most $\alpha T+1$ from $T\ell$ of
+mass at least $\e^{-T(H(\ell)+\tau)}$, for all large $T$.
+Here $\tau$ is chosen smaller than the strict cost gap on
+the right.
+
+After one heat time unit use \eqref{eq:sine}, changing
+$\lambda^2$ to $k^2+\eta$ and, for an initial start, increasing
+$h$ by $2\tau$. The time factor stays at most one by
+\eqref{eq:line}, including at nearby terminal times by the
+strict margin near $s$. Choose the physical speed so the
+midpoint of the moving interval reaches the observation point.
+It differs from $2k$ by $O(\alpha)+o(1)$. For fixed $\eta>0$
+take $\alpha$ sufficiently small, then $R$ large and the
+amplitude small. The residual in \eqref{eq:sineres} is
+nonpositive with $k^2+\eta$ in place of $\lambda^2$.
+At the midpoint we therefore have
+\[
+ \limsup_{T\to\infty}-T^{-1}\log u(t,x)
+ \le I(s,\xi)+\eta(s-r)+2\tau
+ \qquad\big((t,x)/T\to(s,\xi)\big).
+\]
+Let $\tau,\eta$ decrease to zero.
+
+\head{Step 2. Upper bound on the solution.}
+Fix small $\alpha,\sigma>0$ and work on
+$w=x-T(X(t/T)+\alpha)>0$ from time one.
+Lemma~\ref{lem:upperH} gives $f(t/T,u)\le(a(t/T)+\sigma)u$
+there for large $T$. Multiply $u$ by a smooth cutoff vanishing
+near $w=0$ and equal to one for $w\ge1$. By \eqref{eq:grad}
+the product is bounded above by the solution of
+\eqref{eq:halfheat} with $F'=X'$, the cut-off initial values
+and source $C\1_{[0,1]}(w)$.
+For the source at time $rT$ with $s-r$ bounded below, use
+\eqref{eq:tilt} with the maximizing weight in \eqref{eq:dual}
+for $(r,X(r),0)$. Its bound is uniform for observations on a
+compact subset of the region. At any $x\ge T\xi$, the logarithm
+of this contribution divided by $T$ is at most
+\[
+ -\cJ_{r,X(r),0}(s,\xi)+\sigma S+C(\alpha+T^{-1}).
+\]
+For short durations first take a constant weight large enough
+that its product with the minimum distance $\xi-X(s)$ exceeds
+$\sup I+1$ on the compact set. Then take $\alpha$ and the
+durations sufficiently small. For this constant $k$ the
+scaled logarithm is at most
+$-k(\xi-X(s)-\alpha)+C_k(s-r)+O(1/T)\le-\sup I$
+for large $T$, by \eqref{eq:tilt}. Integrating the source
+costs only a factor $O(T)$.
+
+For the initial data choose $R_0$ so large that
+$\Hm(R_0)>A(S)+\sup I+2$. Beyond $TR_0$ use
+\eqref{eq:onecost} and weight zero. Divide the remaining
+initial data into $O(\sqrt T)$ intervals of length at most
+$\sqrt T$. For each $T$ select one interval whose
+contribution has largest supremum on the observed right
+half-line. The sum is bounded by this supremum times
+$O(\sqrt T)$. Along a sequence of observations tending to
+$(s,\xi)$, pass to a subsequence on which the left endpoint
+of the selected interval divided by $T$ tends to $l$.
+All its points have the same scaled limit. By \eqref{eq:subone}
+the limiting lower bound on the cost of this interval is
+$H(l)$, with the trivial bound zero at $l=0$.
+If $H(l)=\infty$, weight zero suffices. Otherwise,
+for $l<\xi$ use the maximizing weight for $(0,l,H(l))$
+at the limiting observation, rescaled linearly from $[0,s]$
+to the actual slow interval starting at $1/T$. The linear
+terms in \eqref{eq:tilt} converge by integration by parts,
+as in Lemma~\ref{lem:dual}. The bin width gives an $o(1)$
+error in slow space. For $l\ge\xi$ take weight zero and use
+\eqref{eq:marginI}. In either case the upper limit of the
+scaled logarithm is at most
+$-I(s,\xi)+\sigma S+C\alpha$ with $C$ independent of
+$\alpha,\sigma$. All terminal weights are nonnegative, so
+the bound holds uniformly farther right too. Taking
+$\alpha,\sigma\downarrow0$ proves \eqref{eq:Ilaw}.
+
+\head{Step 3. The gradient.}
+On nested compact neighborhoods in the exterior let
+$u\le\e^{-cT}$ on the larger and $u\ge\e^{-CT}$ on the
+smaller. For fixed small $h>0$ propagate $u$ over the last
+$hT$ units by diffusion and linear growth $a$ alone, obtaining
+$L_h$. On the smaller neighborhood, for $h$ sufficiently small,
+\begin{equation}\label{eq:heatclose}
+ |u-L_h|+|u_x-(L_h)_x|\le\e^{-c'T}u
+\end{equation}
+for some $c'>0$. Indeed the omitted source is $O(u^2)$.
+For time lag $l\le hT$ and distances less than $\alpha T$,
+choose $h,\alpha$ small enough to stay in the larger set and
+bound one factor by $\e^{-cT}$. For the other use
+$G_l*u(t-l)\le u(t)$ and \eqref{eq:heatgrad} with $b=u(t,x)$.
+The resulting relative error is bounded by a polynomial in
+$T$ times $\exp((\|a\|_\infty h-c)T)$. The outer Gaussian
+tails, also for the derivative, cost at most a polynomial
+times $\exp((\|a\|_\infty h-\alpha^2/(8h))T)$ in absolute
+value. Taking $h$ last proves \eqref{eq:heatclose}.
+
+The function $-T^{-1}\log L_h(sT,\xi T)$ has second $\xi$
+derivative at most $1/(2h)$. Indeed after extraction of the
+Gaussian quadratic the logarithm of the remaining exponential
+integral is convex by H\"older's inequality. The first
+derivative differs from $-u_x/u$ by $o(1)$ by
+\eqref{eq:heatclose} and \eqref{eq:grad}. The upper tangent
+bound with remainder $b^2/(4h)$, applied at increments $b$
+of both signs, now bounds these derivatives by fixed secants
+and an $O(|b|/h)$ error. Every limit $p_0$ satisfies
+\[
+ I(s,\xi+b)\le I(s,\xi)+p_0 b+b^2/(4h).
+\]
+Combining with \eqref{eq:minor} and letting $b$ tend to
+zero first from the right and then from the left gives
+$p_0\ge\min K(s,\xi)$ and $p_0\le\max K(s,\xi)$.
+\end{proof}
+\subsection{Limiting exponents on approach to the front}
+A minimizing line of positive limiting duration must become
+active. A line of vanishing duration has a different lower
+bound on its cost. These two observations give the boundary
+information needed at small heights.
+
+\begin{lemma}\label{lem:edge}
+Suppose $X$ is differentiable at $s\in(0,S)$ with
+$a_0=a(s)>0$. Write $c=X'(s)$ and $n=\nu_-(s,c)$.
+For $v\to s$, $z\downarrow0$ and $k\in K(v,X(v)+z)$,
+\begin{equation}\label{eq:Kedge}
+ \liminf k\ge n,\qquad k\to n\quad\text{if }c>c_*(s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $I(v,X(v)+z)\le C z$. A limiting minimizing line
+of positive duration therefore satisfies the equalities
+of an active segment, with limiting cost $h$. For an initial
+line $h\ge\Hm(\ell)$ at the limiting start, even if $\ell=0$.
+The prefix inequalities follow from \eqref{eq:line} before
+passage to the limit. Strict cost reduction is impossible by
+\eqref{eq:startcompact} and Lemma~\ref{lem:cap}. Thus the
+limit is active for $\Hm$ and its half-slope is $n$ by
+Proposition~\ref{prop:reg}. A line of duration $l\to0$
+is ordinary and has half-slope $(c+o(1)+z/l)/2$ by
+\eqref{eq:strictdiff}. This proves the lower bound.
+
+If $c>c_*(s)$, $V_{\Hp}$ is continuous at $s$ by
+Proposition~\ref{prop:reg} and $Z=X$. At each nearby $v$ take
+a maximizing arrival for $\Hp$. Its length is bounded below
+by Step~1 of Proposition~\ref{prop:reg} since
+$V_{\Hp}(v)-c_*(v)$ stays positive and bounded away from zero.
+Its exponent tends to $n$ by \eqref{eq:support} and
+\eqref{eq:defV}. For an initial arrival at $v$ from $\ell$,
+if $H(\ell)<\Hp(\ell)$, Lemma~\ref{lem:cap} and
+\eqref{eq:startcompact} give
+\[
+ X[H](v)\ge\ell+\cE(0,v;H(\ell))
+ >\ell+\cE(0,v;\Hp(\ell))=X[\Hp](v)=X(v),
+\]
+contrary to $X[H]=X$. Thus the initial cost is the same.
+Raising the endpoint by $z$ keeps the line above $X$ by
+\eqref{eq:support}. Thus $I(v,X(v)+z)\le(n+o(1))z$ by
+\eqref{eq:rate}. For a short line put
+$c_l=(X(v)-X(v-l))/l$, $a_l=(A(v)-A(v-l))/l$. Its cost
+divided by $z$ is
+\[
+ \frac{c_l}2+\frac{z}{4l}+\frac lz\left(\frac{c_l^2}4-a_l\right)
+ \ge\frac{c_l+\sqrt{c_l^2-4a_l}}2
+ \longrightarrow\nu_+(s,c)>n .
+\]
+Here $c>2\sqrt{a_0}$ guarantees the strict gap. Hence no such
+line minimizes, proving \eqref{eq:Kedge}.
+\end{proof}

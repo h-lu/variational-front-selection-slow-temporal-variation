@@ -1,0 +1,344 @@
+\section{Geometry of the limiting position}\label{sec:geom}
+
+In this section we take $a,c_*$ continuous,
+$c_*\ge2\sqrt a\ge0$ and $c_0>0$, and work with
+$Y=X[H]$. We first allow a lower semicontinuous nondecreasing
+cost, with $H(\ell)\ge d\ell$ for some $d>0$. Such costs
+will occur on subsequences even when both limiting costs are
+regular. We impose regularity when proving the velocity formula.
+
+\subsection{Displacement at a prescribed initial cost}
+A subinterval of an admissible segment need not be admissible.
+To cut a segment, we must replace its chord by several chords
+and possibly some intervals of wave propagation.
+
+Write $\lc B$ for the least concave majorant of $B$ on $[r,s]$.
+We use functions Lipschitz in the interior whose endpoint
+values are at least their respective one-sided limits.
+The majorant agrees with $B$ at the endpoints. Its graph is the
+upper boundary of the convex hull of the closed hypograph and is
+affine on each component of $\{\lc B>B\}$. On the contact set
+$\lc B'=B'$ almost everywhere, by differentiation at density
+points. For $r<s$ the endpoint slopes are
+\begin{equation}\label{eq:endpoints}
+ (\lc B)'_+(r)=\sup_{r<v\le s}\frac{B(v)-B(r)}{v-r},
+ \qquad
+ (\lc B)'_-(s)=\inf_{r\le v<s}\frac{B(s)-B(v)}{s-v}.
+\end{equation}
+Indeed the lines of these slopes through the respective endpoints
+majorize $B$, while concavity gives the opposite bounds.
+The majorants below have bounded slopes. If $B(s)=\max B$,
+these slopes are nonnegative.
+
+For $0\le h\le A(s)-A(r)$ take
+\begin{equation}\label{eq:effective}
+ B(v)=\begin{cases}
+ 0,&v=r,\\
+ A(v)-A(r)-h,&r<v\le s,
+ \end{cases}\qquad
+ \cE(r,s;h)=2\int_r^s\sqrt{\lc B'(v)}\dd v .
+\end{equation}
+Use $\cE(r,r;0)=0$. All slopes in \eqref{eq:effective} are
+between zero and $\max a$. With $(r,z,h)=(r,Y(r),0)$ or
+$(0,\ell,H(\ell))$ as in Definition~\ref{def:X}, we have
+\begin{equation}\label{eq:Ed}
+ Y(s)\ge z+\cE(r,s;h).
+\end{equation}
+Indeed, each open interval off the contact set gives an admissible
+linear segment. For $h>0$ the first such interval starts at zero
+and pays the initial cost. On the contact set,
+$c_*\ge2\sqrt{\lc B'}$ almost everywhere. Using finitely many
+of the open intervals, including the first when $h>0$, and
+waves on the remaining gaps proves \eqref{eq:Ed} on passage to
+the limit. An ordinary start uses partitions approaching $Y(r)$.
+
+The cost affects only the largest slopes. Write $w_{r,s}$ for the
+derivative of the least concave majorant of $A$ on $[r,s]$.
+The next formula will also be useful for fixed exponential tails.
+
+\begin{lemma}\label{lem:cap}
+For $r<s$, let $m(h)=\sup_{r<v\le s}(A(v)-A(r)-h)/(v-r)$.
+In \eqref{eq:effective},
+\begin{equation}\label{eq:cap}
+ \lc B'=\min(w_{r,s},m(h)),\qquad
+ \int_r^s(w_{r,s}-\lc B')\dd v=h.
+\end{equation}
+The displacement $\cE$ is jointly continuous on its domain
+and strictly decreasing in $h$ for fixed $r,s$ with $A(s)>A(r)$.
+\end{lemma}
+
+\begin{proof}
+For $h>0$, some $b>r$ attains the supremum. The line
+$A(r)+h+m(h)(v-r)$ majorizes $A$ and touches it at $b$.
+It therefore has the same properties for $\lc A$.
+The graph of $\lc B$ consists of $m(h)(v-r)$ up to $b$ and
+$\lc A(v)-A(r)-h$ thereafter. This function is concave and
+majorizes $B$. Conversely every concave majorant dominates the
+first chord and, after addition of $A(r)+h$, majorizes $A$.
+This proves the slope formula, immediate also for $h=0$.
+Integration gives the second identity. As $h$ increases, the
+slopes decrease on a set of positive measure and increase
+nowhere. For continuity, rescale to $[0,1]$ when $r<s$.
+Uniform convergence of the functions, including the common
+value at zero, implies uniform convergence of the majorants.
+Their derivatives converge almost everywhere by concavity,
+and are uniformly bounded. On the diagonal use
+$\cE\le2(s-r)\sqrt{\max a}$.
+\end{proof}
+
+For $r<s$ define $D(r,s)$ by taking the supremum of the
+\emph{sum} of the displacements over all finite partitions
+of $[r,s]$ as in Definition~\ref{def:X}. Each interval can
+carry either a wave or an ordinary linear segment. These
+choices can be mixed, and no initial payment is allowed.
+Set $D(s,s)=0$. Isolating the possible use of the initial
+tail gives
+\begin{equation}\label{eq:startcompact}
+ Y(s)=\sup_{\substack{0\le r\le s,\ \ell\ge0\\ H(\ell)\le A(r)}}
+ \{\ell+\cE(0,r;H(\ell))+D(r,s)\}.
+\end{equation}
+An admissible first linear segment has affine majorant and
+thus gives exactly its indicated displacement. The reverse
+inequality follows from \eqref{eq:Ed} and concatenation.
+The choice $r=\ell=0$ includes the step value $D(0,s)$.
+If we reduce the cost, every feasible pair remains feasible
+and its value cannot decrease by Lemma~\ref{lem:cap}. Thus
+$Z\le X$ in Theorem~\ref{thm:selection}.
+
+For a step with $c_*=2\sqrt a$ throughout, the formula simplifies to
+\begin{equation}\label{eq:linear}
+ D(0,s)=2\int_0^s\sqrt{w_{0,s}(v)}\dd v .
+\end{equation}
+To prove the upper bound take $p=1/\sqrt{w_{0,s}}$, bounded and
+nondecreasing since $\min a>0$ in this case. On an ordinary
+linear interval $[r,b]$,
+\[
+ \int_r^b p(a-\lambda^2)\dd v
+ =-\int_r^b [A(v)-A(r)-\lambda^2(v-r)]\dd p(v)\ge0 .
+\]
+Thus both kinds of displacement are bounded by the integral
+of $p^{-1}+pa$, using $p^{-1}+p\lambda^2\ge2\lambda$.
+The measure $\dd p$ is supported on contacts of $\lc A$ with
+$A$, so $\int_0^s p(a-w_{0,s})=0$ by the same integration by
+parts. The lower bound is \eqref{eq:Ed}.
+\subsection{Truncation and supporting lines}
+From now on in this section take $H$ regular. We will need
+uniform control of the cost of cutting even where $a$ vanishes.
+
+\begin{lemma}\label{lem:trim}
+The suprema over partitions defining $Y$ and $D$ are unchanged
+if we retain all wave segments and restrict only the linear
+segments as follows. For ordinary starts require
+$\lambda\ge c_0/2$. For paid initial starts require $\lambda\ge d$
+with $d$ as in \eqref{eq:lowercost}. All active linear segments
+satisfy these bounds. The functions $Y$ and $D$ are Lipschitz, and
+$Y(s)-Y(r)\ge c_0(s-r)$. The supremum in \eqref{eq:startcompact}
+is attained and $H(Y(s))>A(s)$ for $s>0$.
+\end{lemma}
+
+\begin{proof}
+We first improve slow segments, then cut the remaining ones.
+
+\head{Step 1. Lower bounds on $\lambda$.}
+A wave improves any ordinary segment with $\lambda<c_0/2$.
+For an initial segment ending at $s$ with $\lambda<d$ we have
+$m(h)=\lambda^2$ in Lemma~\ref{lem:cap}. Decrease $h$ to
+$h'\ge0$ until $m(h')=d^2$, stopping at zero if $m(0)\le d^2$.
+The function $m$ is continuous for $h>0$ by compactness away
+from the starting point, and $m(h)\uparrow m(0)$ as $h\downarrow0$.
+If $h'>H(0+)$ write $h'=H(\ell')$. Otherwise set $\ell'=0$.
+In either case $h-h'\ge d(\ell-\ell')$, using
+$H(\ell)-H(0+)\ge d\ell$ in the second case.
+
+The new slopes $w$ in \eqref{eq:cap} lie between $\lambda^2$
+and $d^2$. Therefore
+\[
+ \cE(0,s;h')-2s\lambda
+ =2\int_0^s\frac{w-\lambda^2}{\sqrt w+\lambda}\dd v
+ >\frac{h-h'}d\ge\ell-\ell' ,
+\]
+where $0/0$ contributes zero. If $\ell'=0$ we may reduce
+the cost further to zero. If $\ell'>0$ the first new exponent
+is $d$. The finite approximations in \eqref{eq:Ed}, followed
+by replacement of slow ordinary segments, give the claimed
+strict improvement.
+
+\head{Step 2. A cut at $u$.}
+Consider a linear segment satisfying Step~1 on $[r,b]$
+with $r<u<b$.
+If $A(u)-A(r)\ge h$, the slopes $w$ for \eqref{eq:effective}
+on $[r,u]$ satisfy $0\le w\le\lambda^2$ by \eqref{eq:prefix}.
+The loss on cutting the segment is at most
+\begin{align}
+ 2\lambda(b-r)-\cE(r,u;h)
+ &=2\lambda(b-u)+
+       2\int_r^u\frac{\lambda^2-w}{\lambda+\sqrt w}\dd v,
+ \label{eq:cut}\\
+ \int_r^u(\lambda^2-w)\dd v&=\int_u^b(a-\lambda^2)\dd v .
+ \label{eq:budget}
+\end{align}
+This is $O(b-u)$ by Step~1. Otherwise the segment is initial,
+$\lambda^2 b\le\int_u^b a$, and $\ell\le A(b)/d$, so its
+entire value is $O(b-u)$. All segments to the right have
+value bounded by a constant times their length, including
+an initial segment when $u=0$. A wave may simply be cut.
+Taking suprema and appending waves give the two bounds on
+increments of $Y$.
+
+The estimate for the terminal argument of $D$ is uniform
+in the start. Appending partitions also gives
+$D(r,s)\ge D(r,u)+D(u,s)$ and $Y(s)\ge Y(u)+D(u,s)$.
+Deleting the beginning of an ordinary linear
+segment costs at most $2\lambda$ per unit time removed.
+Indeed every suffix average of $a$ is at least $\lambda^2$,
+so on the retained interval all slopes in \eqref{eq:effective}
+are at least $\lambda^2$. This proves Lipschitz continuity
+in the other argument as well. Now \eqref{eq:startcompact}
+has a compact feasible set and an upper semicontinuous
+objective by Lemma~\ref{lem:cap}. Finally, if $H(Y(s))\le A(s)$,
+take $\ell=Y(s)>0$ and $r=s$ there. Strict inequality would
+give positive additional displacement. Equality would yield
+an active initial segment with $\lambda=0$, excluded in Step~1.
+\end{proof}
+
+Two consequences compare the graph of $Y$ with straight lines.
+For every active linear segment,
+\begin{equation}\label{eq:support}
+ Y(v)\le z+2\lambda(v-r)\quad(r\le v\le s),
+ \qquad \lambda^2\le a(s).
+\end{equation}
+In fact the suffix argument in Lemma~\ref{lem:trim} gives
+$Y(s)\ge Y(v)+2\lambda(s-v)$, and we let the suffix length
+tend to zero in the average of $a$. Conversely, for either
+kind of start and $k\ge0$, if $z+2k(v-r)\ge Y(v)$ on
+$[r,s]$, then
+\begin{equation}\label{eq:line}
+ A(v)-A(r)-h\le k^2(v-r)\qquad(r\le v\le s).
+\end{equation}
+Otherwise a maximizing prefix of average greater than $k^2$
+would give an admissible segment overtaking the line. If the
+supremum is approached only as $v\downarrow r$, then $h=0$
+and $a(r)>k^2$. A short wave overtakes the line in that case.
+\subsection{Velocity at the end of a segment}
+We now compute the one-sided velocities. The main point is to
+control a change of the maximizing start when the observation
+time changes. There may be infinitely many such changes.
+
+\begin{proposition}\label{prop:reg}
+The maximum in \eqref{eq:defV} exists. On $(0,S)$ the function
+$V_H$ is right continuous with left limits, and
+$Y'_-(s)=V_H(s-)\le V_H(s)=Y'_+(s)$.
+At an interior differentiability point $s$ of $Y$,
+\begin{equation}\label{eq:strictdiff}
+ \lim_{u<v,\,u,v\to s}\frac{Y(v)-Y(u)}{v-u}=Y'(s).
+\end{equation}
+Every active exponent there solves
+$\lambda+a(s)/\lambda=Y'(s)$ and is at most $\sqrt{a(s)}$.
+\end{proposition}
+
+\begin{proof}
+We write $V=V_H$. We first bound secants by cutting a
+nearly optimal partition. Extension of a fast segment will
+then give both a right derivative and persistence of its
+lower bound for nearby times.
+
+\head{Step 1. Compactness of arrivals.}
+Consider restricted linear segments ending at $b\to s>0$
+with $Y(b)-z-2\lambda(b-r)\to0$, where $z$ is as in
+\eqref{eq:active}. All starts and costs are bounded.
+A limit of positive duration is active. The only issue
+is a limit of initial costs $h$ larger than $H(\ell)$
+at the limiting point, possibly zero. By \eqref{eq:prefix}
+the limiting displacement from that point is $\cE(0,s;h)$.
+Replacing $h$ by $H(\ell)$ strictly increases it by
+Lemma~\ref{lem:cap}, contradicting \eqref{eq:startcompact}.
+For vanishing duration the segments are ordinary,
+$\lambda^2\to a(s)$ and $\lambda\ge c_0/2$. The limiting
+arrival speed is then $2\sqrt{a(s)}\le c_*(s)$.
+These facts prove attainment in \eqref{eq:defV} and upper
+semicontinuity of $V$.
+
+\head{Step 2. Upper bounds on secants.}
+Take $u<v$ tending to $s>0$. Choose a restricted partition
+for $v$ as in Lemma~\ref{lem:trim} with error $o(v-u)$. Let $[r,b]$ be the interval
+with $r\le u<b$. All later intervals have displacement per
+unit time at most $c_*(s)+o(1)$ by continuity and their short
+length. This bound also applies to $[u,b]$ for a wave.
+
+If $[r,b]$ is linear, the deficit in Step~1 is at most
+the partition error, by replacement of the prefix through
+$b$. Pass to a convergent subsequence. For a positive
+limiting duration we eventually have $A(u)-A(r)\ge h$,
+since $A(b)-A(r)-h=\lambda^2(b-r)$ stays positive and
+bounded away from zero. For a vanishing duration $h=0$.
+For $r<u$, the slopes $w$ in \eqref{eq:cut} are uniformly $\lambda^2+o(1)$. The upper bound follows
+from the prefix condition. For the lower bound, take the
+infimum of the suffix slopes. Suffixes of positive limiting
+length satisfy the bound by \eqref{eq:prefix}, including
+the full interval with its cost. Shorter suffixes have
+average tending to $a(s)\ge\lim\lambda^2$.
+Consequently \eqref{eq:cut} and \eqref{eq:budget} give
+\begin{equation}\label{eq:cut1}
+ Y(b)-Y(u)\le
+ \big(\lambda+a(s)/\lambda+o(1)\big)(b-u)
+ +\text{partition error}.
+\end{equation}
+When $r=u$ the estimate follows from $h=0$ and continuity
+of $a$. By Step~1 the upper limit of the secants is at most
+$V(s)$.
+
+\head{Step 3. Right extension.}
+If $V(u)>c_*(u)$, a maximizing arrival has $\lambda^2<a(u)$
+by \eqref{eq:support}. Thus its average
+$(A(v)-A(r)-h)/(v-r)$ increases just to the right of $u$.
+All prefix inequalities persist, and the derivative of the
+extended displacement at $u$ is $\lambda+a(u)/\lambda$.
+If $V(u)=c_*(u)$ we append a wave. Together with Step~2
+this proves $Y'_+(u)=V(u)$. Moreover, locally in $(0,S)$, for any fixed
+$\delta>0$ the estimate
+\begin{equation}\label{eq:extension}
+ Y(v)-Y(u)\ge (V(u)-o(1))(v-u)\qquad(v\downarrow u)
+\end{equation}
+is uniform for $V(u)\ge c_*(u)+\delta$. Indeed the duration
+and $a(u)-\lambda^2$ are bounded below by positive constants
+by Step~1. The derivative of the extended displacement thus
+has a common modulus of continuity.
+
+\head{Step 4. One-sided continuity.}
+We claim that $\liminf(V(v)-V(u))\ge0$ for $u<v$ tending
+to any common interior point $s$. It suffices to consider
+$V(u)\ge c_*(u)+\delta$. Fix a small number $\alpha>0$,
+less than $\delta/4$. For all sufficiently close pairs,
+every partition as in Step~2 of error at most $(v-u)^2$
+has a linear crossing interval $[r,b]$ of duration bounded
+away from zero, with
+\[
+ \lambda+a(b)/\lambda\ge V(u)-\alpha .
+\]
+Indeed otherwise a sequence of such partitions contradicts
+\eqref{eq:extension} by Step~2, since waves, short segments
+and all later increments have speed at most $c_*(s)+o(1)$
+in the secant estimate. In particular $a(b)-\lambda^2$
+is bounded away from zero. We can extend the crossing
+segment from $b$ to $v$ at arrival speed at least $V(u)-2\alpha$
+throughout, by the argument of Step~3. This exceeds the
+displacement per unit time of every later segment. For each
+fixed pair let the partition error go to zero. The extended
+segments have deficits tending to zero at $v$, so by Step~1
+$V(v)\ge V(u)-2\alpha$. Letting $\alpha\downarrow0$ proves
+the claim.
+
+Upper semicontinuity now gives right continuity. Distinct left
+upper and lower limits would give arbitrarily close ordered
+pairs with a fixed downward difference. Thus $V(s-)$ exists
+and is at most $V(s)$. Jumps of size at least any fixed
+positive number are locally finite by these one-sided limits.
+Since $Y$ is Lipschitz with derivative $V$ almost everywhere,
+integration gives the left derivative and \eqref{eq:strictdiff}.
+
+Finally cut any fixed active segment at $u\uparrow s$.
+The calculation of \eqref{eq:cut1} has zero deficit here,
+so $Y'_-(s)\le\lambda+a(s)/\lambda\le V(s)$.
+At differentiability both bounds agree, and \eqref{eq:support}
+gives the asserted root.
+\end{proof}

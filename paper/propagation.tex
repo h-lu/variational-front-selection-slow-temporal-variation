@@ -1,0 +1,368 @@
+\section{Propagation from a bounded interval}\label{sec:pos}
+
+We prove the position estimates using two comparisons in physical
+space. A fixed amount of mass on a bounded interval suffices to
+start any finite sequence of ordinary segments. To bound the
+position from above we follow a slightly faster path than the
+one in Definition~\ref{def:X} and control all disturbances
+that enter the region ahead of it.
+
+\subsection{Growth from a seed}
+A seed will mean a lower bound on the integral of the solution
+over an interval of fixed length by a fixed positive number.
+The following estimates are uniform in the center of the
+interval and the starting time, as long as the evolution stays
+in the stated time range.
+
+\begin{lemma}\label{lem:massfill}
+From a seed at $(t_*,x_*)$ the solution tends to one uniformly
+on $|x-x_*|\le v_0(t-t_*)$ as $t-t_*\to\infty$, for some
+$v_0>0$ depending on the seed bounds and \eqref{eq:g}.
+At time one, for $d_1\ge1$,
+\begin{equation}\label{eq:envelope}
+ c\M_T(x)\le\sup_{w\ge x}u(1,w)
+      \le C\big(\M_T(x-d_1)+\e^{-d_1^2/8}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:g} there is $\kappa>0$ with
+$f(s,u)\ge\kappa u^2(1-u)$ uniformly. Indeed $g(s,u)/u$
+is bounded below by a positive constant near a zero of
+$a$ by the derivative assumption, and elsewhere by compactness.
+Translate the seed to the origin. At time $N^2$ the heat
+contribution alone is at least $c/N$ on $[-N,N]$ for large
+$N$. With $j=\pi/(2N)$ take
+\[
+ w(x)=16j^2\cos^2(jx)/\kappa\quad(|x|\le N),\qquad
+ w(x)=0\quad(|x|>N).
+\]
+Here $w''=32j^4/\kappa-4j^2w$ in the interval. If
+$w\ge8j^2/\kappa$, then $\kappa w^2(1-w)\ge32j^4/\kappa$
+for large $N$. Otherwise $w''\ge0$. Thus $w$ is a stationary
+lower solution below the heat bound. Evolution from $w$ with
+reaction $\kappa u^2(1-u)$ increases locally to one, since its
+bounded stationary limit is concave and nonzero on the line.
+This proves uniform filling on every fixed bounded interval.
+
+In particular after a fixed time the solution is at least
+$1/2$ on $[-1,1]$. From this bound it takes a fixed time $L$
+to obtain the same bound on $[-2,2]$, and hence to reproduce
+it on every unit translate in either direction. Iteration
+supplies seeds at every center within distance $n$ after $nL$
+additional time. Taking $v_0<1/(2L)$ leaves a time tending to
+infinity for local filling at each such center.
+
+For \eqref{eq:envelope} use
+$G_1*u_0^T\le u(1)\le\e^C G_1*u_0^T$.
+The lower bound follows by evaluating at the left endpoint of
+each unit interval. At a point $w\ge x$, the part of the
+convolution from $y<x-d_1$ is bounded by the Gaussian tail.
+On the rest, the sum of the kernel suprema over successive unit
+intervals is uniformly bounded.
+\end{proof}
+
+\subsection{Realizing the allowed displacements}
+Suppose a seed is available at time $rT$. For a linear segment on
+$[r,b]$ with $\lambda>0$ choose $0<v<2\lambda$. In a coordinate
+$z$ moving at speed $v$ we use, on $0<z<R$,
+\begin{equation}\label{eq:sine}
+ w=\delta\e^{-vz/2}\sin(\pi z/R)
+       \exp\{T[A(t/T)-A(r)-h-\lambda^2(t/T-r)]\}
+\end{equation}
+and extend by zero. The time factor is at most one and equals
+one at $bT$. In laboratory coordinates the residual satisfies
+\begin{equation}\label{eq:sineres}
+ w_t-w_{xx}-f(t/T,w)
+ \le(v^2/4+\pi^2/R^2+C\delta-\lambda^2)w\le0
+\end{equation}
+for large $R$ and then small $\delta$, since $f(s,w)\ge aw-Cw^2$.
+The positive jumps of $w_x$ at the ends have the required sign.
+At time $rT+1$ the heat contribution of the seed gives a positive
+lower bound on any chosen fixed interval around it. This starts
+\eqref{eq:sine} for $h=0$. More generally if at time zero a unit
+interval has mass at least $\exp(-Th')$ with $h'<h$, we may
+start the initial segment at time one since its exponential
+factor there is at most $\exp(-Th+O(1))$. In both cases a new
+seed is available at the end, within bounded distance of the
+starting point plus $vT(b-r)$.
+
+For a wave interval freeze at $s_0$, and choose $v<c_*(s_0)$
+positive and close to $c_*(s_0)$. At equality $c_*=2\sqrt a$,
+use the spatial factor of \eqref{eq:sine} alone, with
+$v^2/4+\pi^2/R^2+C\delta<a(s_0)$. In the pushed case write
+$c=c_*(s_0)$, $W=W_{s_0,c}$. Use the translating profile
+\begin{equation}\label{eq:pushtrial}
+ (W-\delta\psi)_+,\qquad
+ \psi(z)=1\ \text{far left},\qquad \psi(z)=\e^{-cz/2}\ \text{far right},
+\end{equation}
+with smooth positive interpolation. Since
+$-W'/W\to P(+\infty)>c/2$ by \eqref{eq:proots},
+the truncated profile vanishes sufficiently far right.
+On the set where $V=W-\delta\psi>0$ we have
+\[
+ V''+vV'+f(s_0,V)
+ =(v-c)W'-\delta(\psi''+v\psi'+f_u(s_0,\xi)\psi)
+\]
+for some $\xi$ between $V$ and $W$. The bracket
+is negative on both ends for small $\delta$, since
+$f_u(s_0,1)<0$ and $c^2/4-vc/2+a(s_0)<0$ for $v$ close
+to $c$. On the remaining compact interval $(v-c)W'>0$
+suffices after decreasing $\delta$. Taking the positive part
+preserves the lower inequality. These strict estimates persist
+for slow times near $s_0$, by the uniform margin far left
+and the fixed right cutoff.
+To start \eqref{eq:pushtrial} from a seed we work on the
+half-line to the right of its center. The profile has supremum
+strictly below one. After a bounded wait Lemma~\ref{lem:massfill}
+gives initial order up to the right cutoff and the required
+boundary order at the center for all later times. We start
+with $z=0$ there. At the end of the interval the translating
+profile supplies a seed. Thus no lower bound on the trace far
+to the left is needed.
+
+A finite covering and subdivision of each wave interval allow
+these speeds to approximate $c_*$ uniformly to any prescribed
+accuracy. For a fixed partition the finitely many waits and
+fixed spatial offsets cost $o(T)$ in position.
+The resulting bounds hold on subsequences as well.
+
+\begin{lemma}\label{lem:lower}
+Assume \eqref{eq:g} and \eqref{eq:seedmass}, and let $H$
+be a regular cost. For $s\in(0,S]$ the following implications
+hold, with the cost hypotheses imposed at all $\ell>0$.
+\[
+ \begin{aligned}
+ \limsup_{T\to\infty}H_T(\ell)\le H(\ell)
+    &\ \Longrightarrow\
+    \liminf_{T\to\infty,\,t/T\to s}\Xt(t)/T\ge X[H](s),\\
+ \liminf_{T\to\infty}H_T(\ell)=H(\ell)
+    &\ \Longrightarrow\
+    \limsup_{T\to\infty}\Xt(sT)/T\ge X[H](s).
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Take a time $b<s$ close to $s$ and approximate $X[H](b)$
+by a restricted finite partition as in Lemma~\ref{lem:trim}.
+If it uses an initial point $\ell>0$, fix $0<\alpha<\ell$
+and take
+$H(\ell-\alpha)<h'<H(\ell)$.
+A unit interval of mass at least $\e^{-Th'}$ has left endpoint
+at least $(\ell-\alpha)T$ for all large $T$ in the first
+assertion. In the second it exists along a subsequence for
+this particular start. Only one such choice is needed.
+Otherwise start with \eqref{eq:seedmass}. The constructions
+through time $bT$ produce a seed at a scaled position at least
+the chosen sum minus $\alpha$ and arbitrarily small speed
+errors, up to $o(1)$. The remaining time tends to infinity,
+so Lemma~\ref{lem:massfill} gives any prescribed height.
+Letting the errors tend to zero and $b\uparrow s$ gives
+both assertions by continuity.
+\end{proof}
+\subsection{An upper bound for all emission times}
+A full frozen wave would introduce its infinite tail ahead
+of the front at every time. We keep a finite part of the
+wave and estimate the error of truncation by a linear equation.
+
+\begin{lemma}\label{lem:upperH}
+Let $H$ be regular and $Y=X[H]$. Assume \eqref{eq:g},
+$0\le u_0^T\le1$ and $\liminf H_T(\ell)\ge H(\ell)$
+at every $\ell>0$. Then for each $\delta>0$,
+\begin{equation}\label{eq:upperFW}
+ \sup_{\substack{1\le t\le ST\\ x/T\ge Y(t/T)+\delta}}
+       u(t,x)\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $0<\eta<1$ and put $F(s)=Y(s)+\eta(1+s)$.
+We first bound heat propagation to the right of $TF(t/T)$.
+We then construct the part of the upper solution near the
+front and estimate the source at its cutoff.
+
+\head{Step 1. Decreasing exponential weights.}
+In $w=x-TF(t/T)>0$ let $D_1$ solve
+\begin{equation}\label{eq:halfheat}
+ (D_1)_t=(D_1)_{ww}+F'(t/T)(D_1)_w+
+                    (a(t/T)+\sigma)D_1
+\end{equation}
+with zero Dirichlet data at $w=0$ and bounded nonnegative
+measurable initial data at $rT$. Here $\sigma>0$ is small. For every bounded
+nonnegative nonincreasing $k$ on $[r,s]$,
+\begin{equation}\label{eq:tilt}
+ \|\e^{k(s-)w}D_1(sT)\|_\infty\le
+ \|\e^{k(r+)w}D_1(rT)\|_\infty
+ \exp\left(T\int_r^s(k^2-kF'+a+\sigma)\dd v\right).
+\end{equation}
+For constant $k$ use an exponential upper solution.
+At a downward jump the weighted norm decreases or stays the
+same, and step approximation gives \eqref{eq:tilt}. This
+argument applies to any Lipschitz $F$. For clarity, with
+bounded measurable drift the Dirichlet heat formula gives
+a bounded solution on each finite time interval by iteration.
+Write the drift as $\partial_w(F'D_1)$ and use the
+$O(t^{-1/2})$ integral norm of the differentiated kernel.
+Comparison follows by testing the difference with its positive
+part on bounded intervals and exhaustion, using a growing
+exponential barrier at infinity. The same comparison permits
+piecewise smooth upper functions with a downward jump of
+the spatial derivative and minima of upper functions.
+
+For a source at $rT$ choose $k$ to be half the derivative of
+the least concave majorant of $F$ on $[r,s]$. Then
+$0\le k\le\Lip(F)/2$ and
+\begin{equation}\label{eq:tiltgap}
+ \int_r^s(k^2-kF'+a)\dd v\le-\eta^2(s-r)/4 .
+\end{equation}
+At contacts use $2k=F'\ge2\sqrt a+\eta$ almost everywhere.
+On an interval off the contact set with chord slope $2k$,
+the graph of $Y$ lies below its chord of slope $2k-\eta\ge0$.
+By \eqref{eq:line} the average of $a$ is at most
+$(k-\eta/2)^2$. Since the average of $F'$ is $2k$, the
+mean integrand is at most $-k\eta+\eta^2/4\le-\eta^2/4$.
+
+\head{Step 2. Data already ahead at time one.}
+We claim that the contribution from $D_1(1,w)=u(1,w+TF(1/T))$
+is uniformly $O(\e^{-c_\eta T})$ for $1\le t\le ST$ if
+$\sigma$ is sufficiently small. By \eqref{eq:envelope},
+for each $\ell>0$,
+\begin{equation}\label{eq:onecost}
+ \liminf_{T\to\infty}-T^{-1}\log\sup_{x\ge T\ell}u(1,x)
+ \ \ge H(\ell),
+\end{equation}
+using $d_1=\alpha T$ and then $\alpha\downarrow0$.
+With $k=0$ this suffices for infinite $H$ and also beyond
+a large fixed slow distance when $H$ is finite.
+
+In the finite case split the remainder into finitely many
+bins $\ell\le x/T\le\ell+\eta/4$, $\ell\ge\eta$.
+Put $\ell'=\ell-\eta/2$. If $\ell'\ge Y(s)$ then
+$A(s)\le H(\ell')$ by \eqref{eq:line}, so again take $k=0$.
+Otherwise let $k$ be half the slope of the least concave
+majorant of $Y$ on $[0,s]$ with its initial value raised to
+$\ell'$. Its first chord ends at some $b>0$ with
+$Y(b)=\ell'+2k(0+)b$. Thus $A(b)-H(\ell')\le k(0+)^2b$
+by \eqref{eq:line}. On the rest apply the calculation of
+\eqref{eq:tiltgap} with $\eta=0$. We obtain
+\[
+ \int_0^s(k^2-kY'+a)\dd v+k(0+)\ell'\le H(\ell').
+\]
+The weights are bounded by $\Lip(Y)/2$. Starting at time
+one omits a slow interval of length $1/T$, an $O(1)$ error
+in the exponent of \eqref{eq:tilt}. Also $w/T\le\ell-3\eta/4$
+in the initial bin and $k(1/T+)\le k(0+)$. Since
+$H(\ell)-H(\ell')\ge d\eta/2$, \eqref{eq:onecost} proves the
+claim for $\sigma S<d\eta/4$.
+\head{Step 3. A finite wave profile.}
+Fix $\kappa>0$ small, then decrease $\sigma$ so
+$\sigma<\eta^2/8$ and, with $k_r=c_*(r)/2-\kappa>0$,
+\begin{equation}\label{eq:short}
+ k_r^2-k_r F'(v)+a(v)+\sigma\le-\sigma
+ \quad\text{a.e. on }[r,\min(S,r+\rho)]
+\end{equation}
+for some uniform $\rho>0$. This follows from $F'\ge c_*+\eta$,
+$k_r^2-k_rc_*(r)+a(r)\le\kappa^2$ and uniform continuity.
+
+Take a smooth partition of unity in slow time subordinate
+to a fine finite cover with centers $s_i$. Form the corresponding
+convex combination $P(s,y)$ of $P_*(s_i,y)$. These functions have a common upper bound and
+the uniform lower bound $m>0$ of Lemma~\ref{lem:frozen}. By
+convexity of $EP+g/P$ in $P>0$ and \eqref{eq:ode},
+\begin{equation}\label{eq:test}
+ -P_y+EP+g(s,U)/P\le c_*(s)+\eta/4,\qquad
+ P(s,y)\ge k_s+\kappa/2\quad(y\ge Y_0).
+\end{equation}
+For the first inequality use the oscillation of $c_*$ and
+$g/m$ on each member of the cover. The second follows from
+\eqref{eq:proots} at the finitely many centers for sufficiently
+fine cover and large $Y_0$.
+
+Define $\Phi(s,z)=U(y)$ by $z=\int_0^y P(s,l)^{-1}\dd l$.
+Thus $-\Phi_z=P\Phi(1-\Phi)$, and
+\[
+ |\Phi_s|\le C(1+|z|)\Phi(1-\Phi),\qquad
+ \Phi+|\Phi_z|+|\Phi_{zz}|\le C\e^{-(k_s+\kappa/2)z}
+ \quad(z\ge0).
+\]
+Indeed $P_s,P_y$ are bounded, and integrating the second
+inequality of \eqref{eq:test} bounds $U$ on the right.
+The first yields
+$-F'\Phi_z-\Phi_{zz}-f(s,\Phi)\ge(3\eta/4)m\Phi(1-\Phi)$.
+
+With $z=w-B_1$ let $\Psi=\min(1,(1+\gamma)\Phi(s,z))$.
+Choose $\gamma>0$ small, then $B_1$ large so $\Psi=1$ for
+$w\le0$. Multiply $\Psi$ by a smooth cutoff between zero and
+one, equal to one up to $z=R$ and zero beyond $R+1$, with
+bounded first two derivatives independent of $R$. Retain the
+notation $\Psi$ and put
+$\cL=\partial_t-\partial_{ww}-F'(t/T)\partial_w$.
+For $z\le R$ and $\Psi<1$ we have
+\begin{equation}\label{eq:core}
+ \cL\Psi-f(s,\Psi)\ge c_\eta\Phi(1-\Phi)
+\end{equation}
+at fixed large $R$ for sufficiently large $T$.
+Indeed $f(s,(1+\gamma)\Phi)-(1+\gamma)f(s,\Phi)$
+is at most $C\gamma\Phi(1-\Phi)$ where $(1+\gamma)\Phi\le1$,
+using $f_u(s,1)<0$ near one. The time derivative costs
+$C(1+B_1+R)\Phi(1-\Phi)/T$. In the cutoff interval the residual
+is bounded below by $-S_R$ with
+\[
+ S_R(s,w)=C\e^{-(k_s+\kappa/2)R}\1_{[R,R+1]}(z).
+\]
+\head{Step 4. The cutoff error.}
+Add the source $S_R$ to \eqref{eq:halfheat} with the initial
+values of Step~2. The resulting solution satisfies
+\begin{equation}\label{eq:Dsmall}
+ \lim_{R\to\infty}\limsup_{T\to\infty}
+       \sup_{1\le t\le ST,\,w>0}D_1(t,w)=0 .
+\end{equation}
+For $s-r\le\rho$, use $k_r$ in \eqref{eq:tilt}. The initial
+weighted source is $O(\e^{-\kappa R/2})$ and integration
+in physical time costs at most $1/\sigma$ by \eqref{eq:short}.
+For $s-r\ge\rho$, \eqref{eq:tiltgap} gives a total bound
+$CST\exp(CR-\eta^2\rho T/8)$.
+
+We compare with $\min(1,\Psi+D_1)$ on $w>0$. The initial
+and boundary orders hold. Where the sum is below one,
+\[
+ f(s,\Psi+D_1)-f(s,\Psi)-(a+\sigma)D_1
+ \le(C\Psi+CD_1-\sigma)D_1 .
+\]
+This is nonpositive for small $\Psi,D_1$, in particular
+throughout the cutoff interval for sufficiently large $R,T$.
+Otherwise $\Phi$ is bounded away from zero and
+$\Phi\le(1+\gamma)^{-1}$. Then \eqref{eq:core} absorbs the
+error by \eqref{eq:Dsmall}. This proves the upper inequality.
+Choose $\eta(1+S)<\delta$. The region in \eqref{eq:upperFW}
+is beyond the cutoff for fixed $R$ and sufficiently large
+$T$. Comparison and \eqref{eq:Dsmall} conclude the proof.
+\end{proof}
+
+\subsection{Uniform convergence and filling behind the front}
+Lemmas~\ref{lem:lower} and~\ref{lem:upperH} prove \eqref{eq:limits}.
+If $Z=X$, they also give \eqref{eq:position} along sequences
+with $t/T$ tending to a positive limit. For $t/T\to0$ the
+upper bound is still valid and $u(t,0)\ge\max \Theta$ for $t\ge t_0$
+by Lemma~\ref{lem:massfill}. This proves uniformity by compactness,
+using the two endpoint heights of $\Theta$. For nonincreasing
+traces with $u_0^T(x)\to1$ as $x\to-\infty$ uniformly in $T$,
+we can choose one fixed negative $x_-$ with
+$u(t,x_-)\ge(G_t*u_0^T)(x_-)\ge\max\Theta$ for $0<t\le t_0$. For the upper bound for $0<t\le1$, split the
+convolution in $u\le\e^{Ct}G_t*u_0^T$ at $\alpha T$. On the
+right $u_0^T(x)\le\M_T(\alpha T-1)$ almost everywhere.
+This gives uniform smallness beyond $2\alpha T$ for every
+$\alpha>0$.
+
+When $Z=X$ we also have, uniformly on compact slow intervals
+in $(0,S]$, for every fixed $\delta>0$,
+\begin{equation}\label{eq:fill}
+ \inf_{0\le x\le T(X(s)-\delta)}u(sT,x)\longrightarrow1
+\end{equation}
+whenever the interval is nonempty. To see this take any sequence
+$s\to s_*>0$, $x/T\to l$ in this region. If $l>0$, choose
+$r<s_*$ with $X(r)=l$. At time $rT$ the half-height is
+within $o(T)$ of $x$ and gives a seed by \eqref{eq:grad}.
+For $l=0$ use the original seed. Lemma~\ref{lem:massfill}
+then proves \eqref{eq:fill}.

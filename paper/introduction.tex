@@ -1,0 +1,245 @@
+\section{Introduction}\label{sec:intro}
+
+Consider an invasion front whose speed is selected by nonlinear
+growth in the interior of the front. As a parameter changes
+slowly, the least traveling wave speed of the frozen equation
+may fall to the linear spreading speed. Does the evolving
+solution leave the pushed wave at this transition? The question
+arises in the ramped Nagumo equation studied numerically by
+Avery, Garcia-Lopez, Goh, Hosek and Shade
+\cite[Sec.~6, (6.3), Fig.~6.3]{AGGHS},
+\begin{equation}\label{eq:openN}
+ u_t=u_{xx}+u(1-u)(s+u),\qquad s=t/T,\qquad x\in\R .
+\end{equation}
+With $q=1/\sqrt2$, the frozen pushed wave has speed $q+s/q$
+for $0\le s<1/2$. Its explicit profile continues through
+$s=1/2$ and beyond, where the least speed is $2\sqrt s$
+\cite[Sec.~6.2, (6.9)]{AHS}. At $T=1000$ the simulations in
+\cite{AGGHS} showed a later change of speed, roughly over
+$0.8<s<1$, towards $3\sqrt{s/2}$. The authors asked how the
+delay behaves as the ramp slows down.
+
+We divide level positions by $T$ and take the limit at fixed
+$s$. We define departure as the infimum of the slow times
+at which this limit differs from the scaled position of the
+continued wave. For the step
+$u(0,x)=\1_{(-\infty,0]}(x)$ we prove that this time is $1$,
+a delay of $1/2$ in slow time. The definition concerns the
+limit as $T\to\infty$ and leaves open the behavior of
+transition times detected in finite ramps.
+
+For \eqref{eq:openN} the integral of the continued speed and
+the prediction from linear growth starting at zero are, in
+scaled coordinates,
+\[
+ C(s)=qs+s^2/(2q),\qquad L(0,s)=\sqrt2\,s^{3/2}.
+\]
+They satisfy $C(s)-L(0,s)=qs(1-\sqrt{s})^2$. Thus choosing
+the larger position would retain $C$ forever. The step position
+follows $C$ up to tangency and $L(0,s)$ afterwards. With
+different initial data the position can follow $C$ forever
+or leave it even before the frozen transition.
+\subsection{The selection rule}
+We prove a law for
+$u_t=u_{xx}+f(t/T,u)$ with monostable $f$, positive between
+its zeros $0$ and $1$, and $f_u(s,1)<0$. We allow
+$a(s)=f_u(s,0)$ to be nonmonotone and to vanish where
+$f_{uu}(s,0)>0$. Under the precise regularity conditions
+in \eqref{eq:g}, we need only $a$ and the least frozen wave
+speed $c_*$ to compute the position for a step. Set
+$A(s)=\int_0^s a(v)\dd v$. On each interval $[r,b]$ of
+a finite partition of $[0,s]$ choose either
+\[
+ \int_r^b c_*(v)\dd v
+ \qquad\text{or}\qquad
+ 2\sqrt{(b-r)(A(b)-A(r))}.
+\]
+The second choice is allowed only when the graph of $A$
+lies below or on its chord throughout $[r,b]$. This condition
+accounts for saturation. A small disturbance that would already
+have grown beyond order one on its way to $b$ cannot accumulate
+all the predicted linear growth. Let $X(s)$ be the supremum
+of the sums over the choices and partitions.
+
+For the step, let $\Xt(t)$ be the rightmost position of a fixed
+height $0<\theta<1$. If the hypotheses hold on every finite
+slow time interval, Theorem~\ref{thm:selection} gives, for $s>0$,
+\[
+ T^{-1}\Xt(sT)\longrightarrow X(s),\qquad
+ (\Xt)'(sT)\longrightarrow X'(s)
+       \quad\text{if $X'(s)$ exists}.
+\]
+The position limit is uniform for $0<s\le S$ for each finite $S$.
+The physical velocity limit holds even at times $t$ with
+$t/T\to s$ if $s$ is an interior differentiability point.
+Then the solution centered at half height converges locally to
+the frozen wave of speed $X'(s)$. For a limiting wave $W$ we measure
+decay by $\lim_{x\to\infty}(-W'/W)(x)$. The leading-edge
+measurement $u_x/u$ in \cite[Fig.~6.3]{AGGHS} uses the
+opposite sign and samples the solution at finite $T$.
+Only upward corners can interrupt differentiability of $X$.
+
+If $X'(s)>c_*(s)$, a linear segment from some $r<s$ attains
+$X(s)$ when launched from $X(r)$. With
+$\lambda=\sqrt{(A(s)-A(r))/(s-r)}>0$ we have
+\[
+ X(s)=X(r)+2\lambda(s-r),\qquad
+ X'(s)=\lambda+\frac{a(s)}{\lambda}.
+\]
+If $a$ is strictly increasing and $r>0$, the front at $r$
+is pushed. The same $\lambda$ is the larger root of
+$\lambda^2-c_*(r)\lambda+a(r)=0$ at launch and the smaller
+root of $\lambda^2-X'(s)\lambda+a(s)=0$ at arrival. We use
+this relation to determine
+when a front leaves a specified continuation of the pushed
+wave. In a family of noncubic reactions with the same
+$a(s)$ and the same frozen transition, we obtain early,
+immediate and delayed departure. Even when the left and right
+velocities of the limiting position agree at departure,
+the front can move either faster or slower than the continued
+wave for a short time afterwards.
+
+\subsection{Dependence on the initial tail}
+Theorem~\ref{thm:selection} permits $T$-dependent measurable
+initial profiles with values in $[0,1]$, possibly with disconnected
+support, provided their mass in a fixed bounded interval stays
+bounded away from zero and their tails satisfy the conditions
+below.
+For an initial profile $u_0^T$ define
+\[
+ H_T(\ell)=-\frac1T\log\left(\sup_{w\ge T\ell}
+               \int_w^{w+1}u_0^T(x)\dd x\right),\qquad \ell>0,
+\]
+with $-\log0=\infty$. A disturbance can begin the first
+linear segment at $\ell$ by paying its cost out of the
+available growth. Assume each of the pointwise lower and upper
+limiting costs is either infinite on $(0,\infty)$ or continuous
+there with secant slopes bounded below by a positive constant.
+On a finite slow interval, convergence of the scaled position
+at every positive time is equivalent to the two costs giving
+the same path. Velocity and profile convergence then hold at
+each interior differentiability point.
+
+Now fix a measurable $0\le u_0\le1$ with positive mass on
+some bounded interval. Suppose \eqref{eq:g} holds on every
+finite slow interval and $a$ is positive somewhere. Write
+$\underline k$ and $\overline k$ for the lower and upper
+limits of $H_T(1)$ as $T\to\infty$.
+By Theorem~\ref{thm:fixedgeneral}, the scaled position of
+one fixed height has a finite limit at every $s>0$ if and
+only if $\underline k>0$ and either $\underline k=\overline k$
+or $\underline k\ge k_c$, with $k_c$ given by \eqref{eq:Gk}.
+In \eqref{eq:openN} this threshold is infinite and the
+criterion is equivalent to the existence of
+\[
+ k=\lim_{x\to\infty}-x^{-1}\log\int_x^\infty u_0(v)\dd v
+      \in(0,\infty] .
+\]
+For $k<q$ the position departs at $2qk$ with a jump in
+velocity. For $k>q$ it departs at $1$, and for finite
+$k>q$ the speed changes again, continuously, from
+$3\sqrt{s/2}$ to $k+s/k$ at $2k^2$. Global agreement with
+$C$ is equivalent to $k=q$. For the families above, agreement
+with $C$ for all $s>0$ is equivalent to
+$H_T(\ell)\to q\ell$ for every $\ell>0$
+(Corollary~\ref{cor:fixed}).
+
+\subsection{Earlier results and method}
+For nonsteady media M\'endez, Fort and Pujol \cite{MFP}
+analyzed pushed fronts by singular perturbation and fronts of
+KPP type, with $f(s,u)\le a(s)u$, by a Hamilton--Jacobi
+calculation. The latter approach is related to the geometric
+optics limit studied by Evans and Souganidis \cite{ES}.
+The time-dependent reaction rate in \cite[Sec.~3.1, (34)]{MFP}
+gives the prediction $2\sqrt{sA(s)}$ from a single chord.
+For a step with $c_*=2\sqrt a$ throughout, we obtain the
+integral in \eqref{eq:linear} involving the least concave
+majorant of $A$. It can be strictly smaller, as
+Figure~\ref{fig:prefix} illustrates. A corresponding expression
+with cumulative variance occurs for variable-speed branching Brownian motion
+\cite[(1.4)]{ABGH}.
+
+For $u_t=\sigma(t/T)^2u_{xx}+u(1-u)$ with smooth positive
+$\sigma$, $\sigma'>0$ on $[0,1]$ and nonzero smooth compactly
+supported data $0\le u_0<1$, Nolen, Roquejoffre and Ryzhik
+\cite[(3.2), (4.1), Theorem~4.1]{NRR} resolve a smaller scale.
+At time $T$ the rightmost half-height lags behind
+$2T\int_0^1\sigma(v)\dd v$ by $\nu T^{1/3}+O(\log T)$ for
+a constant $\nu>0$.
+Here we study leading displacements and instantaneous speeds
+allowing pushed intervals interspersed with intervals of
+linear selection.
+
+Tsubota, Mahajan, van Kan and Knobloch
+\cite[Sec.~IV.2, (26), (30)--(32), Figs.~11--12]{TMvK}
+studied a different cubic with time-dependent linear and cubic
+coefficients. They observed both early and delayed changes in
+velocity and compared the integrated speeds from time zero
+with crossings of prescribed velocity fractions. For a convex
+power ramp, a disturbance launched at an intermediate time
+gives a position strictly ahead of both the continued wave and
+the linear prediction from zero on an interval after the
+frozen transition. For \eqref{eq:power} this is the range
+$1<s<((1+\alpha)/2)^{1/\alpha}$ for $a(s)=s^\alpha$,
+$\alpha>1$.
+
+The step laws for these two cubics
+and the Nagumo law for Gaussian data or data with support
+bounded on the right were
+obtained in the author's earlier manuscript
+\cite[Theorems~1.1, 2.1, 7.1 and 8.1]{Lu}.
+Here we derive them at the level of position and limiting
+velocity from a common rule for general monostable reactions.
+The proofs below are independent of that manuscript.
+
+For the autonomous reaction $f(u)=u(1-u)$, consider initial
+data in $[0,1]$ tending to one on the left and zero on the
+right. As recalled in \cite[(1.11)]{HN}, if for some $h>0$
+the mass on $[x,(1+h)x]$ is $\exp(-kx+o(x))$ with $0<k<1$,
+then the spreading speed is $k+1/k$. Hamel and Nadin also
+give sufficient conditions involving heat evolution and
+oscillatory examples
+with distinct lower and upper speeds
+\cite[Theorems~2.1 and~2.7]{HN}. Our test \eqref{eq:fixedtest}
+decides whether variations in the tail affect convergence on
+the entire slow time axis for a given reaction history.
+
+For the lower bound on position we propagate a fixed amount
+of local mass through the intervals of a partition. The main
+difficulty in the upper bound is to limit what a pushed wave
+can supply to the region
+ahead of it. We truncate the wave and estimate the effect of
+the cutoff at all possible times of emission. The slopes of
+a concave majorant of the proposed position provide the
+exponential weights in this estimate. To test convergence we
+show that if the two predicted paths differ, there is a
+time at which one initial point is indispensable for an
+optimal displacement.
+
+To obtain velocities, we first estimate the logarithmic
+derivative ahead of the front. Comparison of slopes at equal
+heights is related to the shape defect used by An, Henderson
+and Ryzhik \cite[(1.21)--(1.24)]{AHR2} for autonomous fronts.
+Here an integral inequality for reciprocal slopes transfers
+information from exponentially small amplitudes to the
+interior of the front.
+
+\head{Organization.}
+Sections~\ref{sec:law} and~\ref{sec:geom} formulate the law
+and determine its one-sided velocities. We construct the
+frozen waves in Section~\ref{sec:waves}, then prove the
+position estimates and the criterion for convergence in
+Sections~\ref{sec:pos} and~\ref{sec:costs}. The exterior
+estimates of Section~\ref{sec:exterior} lead to wave and
+velocity selection in Section~\ref{sec:speed}.
+Sections~\ref{sec:paths} and~\ref{sec:nag} apply the law to
+slow passage. Appendices~\ref{sec:noncubic} and~\ref{sec:examples}
+give the noncubic construction and the finite-rate calculation.
+
+\head{Conventions and notation.}
+We write $s=t/T$ and $\xi=x/T$ for slow time and space.
+Primes denote derivatives in the indicated variable, and
+$z_+=\max(z,0)$. Constants in estimates may change between
+occurrences. All positions refer to the right front. Numbered
+references to the two ramp studies use the preprints specified
+in the bibliography.

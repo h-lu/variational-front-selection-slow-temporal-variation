@@ -1,0 +1,64 @@
+% The two rows have the same abscissa. The upper row measures distance,
+% the lower row shows the scaled logarithm only on linear intervals.
+% Coordinates in pt. A consistent schematic uses a(v)=v, g(v,u)=v+u,
+% r=1/5, b=1/2, s=4/5, ell=1/5 and H(ell)=3/400.
+% The scales are 384, 80 and 2000 pt per unit of time, distance
+% and scaled logarithm. The quadratic arcs use cubic Bezier controls.
+\begingroup
+\definecolor{ink}{HTML}{202833}
+\definecolor{wave}{HTML}{1769A3}
+\definecolor{linear}{HTML}{B04415}
+\definecolor{guide}{HTML}{808994}
+\begin{tikzpicture}[
+ x=.96pt,y=1pt,font=\small,text=ink,
+ every node/.style={inner sep=1.8pt,align=center},
+ guide/.style={draw=guide,line width=.5pt},
+ projection/.style={draw=guide,densely dotted,line width=.55pt},
+ launch/.style={draw=linear,line width=1.4pt,dash pattern=on 5pt off 2.8pt},
+ time/.style={guide,-{Stealth[length=4pt,width=4pt]}}]
+ \coordinate (L) at (0,16);
+ \coordinate (R) at (80,24);
+ \coordinate (B) at (200,52.84996);
+ \coordinate (S) at (320,91.54879);
+ \draw[time] (0,0) -- (335,0) node[right] {$v$};
+ \draw[time] (0,0) -- (0,88);
+ \node[anchor=west] at (3,86) {Displacement};
+ \draw[projection] (R) -- (80,0);
+ \draw[projection] (B) -- (200,0);
+ \draw[projection] (S) -- (320,0);
+ \draw[launch] (L) -- (R);
+ \draw[wave,line width=1.55pt] (R) .. controls
+   (120,31.91960) and (160,41.53625) .. (B);
+ \draw[launch] (B) -- (S);
+ \draw[draw=linear,fill=white,line width=1pt] (L) circle[radius=2.4pt];
+ \foreach \point in {R,B,S}{\fill[ink] (\point) circle[radius=2.25pt];}
+ \node[left=3pt] at (L) {$\ell$};
+ \node[anchor=south east] at (318,94) {Sum $\le X[H](s)$};
+ \node[text=linear] at (42,45) {Linear, $h=H(\ell)$\\$\ell+2\lambda_1r$};
+ \node[text=wave] at (137,62) {Wave\\$\int_r^b c_*(v)\dd v$};
+ \node[text=linear] at (260,36) {Linear, $h=0$\\$2\lambda_2(s-b)$};
+ \foreach \x/\t in {0/0,80/r,200/b,320/s}{
+   \draw[guide] (\x,0) -- (\x,-3);
+   \node at (\x,-10) {$\t$};
+ }
+ % Each logarithm is measured from its own launch.
+ \fill[linear!11] (0,-27) -- (0,-42) .. controls
+   (26.66667,-50.33333) and (53.33333,-45.33333) .. (80,-27) -- cycle;
+ \fill[linear!11] (200,-27) .. controls
+   (240,-57) and (280,-57) .. (320,-27) -- cycle;
+ \draw[guide] (0,-27) -- (80,-27) (200,-27) -- (320,-27);
+ \draw[guide] (0,-27) -- (0,-42);
+ \draw[linear,line width=1.05pt] (0,-42) .. controls
+   (26.66667,-50.33333) and (53.33333,-45.33333) .. (80,-27)
+   (200,-27) .. controls (240,-57) and (280,-57) .. (320,-27);
+ \foreach \x/\y in {0/-42,80/-27,200/-27,320/-27}{
+   \fill[linear] (\x,\y) circle[radius=1.8pt];
+ }
+ \node[left=2pt] at (0,-27) {$0$};
+ \node[left=2pt] at (0,-42) {$-h$};
+ \node[right=2pt] at (320,-27) {$0$};
+ \node at (140,-37) {Growth constraint\\\eqref{eq:prefix}};
+ \node at (40,-60) {$A(v)-H(\ell)-\lambda_1^2 v$};
+ \node at (260,-60) {$A(v)-A(b)-\lambda_2^2(v-b)$};
+\end{tikzpicture}
+\endgroup\par

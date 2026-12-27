@@ -1,0 +1,155 @@
+\section{Finite ramp durations in the noncubic example}\label{sec:examples}
+
+Figure~\ref{fig:paths} compares $V_{H_\infty}(s)-c_b(s)$
+with numerical estimates of $(X^T_{1/2})'(sT)-c_b(s)$ for
+the step in \eqref{eq:implicit}--\eqref{eq:kpaths}.
+Each limiting curve
+follows the zero line until departure. The open and filled
+circles at the early departure give the left and right limits
+of the macroscopic velocity difference. At this corner
+\eqref{eq:vel} gives no instantaneous limit. The vertical
+dotted line marks $\sfz$. For the limiting curves we use
+Corollary~\ref{cor:three} at $s=i/500$, $1\le i\le500$,
+and at $\sd$. At $s=0$ we use their common right limit, zero.
+The strict parameter bounds before
+Corollary~\ref{cor:three} persist slightly beyond $s=1$,
+so we can use \eqref{eq:vel} at $1$ by extending the paths.
+
+For each finite $T$ we sample at $s=0.05,0.06,\ldots,1$.
+The figure shows every eighth sample at $T=6400$, starting
+at $0.06,0.08,0.10$ for $\kappa=0.8,0.25,0$, respectively
+(blue diamonds, orange squares, green triangles). The ordinate
+is $100$ times each difference. Table~\ref{tab:gaps} gives
+the unscaled terminal differences and the sensitivity to a
+joint refinement. The finite-duration results have no
+certified error bounds.
+
+\begin{table}
+ \caption{Terminal speed minus $c_b(1)$ in \eqref{eq:kpaths}
+ and maximum absolute speed change under joint refinement.}
+ \label{tab:gaps}
+ \centering
+ \begin{tabular}{rrrr}
+ \toprule
+ $\kappa$ & $T=6400$ & Limit & Change at $T=1600$\\
+ \midrule
+ $0.8$  & $0.07057$  & $0.07049$  & $1.50\cdot10^{-6}$\\
+ $0.25$ & $0.01723$  & $0.01743$  & $3.65\cdot10^{-7}$\\
+ $0$    & $-0.04793$ & $-0.04726$ & $1.59\cdot10^{-7}$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For $\kappa=0.8$, put $b_0=b(0)$ and
+$\phi(z)=(1+1/\kappa)z/3+1/4-b_0^2/\kappa$. Integration gives
+\[
+ C(s)=\frac{2}{\kappa}
+    \big[b(s)\phi(b(s)^2)-b_0\phi(b_0^2)\big].
+\]
+Writing $\mathcal D(s)=10^{23}(C(s)-2s\sqrt{1/4+s/2})$, we obtain
+\[
+ \begin{aligned}
+ \mathcal D(0.2036450648513)&\in[71140741,71140742],\\
+ \mathcal D(0.2036450648515)&\in[-123525875,-123525874].
+ \end{aligned}
+\]
+For these bounds enclose each square root between consecutive
+multiples of $10^{-40}$ by squaring.
+By Corollary~\ref{cor:three}, this brackets the limiting
+$\sd$ independently of the numerical evolution.
+
+\head{Shooting and interpolation.}
+For each $\kappa$ we compute $B$ at $s_i=i/128$,
+$0\le i\le128$. We integrate \eqref{eq:shootode} with
+\eqref{eq:betaerror} from $y=-36,36$ to zero, together with
+its derivative in $\sigma$. In the notation of
+Appendix~\ref{sec:noncubic} put
+\[
+ D_L=\sqrt{(1+\eta)^2+4(\eta+2+\sigma+H_0(1))}.
+\]
+At $y=-36$ and $36$ we initialize $(w,\partial_\sigma w)$
+with the respective limiting values
+\[
+ \left(\frac{D_L-1-\eta}{2}-1,\frac1{D_L}\right),\qquad
+ \left(-\frac{\sigma}{2-\eta},-\frac1{2-\eta}\right).
+\]
+Indeed $w(-\infty)=P(-\infty)/b-1$ by \eqref{eq:rapid}
+and \eqref{eq:proots}. On the right $F=O(U)$, so boundedness
+in \eqref{eq:shootode} gives $w(+\infty)=-\sigma/(2-\eta)$.
+
+For clarity, writing $p_0=1+uw$, $u=U(y)$ and
+$g_0=\eta+u(2+\sigma+H_0(u))$, the two equations used are
+\[
+ w'=(2-3u-g_0/p_0)w+\sigma+H_0(u),\qquad
+ (\partial_\sigma w)'=(2-3u-g_0/p_0^2)\partial_\sigma w+1/p_0.
+\]
+Starting at $\sigma=0$ we apply Newton's method to
+$w_L(0)-w_R(0)$, where the subscripts indicate integration
+from the left and the right. We update each of the 129
+components separately and integrate them together by DOP853 with
+relative and absolute tolerances $2\cdot10^{-12}$ and
+$2\cdot10^{-13}$. We stop when the largest absolute mismatch
+is below $4\cdot10^{-13}$, allowing ten evaluations.
+Write $B_i=b(s_i)\sqrt{1+\sigma_i/2}$ for the resulting
+values. The cubic spline $B_{65}$ through the even indices
+uses not-a-knot conditions at both ends. For each path
+\[
+ \max_{0\le i\le128}|B_{65}(s_i)-B_i|<3\cdot10^{-8}.
+\]
+This comparison includes the 64 intervening midpoints.
+
+\head{Time integration.}
+We evolve $\e^{jz}u(t,F(t)+z)$ in double precision with
+$j=1/\sqrt2$, $F(t)=TC(t/T)$ and $T=400,1600,6400$.
+Let $S_l(t)$ denote the following split step on $[t,t+l]$.
+The two reaction steps, each of duration $d=l/2$, use
+the same coefficients evaluated at $s=(t+l/2)/T$. In the
+nonlinear region we apply classical fourth-order Runge--Kutta
+to the physical value $u$ with these frozen coefficients,
+adding
+\[
+ \left(\e^{ad}-\sum_{i=0}^4(ad)^i/i!\right)u(1-u)
+\]
+to the update to preserve linear amplification at zero.
+Farther right we only multiply by $\e^{ad}$.
+
+Between the two reaction steps the heat update at $z$ is
+a weighted sum of the tilted values at $z+y$. For
+$\Delta F=F(t+l)-F(t)$ the weights are proportional to
+$G_l(y-\Delta F+2jl)$, with sum $\e^{j^2l-j\Delta F}$.
+We take $y=i\Delta z$ for
+$|i|\le\lceil(11\sqrt{2l}+5l)/\Delta z\rceil$.
+Exterior physical values are one on the left and zero on
+the right. When $t=0$ the step trace is unchanged by reaction.
+For this first diffusion we use the exact physical value
+$\tfrac12\operatorname{erfc}((z+\Delta F)/(2\sqrt l))$
+in the nonlinear region and set the field to zero beyond it.
+The advance through $l=\Delta t$ is
+\[
+ \tfrac13\big(4 S_{l/2}(t+l/2)\circ S_{l/2}(t)-S_l(t)\big).
+\]
+Thus the two shorter steps have their own midpoints.
+
+The main mesh uses $B_{65}$ and spacings
+$(\Delta z,\Delta t)=(0.125,0.08)$. Starting at zero we
+round the left and right extents $72+0.008T$ and
+$0.26T+9\sqrt{2T}$ outwards to mesh points. The nonlinear
+region consists of nodes $z<70+0.05T$. At $T=1600$ we
+also take $(0.0875,0.04)$, multiply both extents and the
+cutoff by $1.28$ before discretizing, and use a not-a-knot
+spline through all 129 shooting values.
+
+\head{Measurement.}
+In the nonlinear region, take the rightmost node with
+$u\ge1/2$. Use the polynomial through nine physical values
+centered at that node to locate the crossing in the next
+cell. In cell units we accept an endpoint with residual
+below $2\cdot10^{-13}$ in absolute value and otherwise use
+Brent's method with absolute tolerance $10^{-13}$. With
+spatial derivatives of this polynomial and coefficients
+at the observation time, the velocity estimate is
+$-(u_{xx}+f(s,1/2))/u_x$. We require $u_x<-10^{-7}$.
+The last column of
+Table~\ref{tab:gaps} gives the maximum absolute difference
+of the two estimates at the 96 paired times for $T=1600$.
+All refinement parameters change together.

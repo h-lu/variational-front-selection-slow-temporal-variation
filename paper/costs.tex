@@ -1,0 +1,189 @@
+\section{When does a tail determine a single motion?}\label{sec:costs}
+
+The estimates so far leave a possible gap between $Z$ and $X$.
+Even if the mass varies with $T$, each individual displacement
+uses at most one point of the initial tail.
+
+\subsection{Necessity of equality of the two paths}
+Suppose $X>Z$ somewhere. We first find an observation time
+at which every maximizing choice in \eqref{eq:startcompact}
+uses the same initial position.
+
+\begin{lemma}\label{lem:exposed}
+If $X\ne Z$, there is $s\in(0,S)$ such that the maximum
+in \eqref{eq:startcompact} for $X$ has a unique pair
+$(s,\ell_*)$, with $\ell_*>0$ and $\Hm(\ell_*)<\Hp(\ell_*)$.
+\end{lemma}
+
+\begin{proof}
+For $\eta>0$ put
+\[
+ F(v)=X(v)-Z(v)-\eta v,\qquad M(v)=\max_{0\le w\le v}F(w).
+\]
+Choose $\eta$ so small that $M(S)>0$. Since $M$ is
+Lipschitz and $M(0)=0$, we have $M'>0$ on a set of positive
+measure. Choose $s\in(0,S)$ with $M'(s)>0$ and $X'(s)$
+defined. If $F(s)<M(s)$, then $M$ is locally constant at $s$,
+a contradiction. Thus $F(s)=M(s)\ge F(r)$ for $r<s$, giving
+\begin{equation}\label{eq:strictrecord}
+ X(s)-Z(s)>X(r)-Z(r)\qquad (0\le r<s).
+\end{equation}
+In particular
+\[
+ X(s)> X(r)+D(r,s)
+\]
+since $Z(s)\ge Z(r)+D(r,s)$. Thus every maximizing pair has
+$r=s$ and $\ell>0$. Its cost $h=\Hm(\ell)$ is positive.
+The first chord of the majorant in \eqref{eq:effective} must
+reach $s$. Otherwise at its first positive contact $b<s$
+the displacement up to $b$ is at most $X(b)$. Beyond $b$ the
+majorant restricts to the majorant on $[b,s]$, since its
+noncontact intervals there are chords with contact endpoints.
+Hence the remaining displacement is at most $D(b,s)$ by the
+finite approximations in \eqref{eq:Ed}. The chord is
+therefore an active initial segment. By Proposition~\ref{prop:reg}
+its exponent is uniquely determined as the smaller root of
+$\lambda^2-X'(s)\lambda+a(s)=0$. Hence
+$\ell_*=X(s)-2s\lambda$ is unique. Equal costs there would
+allow the same arrival for $Z$, contradicting \eqref{eq:strictrecord}.
+\end{proof}
+
+To complete the necessity assertion of Theorem~\ref{thm:selection},
+take $\alpha,\delta>0$ small with
+$\Hp(\ell_*-\alpha)>\Hm(\ell_*+\alpha)+2\delta$ and
+$\ell_*-\alpha>0$. This is possible by regularity.
+On a subsequence, monotonicity gives
+$H_T\ge\Hm+\delta$ throughout
+$[\ell_*-\alpha,\ell_*+\alpha]$. Add to $\Hm$ a nonnegative
+triangular function supported on this interval, positive at
+$\ell_*$, of height at most $\delta$ and Lipschitz constant
+at most $d/2$. The resulting cost $H'$ is regular and on
+this subsequence $\liminf H_T\ge H'$ everywhere on $(0,\infty)$.
+By attainment in \eqref{eq:startcompact} and strict decrease
+in Lemma~\ref{lem:cap},
+\[
+ X[H'](s)<X(s).
+\]
+Indeed equality would require a maximizing pair for $\Hm$
+at which the cost did not increase. Lemma~\ref{lem:upperH}
+now bounds the upper limit along the subsequence strictly
+below the full upper limit in \eqref{eq:limits}, for every
+fixed height.
+\subsection{A threshold for fixed data}
+For fixed data the question reduces to the two numbers
+$\underline k,\overline k$ defined after Definition~\ref{def:mass}.
+Put $W_\infty(s)=D(0,s)$ and write $W_k$ for the position
+with cost $k\ell$, $0<k<\infty$. These functions of slow time
+will always have a single subscript, in distinction to the
+profiles $W_{s,c}$. The threshold can be computed from the step
+motion and the growth history alone. Set $G_k(0)=0$ and
+\begin{equation}\label{eq:Gk}
+ \begin{aligned}
+ G_k(s)&=\int_0^s\left(2\sqrt{w_{0,s}}+
+               \frac{(\sqrt{w_{0,s}}-k)_+^2}{k}\right)\dd v,\\
+ k_c&=\sup_{s>0}\inf\{k>0:G_k(s)\le W_\infty(s)\}.
+ \end{aligned}
+\end{equation}
+Here $w_{0,s}(v)$ is the derivative at $v$ of the least
+concave majorant of $A$ on $[0,s]$. The inner set contains
+all positive $k\ge\sqrt{\max_{[0,s]}a}$ by \eqref{eq:Ed}.
+
+\begin{theorem}\label{thm:fixedgeneral}
+Assume \eqref{eq:g} on each finite slow interval and
+$a\not\equiv0$ on $[0,\infty)$. Let $u_0$ be fixed and
+satisfy \eqref{eq:seedmass}.
+The scaled rightmost positions have finite limits at every
+positive slow time for one fixed height if and only if
+\begin{equation}\label{eq:fixedtest}
+ \underline k>0,\qquad
+ \underline k=\overline k\ \text{ or }\ \underline k\ge k_c .
+\end{equation}
+Then the limit at every height is $W_{\underline k}$.
+It agrees with $W_\infty$ throughout exactly when
+$\underline k\ge k_c$. The uniform and instantaneous conclusions
+\eqref{eq:position} and \eqref{eq:vel} apply on each finite
+interval with the time restrictions of Theorem~\ref{thm:selection}.
+\end{theorem}
+
+\begin{proof}
+We first optimize over the starting position. For $k>0$,
+\begin{equation}\label{eq:Gkbest}
+ \begin{split}
+ \max_{0\le h\le A(s)}\{h/k+\cE(0,s;h)\}&=G_k(s),\\
+ W_k(s)&=\max_{0\le r\le s}\{G_k(r)+D(r,s)\}.
+ \end{split}
+\end{equation}
+Indeed write $w=w_{0,s}$ and $w_h=\min(w,m(h))$.
+The first objective integrates $(w-w_h)/k+2\sqrt{w_h}$.
+For each $v$ it is optimal to take $w_h=\min(w,k^2)$.
+The value $h=\max_{0\le v\le s}(A(v)-k^2v)$ realizes this
+choice. If $h>0$ then $m(h)=k^2$, and otherwise $m(0)\le k^2$.
+This proves both identities by \eqref{eq:cap} and
+\eqref{eq:startcompact}.
+
+By concatenation $W_k=W_\infty$ throughout exactly when
+$G_k\le W_\infty$ throughout. The latter is equivalent to
+$k\ge k_c$ by monotonicity and continuity in $k$. Suppose
+$0<k<j\le\infty$ and $W_k=W_j$ throughout. If the common
+position exceeds $W_\infty$ somewhere, then $j<\infty$.
+At such a time take a maximizing $r$ for $W_j$ in
+\eqref{eq:Gkbest}. We have $G_j(r)>\cE(0,r;0)$ since
+$\cE(0,r;0)+D(r,s)\le W_\infty(s)$. Thus $w_{0,r}>j^2$
+on a set of positive measure, whence $G_k(r)>G_j(r)$.
+Using the same $r$ contradicts equality of the positions.
+Theorem~\ref{thm:selection}, applied on each finite interval,
+now gives \eqref{eq:fixedtest} and its consequences for
+$\underline k>0$.
+
+If $\underline k=0$, take $0<r<s$ with $A(r)>0$.
+For every $\ell>0$ there is a subsequence on which
+$H_T(\ell)\to0$. Fix $0<h<A(r)$. The first chord in
+\eqref{eq:effective} on $[0,r]$ with cost $h$ has positive
+exponent since $m(h)>0$. Starting \eqref{eq:sine} on a unit
+interval at or beyond $\ell T$ with mass at least $\e^{-Th/2}$
+and allowing the seed at arrival to grow until $sT$ gives
+$\limsup \Xt(sT)/T\ge\ell$. This excludes a finite limit.
+\end{proof}
+
+When $a\equiv0$, every trace with $\underline k>0$ gives
+the step motion by \eqref{eq:Gkbest} and
+Theorem~\ref{thm:selection}, since $G_k=0$ for $0<k<\infty$.
+At zero lower rate the example
+$g=u$ already admits every wave speed $c>c_*$. The fixed
+trace $W_{0,c}$ has rate zero by \eqref{eq:proots}, and its
+scaled position tends to $cs$.
+
+For nondecreasing $a$, $w_{0,s}=A(s)/s$, so $G_k(s)$ equals
+$ks+A(s)/k$ if $k<\sqrt{A(s)/s}$ and $2\sqrt{sA(s)}$ otherwise.
+Solving the inequality in \eqref{eq:Gk} gives
+\begin{equation}\label{eq:kc}
+ k_c=\sup_{s>0}
+ \frac{W_\infty(s)-\sqrt{W_\infty(s)^2-4sA(s)}}{2s}.
+\end{equation}
+For example, when $a$ and $c_*$ are constant with $a>0$,
+this is precisely $\nu_-(0,c_*)$. For $k$ below this threshold
+the speed is $k+a/k$ by \eqref{eq:Gkbest}.
+
+Even with $a(s)=s$ the threshold can be finite. To see this
+take $b(s)=2(1+s)/5$. Use Proposition~\ref{prop:implicit}
+in Appendix~\ref{sec:noncubic} with $h(u)=10^{-3}u^2\cos u$
+to choose $B(s)$ in $g=s+2B(s)^2u+h(u)$. Its hypotheses
+hold since $s/b(s)^2\le25/16$ and
+$\|(h/u)'\|_\infty\le 10^{-3}<b^2/20$. The least speed
+is $2\sqrt s$ on $[1/4,4]$ and $b+s/b$ outside, so $c_*\ge b$.
+Consequently $W_\infty(s)\ge 2(s+A(s))/5$.
+Rationalizing \eqref{eq:kc} gives $k_c\le5$. For instance
+\[
+ u_0(x)=
+ \begin{cases}
+ 1,&x<1,\\
+ \exp[-x(6+\tfrac14\sin(\log x))],&x\ge1
+ \end{cases}
+\]
+is nonincreasing with $\underline k=23/4$ and
+$\overline k=25/4$ by the unit-interval bounds following
+Definition~\ref{def:mass}. It selects the step motion.
+For the same $a(s)=s$ with $g=s+u$, the calculation of
+$k_c=\infty$ in Corollary~\ref{cor:fixed} shows by
+\eqref{eq:fixedtest} that this trace has no single limiting
+motion on the whole time axis.

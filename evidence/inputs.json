@@ -1,0 +1,53 @@
+{
+  "model": {
+    "trace": "step at zero, left value 1, right value 0",
+    "a0": 0.25,
+    "a_slope": 1,
+    "s_f": 0.4,
+    "b_squared": "a0 + s_f + kappa * (s - s_f)",
+    "kappas": [0.8, 0.25, 0.0],
+    "h": "delta * (1 + s) * u**2 * cos(u)",
+    "delta": 0.015,
+    "frame": "T times the integral of b + a/b from 0 to t/T",
+    "weight": "sqrt(1/2)",
+    "level": 0.5
+  },
+  "shooting": {
+    "intervals": 128,
+    "half_widths": [36, 25],
+    "rtol": [2e-12, 5e-10],
+    "atol_over_rtol": 0.1,
+    "method": "DOP853",
+    "newton_start": 0,
+    "newton_iterations_max": 10,
+    "jump_tolerance": 4e-13,
+    "sigma_bound": 0.03,
+    "interpolation": "SciPy CubicSpline with default not-a-knot conditions"
+  },
+  "mesh": {
+    "main": {"T": [400, 1600, 6400], "dx": 0.125, "dt": 0.08, "scale": 1, "spline_nodes": 65},
+    "refined": {"T": [1600], "dx": 0.0875, "dt": 0.04, "scale": 1.28, "spline_nodes": 129},
+    "unscaled_left": "72 + 0.008*T",
+    "unscaled_right": "0.26*T + 9*sqrt(2*T)",
+    "unscaled_cut": "70 + 0.05*T",
+    "padding": "ceil((11*sqrt(2*d) + 5*d)/dx) cells at substep d",
+    "extrapolation": true,
+    "marker_nodes": 9,
+    "marker_root_xtol": 1e-13
+  },
+  "observations": {
+    "sample_first_hundredth": 5,
+    "sample_last_hundredth": 100,
+    "limiting_intervals": 500,
+    "additional_node": "the early crossing only, with right velocity",
+    "brentq_early_bracket": [0.025, 0.4],
+    "brentq_xtol": 2e-14,
+    "float_format": ".13g"
+  },
+  "dependencies": {
+    "os": "Linux", "arch": "x86_64", "libc": ["glibc", "2.43"],
+    "runtime": ["CPython", "3.14.4"],
+    "numerical_packages": {"numpy": "2.5.2", "scipy": "1.18.0"},
+    "threads": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+  }
+}

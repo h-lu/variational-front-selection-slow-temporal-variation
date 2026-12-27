@@ -1,0 +1,243 @@
+\section{The variational law}\label{sec:law}
+
+A front can advance by following the wave of least speed
+of the frozen equation. It can also be overtaken by a disturbance that has spent
+a long time at very small amplitude. We first specify how to measure
+the size of such a disturbance at time zero.
+
+\subsection{The equation and its initial trace}
+Throughout the paper $T$ tends to infinity. For $0<S<\infty$ let
+$u=u^T$ be the bounded solution on the line of
+\begin{equation}\label{eq:pde}
+ \begin{gathered}
+ u_t=u_{xx}+f(s,u),\qquad s=t/T\in(0,S],\\
+ f(s,u)=u(1-u)g(s,u),\qquad u(0,x)=u_0^T(x).
+ \end{gathered}
+\end{equation}
+Our hypotheses are
+\begin{equation}\label{eq:g}
+ \begin{gathered}
+ g\in C^\zeta([0,S];C^2[0,1]),\qquad 0<\zeta\le1,\qquad
+ g(s,u)>0\quad(0<u\le1),\\
+ a(s)=g(s,0)\ge0,\qquad g_u(s,0)>0\quad\text{if }a(s)=0,
+ \qquad A(s)=\int_0^s a(v)\dd v .
+ \end{gathered}
+\end{equation}
+Here $\zeta=1$ means Lipschitz continuity. We allow $a$ to
+decrease and even to vanish on intervals. For continuous positive
+diffusivity $D(\tau/T)$ in physical time $\tau$, take
+$t=\int_0^\tau D(v/T)\dd v$ and divide the physical reaction by
+$D$ at the corresponding time. We require \eqref{eq:g} in this
+clock. Multiplication by $D$ recovers velocities in $\tau$.
+
+The traces are measurable and for some fixed $B,m_0>0$ satisfy
+\begin{equation}\label{eq:seedmass}
+ 0\le u_0^T\le1,\qquad \int_{-B}^{B} u_0^T(x)\dd x\ge m_0 .
+\end{equation}
+We take the mild solution at time zero. Heat evolution and
+comparison give uniqueness, $0\le u\le1$ and classical regularity
+for $t>0$. For $0<\theta<1$ let
+\[
+ \Xt(t)=\sup\{x\in\R:u(t,x)\ge\theta\},
+ \qquad \sup\varnothing=-\infty .
+\]
+A narrow peak can have height one and exponentially small mass.
+We measure the initial tail by taking a supremum over unit
+intervals to the right of a given point.
+
+\begin{definition}\label{def:mass}
+With $-\log0=+\infty$, put for $\ell>0$
+\begin{equation}\label{eq:unitmass}
+ \M_T(x)=\sup_{w\ge x}\int_w^{w+1}u_0^T(v)\dd v,\qquad
+ H_T(\ell)=-T^{-1}\log \M_T(T\ell).
+\end{equation}
+Write $\Hm=\liminf_{T\to\infty}H_T$ and
+$\Hp=\limsup_{T\to\infty}H_T$ pointwise on $(0,\infty)$.
+A cost $H:[0,\infty)\to[0,\infty]$ has $H(0)=0$.
+We call it regular if either $H=\infty$
+on $(0,\infty)$ or $H$ is finite and continuous there and for some
+$d>0$
+\begin{equation}\label{eq:lowercost}
+ H(v)-H(w)\ge d(v-w)\qquad (0\le w<v).
+\end{equation}
+We set $\Hm(0)=\Hp(0)=0$. A jump at zero is allowed.
+\end{definition}
+
+Changing the interval length to any fixed positive number leaves
+the limiting costs unchanged by a finite covering. For a
+nonincreasing trace, $u_0^T(x+1)\le\M_T(x)\le u_0^T(x)$.
+For a fixed trace, write $\M=\M_T$. If $\underline k$ and
+$\overline k$ are the lower and upper limits of
+$-x^{-1}\log\M(x)$ as $x\to\infty$, then
+$\Hm(\ell)=\underline k\ell$ and $\Hp(\ell)=\overline k\ell$
+at every $\ell>0$. In particular, the step, fixed compactly
+supported data and a fixed Gaussian have infinite cost on
+the right. We denote this cost by $H_\infty$.
+
+\subsection{Displacements over a time interval}
+For fixed $s$ let $c_*(s)$ be the least speed of a decreasing wave
+$W_{s,c}$ satisfying
+\begin{equation}\label{eq:tw}
+ W''+cW'+f(s,W)=0,\quad W(-\infty)=1,\quad
+ W(+\infty)=0,\quad W(0)=1/2 .
+\end{equation}
+We shall prove that $c_*$ is positive and continuous, that
+$c_*\ge2\sqrt a$ and that the normalized wave exists uniquely
+for every $c\ge c_*$. We write $c_0=\min_{[0,S]} c_*$.
+The wave of speed $c_*(s)$ is pushed if $c_*(s)>2\sqrt{a(s)}$
+and linearly selected at equality.
+
+Consider the linearization at zero with a point mass
+$\exp(-Th)$ at time $Tr$. At a distance $2\lambda T(v-r)$
+from its source, for fixed $v>r$, the scaled logarithm of the
+solution is
+\[
+ A(v)-A(r)-h-\lambda^2(v-r)-\frac{\log(4\pi T(v-r))}{2T}.
+\]
+We require its limit as $T\to\infty$ to vanish at the end of a
+linear segment and to be nonpositive at every intermediate time.
+
+\begin{definition}\label{def:X}
+Set $X[H](0)=0$. For $0<s\le S$ let $X[H](s)$ be the supremum
+of the sums obtained by taking a finite partition of $[0,s]$
+and applying one of the following rules on each interval $[r,b]$.
+\begin{itemize}
+\item A wave segment contributes $\int_r^b c_*(v)\dd v$.
+\item A linear segment contributes $2\lambda(b-r)+\ell$.
+Ordinarily $\ell=h=0$. On the first interval only, one may
+choose $\ell>0$ and $h=H(\ell)<\infty$ instead. We require
+\begin{equation}\label{eq:prefix}
+ \lambda=\sqrt{\frac{A(b)-A(r)-h}{b-r}}\ \ge0,\qquad
+ A(v)-A(r)-h\le\lambda^2(v-r)\qquad(r<v<b),
+\end{equation}
+with nonnegative radicand.
+\end{itemize}
+For $Y=X[H]$, a linear segment ending at $s$ is \emph{active}
+if it satisfies \eqref{eq:prefix} with $b=s$ and
+\begin{equation}\label{eq:active}
+ Y(s)=z+2\lambda(s-r),\qquad
+ z=\begin{cases}
+ Y(r)&\text{for an ordinary start},\\
+ \ell&\text{for an initial start}.
+ \end{cases}
+\end{equation}
+Thus we use the supremum up to $r$, even if no finite partition
+attains it. Denote the set of active $\lambda$ by $\Lambda_H(s)$.
+\end{definition}
+For instance, take $g(v,u)=a(v)$ on $[0,1]$, so that
+$c_*=2\sqrt a$ by Lemma~\ref{lem:frozen}. In
+Figure~\ref{fig:prefix} both paths have $A(1)=1$.
+On the left $A(v)=(v+v^2)/2$ is convex. The chord on
+$[0,1]$ gives $X[H_\infty](1)=2$, since Cauchy--Schwarz
+bounds every sum by $2$. On the right $A(v)=(3v-v^2)/2$
+is strictly concave. No ordinary linear segment of positive
+length satisfies \eqref{eq:prefix}. Thus
+\[
+ X[H_\infty](1)=2\int_0^1\sqrt{3/2-v}\dd v
+ =\tfrac43\big((3/2)^{3/2}-(1/2)^{3/2}\big)<2 .
+\]
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{../figures/prefix.pdf}
+ \caption{Cumulative growth (solid) and the chord for a launch at zero
+ (dashed). Only the left chord satisfies \eqref{eq:prefix}.}
+ \label{fig:prefix}
+\end{figure}
+
+Figure~\ref{fig:partition} combines the two rules for a finite cost $H$.
+We use \eqref{eq:prefix} with $h=H(\ell)$ for $\ell>0$ to find
+$\lambda_1$ and with $h=0$ to find $\lambda_2$. The filled dots
+above the time axis mark successive sums. Along a dashed segment
+the disturbance can still be exponentially small. The supremum
+of the terminal sums over all admissible partitions and choices
+gives $X[H](s)$.
+
+\begin{figure}
+ \centering
+ \input{partition.tikz}
+ \caption{A mixed partition (schematic). Both lower curves
+ stay nonpositive and reach zero at arrival.}
+ \label{fig:partition}
+\end{figure}
+
+\subsection{Selection and convergence}
+Reducing the cost can only increase the predicted displacement
+or leave it unchanged, as we show in \eqref{eq:startcompact}.
+For families with possibly oscillating tails put
+\[
+ X=X[\Hm],\qquad Z=X[\Hp].
+\]
+We compare the entire functions, since the time at which a
+particular part of the initial tail matters can be short.
+
+\begin{theorem}\label{thm:selection}
+Assume \eqref{eq:g}, \eqref{eq:seedmass} and regularity of both
+$\Hm,\Hp$ in Definition~\ref{def:mass}.
+Then $Z\le X$. For every $s\in(0,S]$ and every $0<\theta<1$,
+\begin{equation}\label{eq:limits}
+ Z(s)\le\liminf_{T\to\infty}\frac{\Xt(sT)}{T}
+ \le\limsup_{T\to\infty}\frac{\Xt(sT)}{T}=X(s).
+\end{equation}
+Finite limits at every such $s$ for one fixed $\theta$ exist
+if and only if $Z=X$ on $[0,S]$. In this case, for each compact
+interval $\Theta\subset(0,1)$ and some $t_0=t_0(\Theta)>0$,
+\begin{equation}\label{eq:position}
+ \sup_{\theta\in \Theta,\,t_0\le t\le ST}
+ \left|\frac{\Xt(t)}T-X(t/T)\right|\longrightarrow0 .
+\end{equation}
+For nonincreasing traces tending to one uniformly as
+$x\to-\infty$, the range can be extended to $0<t\le ST$.
+
+For any regular cost $H$, $Y=X[H]$ is Lipschitz.
+All active exponents are positive. On $(0,S)$ the function
+\begin{equation}\label{eq:defV}
+ V_H(s)=\max\left(\{c_*(s)\}\cup
+ \{\lambda+a(s)/\lambda:\lambda\in\Lambda_H(s)\}\right)
+\end{equation}
+is well defined, right continuous and has left limits, with
+$Y'_-(s)=V_H(s-)\le V_H(s)=Y'_+(s)$.
+Thus $Y$ is differentiable except for at most countably many
+upward corners.
+
+If $Z=X$ and $X$ is differentiable at $s\in(0,S)$, then along
+every sequence $T\to\infty$, $t/T\to s$, for each compact
+interval $\Theta\subset(0,1)$,
+\begin{equation}\label{eq:vel}
+ \begin{split}
+ \sup_{\theta\in \Theta}\left|(\Xt)'(t)-X'(s)\right|&\longrightarrow0,\\
+ u(t,X_{1/2}^T(t)+\,\cdot\,)&\longrightarrow W_{s,X'(s)}
+                              \quad\text{in }C^2_{\loc}(\R).
+ \end{split}
+\end{equation}
+The rightmost levels in \eqref{eq:vel} are differentiable for
+all sufficiently large $T$ along the sequence.
+\end{theorem}
+
+In \eqref{eq:limits} only the upper limit is identified in
+general. A low cost at a single well-chosen initial point can
+produce a large displacement along a subsequence. A high cost
+at that point alone need not limit the contribution from other
+points. When $X\ne Z$, Lemma~\ref{lem:exposed} isolates a
+time at which one point is indispensable.
+
+In \eqref{eq:vel}, $(\Xt)'$ is the derivative in physical
+time $t$ and $X'$ the derivative in slow time $s$.
+Even when $X'(s)>c_*(s)$, the selected wave is a frozen wave.
+The speed of the line in \eqref{eq:active} is $2\lambda$,
+whereas the speed of its point of arrival in \eqref{eq:defV} is
+$\lambda+a(s)/\lambda$. The distinction will allow us to
+identify the time at which a disturbance left the front.
+
+Figure~\ref{fig:roadmap} shows where the proof of \eqref{eq:vel}
+goes beyond \eqref{eq:position}. To control the instantaneous
+velocity we estimate $-u_x/u$ ahead of the front and compare
+reciprocal slopes at equal heights.
+
+\begin{figure}
+ \centering
+ \input{roadmap.tikz}
+ \caption{Main dependencies in the proof of
+ Theorem~\ref{thm:selection}.}
+ \label{fig:roadmap}
+\end{figure}

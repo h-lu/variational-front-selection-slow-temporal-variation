@@ -1,0 +1,45 @@
+% The section headings and numbered estimates are internal links.
+% The outer arrow carries the upper slope estimate from Section 4.
+\begingroup
+\definecolor{ink}{HTML}{202833}
+\definecolor{main}{HTML}{1769A3}
+\definecolor{other}{HTML}{B04415}
+\definecolor{rule}{HTML}{647481}
+\newcommand{\partlink}[2]{\hyperref[#1]{\textbf{\S\ref*{#1}\enspace #2}}}
+\begin{tikzpicture}[
+ x=1pt,y=1pt,font=\small,text=ink,
+ every node/.style={align=center,inner sep=2pt},
+ flow/.style={draw=rule,line width=.75pt,-{Stealth[length=5pt,width=5pt]}},
+ use/.style={flow,draw=main},
+ tag/.style={fill=white,inner sep=2.5pt}]
+ \node (geo) at (82,0) {\partlink{sec:geom}{Supporting lines}\\
+   One-sided velocities \eqref{eq:defV}};
+ \node (waves) at (241,0) {\partlink{sec:waves}{Frozen waves}\\
+   Slopes at equal heights \eqref{eq:stepup}};
+ \node (bounds) at (161,-46) {\partlink{sec:pos}{Local mass and wave cutoffs}\\
+   Position bounds \eqref{eq:limits}};
+ \draw[flow] (geo.south) -- (120,-31);
+ \draw[flow] (waves.south) -- (202,-31);
+ \node (loss) at (74,-110) {\partlink{sec:costs}{One indispensable start}\\
+   No position limit at some $s$};
+ \node (pos) at (244,-110) {\partlink{sec:pos}{Position} \eqref{eq:position}\\
+   Filling behind the front \eqref{eq:fill}};
+ \draw[flow,draw=other] (123,-60) -- (74,-76) -- (loss.north);
+ \draw[use] (199,-60) -- (244,-76) -- (pos.north);
+ \node[tag,text=other] at (74,-76) {$Z<X$ somewhere};
+ \node[tag,text=main] at (244,-76) {$Z=X$ on $[0,S]$};
+ \node (edge) at (244,-152) {\partlink{sec:exterior}{Exterior decay}\\
+   Bounds on $-u_x/u$};
+ \draw[use] (pos.south) -- (edge.north);
+ \node (slope) at (244,-194) {\partlink{sec:speed}{Local inversion}\\
+   Comparison of reciprocal slopes};
+ \draw[use] (edge.south) -- (slope.north);
+ \draw[flow,rounded corners=4pt] (waves.east) -- (333,0)
+    -- (333,-194) -- (slope.east);
+ \node (point) at (89,-194) {$0<s<S$\\$X'(s)$ exists};
+ \draw[use] (point.east) -- (slope.west);
+ \node[text=main] (velocity) at (244,-230)
+   {\textbf{Velocity and profile} \eqref{eq:vel}};
+ \draw[use] (slope.south) -- (velocity.north);
+\end{tikzpicture}
+\endgroup\par

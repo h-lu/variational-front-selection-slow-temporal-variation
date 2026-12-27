@@ -1,0 +1,241 @@
+\section{Which Nagumo fronts follow the continued wave?}\label{sec:nag}
+
+For the ramp of \cite[Sec.~6, (6.3)]{AGGHS} the exponent
+is constant. Both the departure time and the initial points
+capable of changing it can be computed explicitly. Set
+\begin{equation}\label{eq:nag}
+ g(s,u)=s+u,\quad q=1/\sqrt2,\quad
+ C(s)=qs+s^2/(2q),\quad \lambda_0(s)=\sqrt{s/2}.
+\end{equation}
+By the $h=0$ calculation in Appendix~\ref{sec:noncubic},
+$b=q$ and $\sfz=1/2$. The normalized profile here is independent
+of $s$. For the initial pushed wave $U(qx)$ the solution is
+\begin{equation}\label{eq:exactN}
+ u(t,x)=U\big(q(x-TC(t/T))\big).
+\end{equation}
+Indeed $U'=-U(1-U)$ and $qC'=q^2+s$ with $2q^2=1$.
+For a related solution with time-dependent coefficients in
+the KPP range see \cite[Example~2, (2.18)]{NR}.
+Here we ask when general data give the same scaled position.
+
+\subsection{Exponential mass and an additional initial cost}
+A finite positive cost at arbitrarily small slow distances to
+the right can postpone the effect of an exponential tail.
+We include it in the comparison.
+
+\begin{theorem}\label{thm:exp}
+For \eqref{eq:nag}, the step position is
+\begin{equation}\label{eq:stepnag}
+ W_\infty(s)=
+ \begin{cases}
+ C(s),&s\le1,\\
+ 2s\lambda_0(s),&s\ge1 .
+ \end{cases}
+\end{equation}
+For $H(\ell)=B+k\ell$ on $\ell>0$ with $B\ge0$, $k>0$,
+the position agrees with $W_\infty$ up to $d_{B,k}$ and
+with $E_{B,k}(s)=ks+(s^2/2-B)/k$ thereafter.
+The time $d_{B,k}$ is specified by
+\begin{equation}\label{eq:earlyB}
+ (q-k)s\left(\frac{s}{2q}-k\right)=B,\quad
+ s\in[2qk,1]\qquad\text{if } k<q,\ B\le(q-k)^2 ,
+\end{equation}
+and in all other cases by
+\begin{equation}\label{eq:lateB}
+ s(\lambda_0(s)-k)^2=B,\qquad
+ s\ge\max(1,2k^2).
+\end{equation}
+Each equation has a unique root in the indicated range.
+For $k=q$, $B=0$ we have $d_{0,q}=1$ but the position is
+$C$ for all $s$, so $\sd=\infty$.
+\end{theorem}
+\begin{proof}
+Since $D_q(s)=s(s-1)/2$, Theorem~\ref{thm:record} gives
+the first piece of \eqref{eq:stepnag}. For $s>1$ use
+Proposition~\ref{prop:signs}(1) with $G(r,s)=(1-r-s)/2$,
+so the optimizer is zero.
+
+The need for mixed partitions is already visible at $s=3/4$.
+The wave alone loses speed relative to $c_b$ after $1/2$,
+and $C(s)-L(0,s)=qs(1-\sqrt{s})^2>0$ there. Yet the wave
+up to $r=1/4$ followed by the chord with
+$\lambda^2=(r+s)/2=q^2$ gives
+$C(r)+2q(s-r)=C(s)$.
+
+For initial points $\ell>0$ the growth is convex after
+integration and every affordable chord is admissible.
+The quantity to maximize at time $s$ is
+\[
+ \ell+2\sqrt{s(s^2/2-B-k\ell)},\qquad 0<k\ell\le s^2/2-B .
+\]
+If $s^2/2-B\le k^2s$, the value is at most $L(0,s)$
+whenever the set is nonempty. Otherwise the maximizer is
+$\ell=(s^2/2-B)/k-ks$ and the value is $E_{B,k}$. The
+differences $k(E_{B,k}-C)$ and $k(E_{B,k}-L(0,s))$
+are the left sides of \eqref{eq:earlyB} and \eqref{eq:lateB},
+respectively, minus $B$.
+
+For $s\le1$ a positive optimizer requires $k<q$. For this
+range of $k$, the expression in \eqref{eq:earlyB} is
+negative on $(0,2qk)$ and increases from zero to $(q-k)^2$
+on $[2qk,1]$. At a root there,
+$s^2/2-B-k^2s=ks(C(s)/s-2k)>0$. For $s\ge1$, a positive
+optimizer requires $s>2k^2$. On the interval in
+\eqref{eq:lateB} its left side increases strictly to infinity
+from $(q-k)^2$ for $k<q$ and from zero otherwise. At the
+root, $s^2/2-B-k^2s=2ks(\lambda_0(s)-k)\ge0$.
+Once positive, the optimizer stays positive since its
+derivative $s/k-k$ is then positive.
+It remains to check concatenations. The proposed position
+dominates every appended wave displacement. Indeed, after
+an early root with $s\le1/2$ we have
+$E'_{B,k}=k+s/k\ge q+s/q$ up to $1/2$, and for $s\ge1/2$
+we have $k+s/k\ge2\sqrt s$. For an ordinary chord from
+$r$ to $s$ starting on $W_\infty$, Definition~\ref{def:X}
+gives $W_\infty(r)+L(r,s)\le W_\infty(s)$. If the value
+at $r$ comes from a paid chord, set $h=B+k\ell$ for its
+maximizing start. Cauchy--Schwarz gives
+\[
+ \ell+2\sqrt{r(A(r)-h)}+L(r,s)
+ \le\ell+2\sqrt{s(A(s)-h)} .
+\]
+The merged chord is admissible by convexity of $A$ and
+$h\ge0$. Thus every partition is bounded by the
+proposed position, which is itself approached by the step
+or attained by the initial optimizer.
+\end{proof}
+
+For a concrete comparison let $B>0$ and take $T$ so large
+that $2\sqrt T<T^2$ and $B/T<k$. Let $L_T$ be the linear
+interpolant through
+\[
+ (\sqrt T,0),\qquad(2\sqrt T,BT),\qquad
+ (T^2,BT),\qquad(2T^2,0),
+\]
+extended by zero outside this interval. The traces
+\[
+ \min(1,\e^{-kx-L_T(x)})\quad\text{and}\quad
+ \min(1,\e^{-kx})
+\]
+agree on each fixed compact set for large $T$ and have
+identical ultimate tails for each $T$. Both are nonincreasing.
+For each fixed $\ell>0$, $L_T(T\ell)=L_T(T\ell+1)=BT$
+eventually, so the unit-interval bounds give limiting costs
+$B+k\ell$ and $k\ell$. At $k=q$ only the latter position
+agrees with $C$ for all $s$. The same conclusions hold for
+$U(qx+L_T(x))$ and $U(qx)$, since
+$\tfrac12\min(1,\e^{-y})\le U(y)\le\min(1,\e^{-y})$.
+Thus even exact agreement with the initial wave on every
+fixed compact interval for large $T$ and on $x\ge2T^2$
+leaves the cost at $x=T\ell$ undetermined.
+
+\subsection{A necessary and sufficient condition for persistence}
+For fixed traces, \eqref{eq:stepnag} gives an infinite threshold
+in \eqref{eq:kc}. Thus even tails that influence the motion
+only very late can be detected by observing all positive
+slow times.
+
+\begin{corollary}\label{cor:fixed}
+Let $u_0$ be any fixed measurable trace in $[0,1]$ with
+positive mass on a bounded interval. For \eqref{eq:nag},
+finite limits of $\Xt(sT)/T$ at all $s>0$ for one fixed
+height exist if and only if
+\begin{equation}\label{eq:tailrate}
+ k=\lim_{x\to\infty}-\frac1x\log\int_x^\infty u_0(v)\dd v
+ \ \in(0,\infty].
+\end{equation}
+The limit is $W_k$ at every height. At each positive
+differentiability point of $W_k$, \eqref{eq:vel} gives the
+physical velocity and the centered profile.
+The departure time from $C$ is
+\begin{equation}\label{eq:departure}
+ \sd=\begin{cases}
+ 2qk,&0<k<q,\\
+ \infty,&k=q,\\
+ 1,&q<k\le\infty .
+ \end{cases}
+\end{equation}
+For families satisfying \eqref{eq:seedmass} with regular
+$\Hm,\Hp$, convergence of the scaled positions to $C(s)$
+at every $s>0$ for one height is equivalent to
+$H_T(\ell)\to q\ell$ for every $\ell>0$.
+In this case, along $t/T\to s>0$ the level velocities
+converge to $q+s/q$ and the half-height centered profile to
+$U(q\,\cdot\,)$ in $C^2_{\loc}$.
+\end{corollary}
+
+\begin{proof}
+For $s\ge1$, \eqref{eq:stepnag} gives
+$W_\infty(s)^2=4sA(s)$. The whole quotient in \eqref{eq:kc}
+is therefore $W_\infty(s)/(2s)=\sqrt{s/2}$.
+Thus $k_c=\infty$ and Theorem~\ref{thm:fixedgeneral}
+requires a single positive rate, possibly infinite.
+With the convention $-\log\infty=-\infty$, put
+$M(x)=\int_x^\infty u_0(v)\dd v$. We have
+\[
+ \M(x)\le M(x)\le \sum_{j\ge0}\M(x+j).
+\]
+A positive limiting rate of $\M$ gives the same rate for
+$M$ by exponential comparison. Conversely an infinite rate
+for $M$ suffices immediately. For a finite positive rate of
+$M$ and any $\gamma>0$,
+\[
+ (1+\gamma x)\M(x)\ge M(x)-M((1+\gamma)x)
+                         =(1-o(1))M(x).
+\]
+This proves equivalence. Theorem~\ref{thm:exp} with $B=0$
+gives \eqref{eq:departure}.
+
+For a family converging to $C$ we have $X=Z=C$ by
+Theorem~\ref{thm:selection}. At $s>1$, $C'=q+s/q>2\sqrt s$.
+Thus for each of $\Hm,\Hp$ there is an active segment with
+exponent $q$ by Proposition~\ref{prop:reg}. An ordinary one
+would require $(s+r)/2=q^2$, which is impossible. The required
+initial point is $\ell=C(s)-2qs=s(s-1)/(2q)$ and its cost
+is $s^2/2-sq^2=q\ell$. As $s$ runs from $1$ to infinity
+these points cover $(0,\infty)$. The converse follows from
+Theorems~\ref{thm:selection} and~\ref{thm:record}. Since $C$
+is differentiable, \eqref{eq:vel} applies at every $s>0$
+in any window with $S>s$. The frozen profile at $C'(s)$ is
+$U(q\,\cdot\,)$ by \eqref{eq:tw} and uniqueness.
+\end{proof}
+
+For the step, one can now specify the order of limits for
+the spatial decay discussed in Section~\ref{sec:intro}.
+At fixed $s>0$, by \eqref{eq:vel}, \eqref{eq:stepnag} and
+\eqref{eq:proots},
+\[
+ \lim_{z\to\infty}\lim_{T\to\infty}
+ \frac{-u_x}{u}\big(sT,X_{1/2}^T(sT)+z\big)=
+ \begin{cases}q,&s\le1,\\ \sqrt{s/2},&s>1.\end{cases}
+\]
+For $s>1$ the smaller root corresponds to the speed
+$3\sqrt{s/2}>2\sqrt s$. At fixed $T$, however, the Gaussian
+upper bound $u(t,\cdot)\le\e^{(s+1)t}G_t*u_0$ for $0<t\le sT$
+gives $-x^{-1}\log u(sT,x)\to\infty$ as $x\to\infty$.
+By integration, the logarithmic derivative at fixed $T$
+cannot have a finite limit at infinity.
+
+For $k<q$ the speed jump at $2qk$ is
+$E'_{0,k}(2qk)-C'(2qk)=q-k$. It occurs before the frozen
+transition exactly when $k<q/2$, and at the transition for
+$k=q/2$. For $q<k<\infty$ there are two continuous changes.
+The speed after $1$ is $3\sqrt{s/2}$ until $s=2k^2$, then
+$k+s/k$. For $k=\infty$ the speed $3\sqrt{s/2}$ persists after $1$.
+
+The conclusion at $k=q$ allows an unbounded phase even for
+fixed data. Put $m(y)=2+\tfrac12(y+\sqrt{1+y^2})$ and
+$F=\log m$. Consider
+\[
+ v(t,x)=U\big(q(x-TC(t/T))-F(x-2qt)\big).
+\]
+Use $u_0=v(0,\cdot)$, which has rate $q$ since
+$m(x)\sim x$ as $x\to+\infty$. With $y=x-2qt$ one obtains
+\[
+ \frac{v_t-v_{xx}-v(1-v)(s+v)}{v(1-v)}
+ =-\frac{m''(y)}{m(y)}+2vF'(y)(F'(y)-2q)\le0
+\]
+by convexity of $m$ and $0\le F'\le1/2$. Hence $u\ge v$.
+For fixed $s>1$ and any fixed $L$, $v(sT,TC(s)+L)\to1$
+because $C(s)>2qs$. Thus $\Xt(sT)-TC(s)\to+\infty$
+although this difference is $o(T)$ and \eqref{eq:vel} holds.

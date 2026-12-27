@@ -1,0 +1,3559 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[hmargin=28mm,vmargin=25mm]{geometry}
+\raggedbottom
+\makeatletter
+\renewcommand{\fps@figure}{htbp}
+\renewcommand{\fps@table}{htbp}
+\makeatother
+\AddToHook{file/propagation.tex/after}{\par}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,pdfauthor={Haibo Lu},
+  pdftitle={A variational law for front selection under slow temporal variation}]{hyperref}
+\hypersetup{pdflinkmargin=0.25pt}
+\usepackage{bookmark}
+\usepackage[figure]{hypcap}
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+% Omit local paths and auxiliary metadata of the two included PDF figures.
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=15
+\fi
+% Text extraction for the large operators and delimiters of Latin Modern.
+\ifdefined\pdfglyphtounicode
+  \begingroup
+  \newcommand*{\mapmathsizes}[2]{%
+    \pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \mapmathsizes{parenleft}{0028}\mapmathsizes{parenright}{0029}
+  \mapmathsizes{bracketleft}{005B}\mapmathsizes{bracketright}{005D}
+  \mapmathsizes{braceleft}{007B}\mapmathsizes{braceright}{007D}
+  \mapmathsizes{radical}{221A}
+  \pdfglyphtounicode{integraltext}{222B}\pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{summationtext}{2211}\pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{bracelefttp}{23A7}\pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}\pdfglyphtounicode{braceex}{23AA}
+  \endgroup
+\fi
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\head}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\bav}{\overline a}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\sfz}{s_{\mathrm f}}
+\newcommand{\sd}{s_{\mathrm d}}
+\newcommand{\Xt}{X_{\theta}^T}
+\newcommand{\Hm}{H_-}
+\newcommand{\Hp}{H_+}
+\newcommand{\M}{\mathfrak m}
+\newcommand{\lc}{\widehat}
+\begin{document}
+\title[Front selection under slow temporal variation]{A variational law for front selection\\ under slow temporal variation}
+\author[Haibo Lu]{Haibo Lu\\\NoCaseChange{Shanghai Institute of Technology}}
+\date{December 27, 2026}
+\subjclass[2020]{35K57, 35B40, 35C07}
+\keywords{Monostable reaction, invasion front, pushed and pulled waves, slow passage, exponential decay}
+\begin{abstract}
+We study scalar reaction--diffusion equations on the line
+with slowly varying monostable reactions. We give a criterion
+for convergence of the scaled front position and a variational
+formula for its limit. The formula combines motion at the least
+frozen wave speed with linear propagation subject to a growth
+constraint at every intermediate time.
+At interior differentiability points of the limit we obtain
+the instantaneous velocity and local wave profile. When linear
+growth is positive somewhere, the lower and upper exponential
+decay rates of the initial mass characterize convergence at all
+positive slow times for fixed measurable data of positive mass,
+even with disconnected support. In a noncubic family the limiting
+position can leave the continued pushed wave before, at or after
+the same frozen transition. For a ramped Nagumo equation we
+determine exactly which initial tails keep the limiting position
+on that branch throughout.
+\end{abstract}
+\maketitle
+\section{Introduction}\label{sec:intro}
+
+Consider an invasion front whose speed is selected by nonlinear
+growth in the interior of the front. As a parameter changes
+slowly, the least traveling wave speed of the frozen equation
+may fall to the linear spreading speed. Does the evolving
+solution leave the pushed wave at this transition? The question
+arises in the ramped Nagumo equation studied numerically by
+Avery, Garcia-Lopez, Goh, Hosek and Shade
+\cite[Sec.~6, (6.3), Fig.~6.3]{AGGHS},
+\begin{equation}\label{eq:openN}
+ u_t=u_{xx}+u(1-u)(s+u),\qquad s=t/T,\qquad x\in\R .
+\end{equation}
+With $q=1/\sqrt2$, the frozen pushed wave has speed $q+s/q$
+for $0\le s<1/2$. Its explicit profile continues through
+$s=1/2$ and beyond, where the least speed is $2\sqrt s$
+\cite[Sec.~6.2, (6.9)]{AHS}. At $T=1000$ the simulations in
+\cite{AGGHS} showed a later change of speed, roughly over
+$0.8<s<1$, towards $3\sqrt{s/2}$. The authors asked how the
+delay behaves as the ramp slows down.
+
+We divide level positions by $T$ and take the limit at fixed
+$s$. We define departure as the infimum of the slow times
+at which this limit differs from the scaled position of the
+continued wave. For the step
+$u(0,x)=\1_{(-\infty,0]}(x)$ we prove that this time is $1$,
+a delay of $1/2$ in slow time. The definition concerns the
+limit as $T\to\infty$ and leaves open the behavior of
+transition times detected in finite ramps.
+
+For \eqref{eq:openN} the integral of the continued speed and
+the prediction from linear growth starting at zero are, in
+scaled coordinates,
+\[
+ C(s)=qs+s^2/(2q),\qquad L(0,s)=\sqrt2\,s^{3/2}.
+\]
+They satisfy $C(s)-L(0,s)=qs(1-\sqrt{s})^2$. Thus choosing
+the larger position would retain $C$ forever. The step position
+follows $C$ up to tangency and $L(0,s)$ afterwards. With
+different initial data the position can follow $C$ forever
+or leave it even before the frozen transition.
+\subsection{The selection rule}
+We prove a law for
+$u_t=u_{xx}+f(t/T,u)$ with monostable $f$, positive between
+its zeros $0$ and $1$, and $f_u(s,1)<0$. We allow
+$a(s)=f_u(s,0)$ to be nonmonotone and to vanish where
+$f_{uu}(s,0)>0$. Under the precise regularity conditions
+in \eqref{eq:g}, we need only $a$ and the least frozen wave
+speed $c_*$ to compute the position for a step. Set
+$A(s)=\int_0^s a(v)\dd v$. On each interval $[r,b]$ of
+a finite partition of $[0,s]$ choose either
+\[
+ \int_r^b c_*(v)\dd v
+ \qquad\text{or}\qquad
+ 2\sqrt{(b-r)(A(b)-A(r))}.
+\]
+The second choice is allowed only when the graph of $A$
+lies below or on its chord throughout $[r,b]$. This condition
+accounts for saturation. A small disturbance that would already
+have grown beyond order one on its way to $b$ cannot accumulate
+all the predicted linear growth. Let $X(s)$ be the supremum
+of the sums over the choices and partitions.
+
+For the step, let $\Xt(t)$ be the rightmost position of a fixed
+height $0<\theta<1$. If the hypotheses hold on every finite
+slow time interval, Theorem~\ref{thm:selection} gives, for $s>0$,
+\[
+ T^{-1}\Xt(sT)\longrightarrow X(s),\qquad
+ (\Xt)'(sT)\longrightarrow X'(s)
+       \quad\text{if $X'(s)$ exists}.
+\]
+The position limit is uniform for $0<s\le S$ for each finite $S$.
+The physical velocity limit holds even at times $t$ with
+$t/T\to s$ if $s$ is an interior differentiability point.
+Then the solution centered at half height converges locally to
+the frozen wave of speed $X'(s)$. For a limiting wave $W$ we measure
+decay by $\lim_{x\to\infty}(-W'/W)(x)$. The leading-edge
+measurement $u_x/u$ in \cite[Fig.~6.3]{AGGHS} uses the
+opposite sign and samples the solution at finite $T$.
+Only upward corners can interrupt differentiability of $X$.
+
+If $X'(s)>c_*(s)$, a linear segment from some $r<s$ attains
+$X(s)$ when launched from $X(r)$. With
+$\lambda=\sqrt{(A(s)-A(r))/(s-r)}>0$ we have
+\[
+ X(s)=X(r)+2\lambda(s-r),\qquad
+ X'(s)=\lambda+\frac{a(s)}{\lambda}.
+\]
+If $a$ is strictly increasing and $r>0$, the front at $r$
+is pushed. The same $\lambda$ is the larger root of
+$\lambda^2-c_*(r)\lambda+a(r)=0$ at launch and the smaller
+root of $\lambda^2-X'(s)\lambda+a(s)=0$ at arrival. We use
+this relation to determine
+when a front leaves a specified continuation of the pushed
+wave. In a family of noncubic reactions with the same
+$a(s)$ and the same frozen transition, we obtain early,
+immediate and delayed departure. Even when the left and right
+velocities of the limiting position agree at departure,
+the front can move either faster or slower than the continued
+wave for a short time afterwards.
+
+\subsection{Dependence on the initial tail}
+Theorem~\ref{thm:selection} permits $T$-dependent measurable
+initial profiles with values in $[0,1]$, possibly with disconnected
+support, provided their mass in a fixed bounded interval stays
+bounded away from zero and their tails satisfy the conditions
+below.
+For an initial profile $u_0^T$ define
+\[
+ H_T(\ell)=-\frac1T\log\left(\sup_{w\ge T\ell}
+               \int_w^{w+1}u_0^T(x)\dd x\right),\qquad \ell>0,
+\]
+with $-\log0=\infty$. A disturbance can begin the first
+linear segment at $\ell$ by paying its cost out of the
+available growth. Assume each of the pointwise lower and upper
+limiting costs is either infinite on $(0,\infty)$ or continuous
+there with secant slopes bounded below by a positive constant.
+On a finite slow interval, convergence of the scaled position
+at every positive time is equivalent to the two costs giving
+the same path. Velocity and profile convergence then hold at
+each interior differentiability point.
+
+Now fix a measurable $0\le u_0\le1$ with positive mass on
+some bounded interval. Suppose \eqref{eq:g} holds on every
+finite slow interval and $a$ is positive somewhere. Write
+$\underline k$ and $\overline k$ for the lower and upper
+limits of $H_T(1)$ as $T\to\infty$.
+By Theorem~\ref{thm:fixedgeneral}, the scaled position of
+one fixed height has a finite limit at every $s>0$ if and
+only if $\underline k>0$ and either $\underline k=\overline k$
+or $\underline k\ge k_c$, with $k_c$ given by \eqref{eq:Gk}.
+In \eqref{eq:openN} this threshold is infinite and the
+criterion is equivalent to the existence of
+\[
+ k=\lim_{x\to\infty}-x^{-1}\log\int_x^\infty u_0(v)\dd v
+      \in(0,\infty] .
+\]
+For $k<q$ the position departs at $2qk$ with a jump in
+velocity. For $k>q$ it departs at $1$, and for finite
+$k>q$ the speed changes again, continuously, from
+$3\sqrt{s/2}$ to $k+s/k$ at $2k^2$. Global agreement with
+$C$ is equivalent to $k=q$. For the families above, agreement
+with $C$ for all $s>0$ is equivalent to
+$H_T(\ell)\to q\ell$ for every $\ell>0$
+(Corollary~\ref{cor:fixed}).
+
+\subsection{Earlier results and method}
+For nonsteady media M\'endez, Fort and Pujol \cite{MFP}
+analyzed pushed fronts by singular perturbation and fronts of
+KPP type, with $f(s,u)\le a(s)u$, by a Hamilton--Jacobi
+calculation. The latter approach is related to the geometric
+optics limit studied by Evans and Souganidis \cite{ES}.
+The time-dependent reaction rate in \cite[Sec.~3.1, (34)]{MFP}
+gives the prediction $2\sqrt{sA(s)}$ from a single chord.
+For a step with $c_*=2\sqrt a$ throughout, we obtain the
+integral in \eqref{eq:linear} involving the least concave
+majorant of $A$. It can be strictly smaller, as
+Figure~\ref{fig:prefix} illustrates. A corresponding expression
+with cumulative variance occurs for variable-speed branching Brownian motion
+\cite[(1.4)]{ABGH}.
+
+For $u_t=\sigma(t/T)^2u_{xx}+u(1-u)$ with smooth positive
+$\sigma$, $\sigma'>0$ on $[0,1]$ and nonzero smooth compactly
+supported data $0\le u_0<1$, Nolen, Roquejoffre and Ryzhik
+\cite[(3.2), (4.1), Theorem~4.1]{NRR} resolve a smaller scale.
+At time $T$ the rightmost half-height lags behind
+$2T\int_0^1\sigma(v)\dd v$ by $\nu T^{1/3}+O(\log T)$ for
+a constant $\nu>0$.
+Here we study leading displacements and instantaneous speeds
+allowing pushed intervals interspersed with intervals of
+linear selection.
+
+Tsubota, Mahajan, van Kan and Knobloch
+\cite[Sec.~IV.2, (26), (30)--(32), Figs.~11--12]{TMvK}
+studied a different cubic with time-dependent linear and cubic
+coefficients. They observed both early and delayed changes in
+velocity and compared the integrated speeds from time zero
+with crossings of prescribed velocity fractions. For a convex
+power ramp, a disturbance launched at an intermediate time
+gives a position strictly ahead of both the continued wave and
+the linear prediction from zero on an interval after the
+frozen transition. For \eqref{eq:power} this is the range
+$1<s<((1+\alpha)/2)^{1/\alpha}$ for $a(s)=s^\alpha$,
+$\alpha>1$.
+
+The step laws for these two cubics
+and the Nagumo law for Gaussian data or data with support
+bounded on the right were
+obtained in the author's earlier manuscript
+\cite[Theorems~1.1, 2.1, 7.1 and 8.1]{Lu}.
+Here we derive them at the level of position and limiting
+velocity from a common rule for general monostable reactions.
+The proofs below are independent of that manuscript.
+
+For the autonomous reaction $f(u)=u(1-u)$, consider initial
+data in $[0,1]$ tending to one on the left and zero on the
+right. As recalled in \cite[(1.11)]{HN}, if for some $h>0$
+the mass on $[x,(1+h)x]$ is $\exp(-kx+o(x))$ with $0<k<1$,
+then the spreading speed is $k+1/k$. Hamel and Nadin also
+give sufficient conditions involving heat evolution and
+oscillatory examples
+with distinct lower and upper speeds
+\cite[Theorems~2.1 and~2.7]{HN}. Our test \eqref{eq:fixedtest}
+decides whether variations in the tail affect convergence on
+the entire slow time axis for a given reaction history.
+
+For the lower bound on position we propagate a fixed amount
+of local mass through the intervals of a partition. The main
+difficulty in the upper bound is to limit what a pushed wave
+can supply to the region
+ahead of it. We truncate the wave and estimate the effect of
+the cutoff at all possible times of emission. The slopes of
+a concave majorant of the proposed position provide the
+exponential weights in this estimate. To test convergence we
+show that if the two predicted paths differ, there is a
+time at which one initial point is indispensable for an
+optimal displacement.
+
+To obtain velocities, we first estimate the logarithmic
+derivative ahead of the front. Comparison of slopes at equal
+heights is related to the shape defect used by An, Henderson
+and Ryzhik \cite[(1.21)--(1.24)]{AHR2} for autonomous fronts.
+Here an integral inequality for reciprocal slopes transfers
+information from exponentially small amplitudes to the
+interior of the front.
+
+\head{Organization.}
+Sections~\ref{sec:law} and~\ref{sec:geom} formulate the law
+and determine its one-sided velocities. We construct the
+frozen waves in Section~\ref{sec:waves}, then prove the
+position estimates and the criterion for convergence in
+Sections~\ref{sec:pos} and~\ref{sec:costs}. The exterior
+estimates of Section~\ref{sec:exterior} lead to wave and
+velocity selection in Section~\ref{sec:speed}.
+Sections~\ref{sec:paths} and~\ref{sec:nag} apply the law to
+slow passage. Appendices~\ref{sec:noncubic} and~\ref{sec:examples}
+give the noncubic construction and the finite-rate calculation.
+
+\head{Conventions and notation.}
+We write $s=t/T$ and $\xi=x/T$ for slow time and space.
+Primes denote derivatives in the indicated variable, and
+$z_+=\max(z,0)$. Constants in estimates may change between
+occurrences. All positions refer to the right front. Numbered
+references to the two ramp studies use the preprints specified
+in the bibliography.
+
+\section{The variational law}\label{sec:law}
+
+A front can advance by following the wave of least speed
+of the frozen equation. It can also be overtaken by a disturbance that has spent
+a long time at very small amplitude. We first specify how to measure
+the size of such a disturbance at time zero.
+
+\subsection{The equation and its initial trace}
+Throughout the paper $T$ tends to infinity. For $0<S<\infty$ let
+$u=u^T$ be the bounded solution on the line of
+\begin{equation}\label{eq:pde}
+ \begin{gathered}
+ u_t=u_{xx}+f(s,u),\qquad s=t/T\in(0,S],\\
+ f(s,u)=u(1-u)g(s,u),\qquad u(0,x)=u_0^T(x).
+ \end{gathered}
+\end{equation}
+Our hypotheses are
+\begin{equation}\label{eq:g}
+ \begin{gathered}
+ g\in C^\zeta([0,S];C^2[0,1]),\qquad 0<\zeta\le1,\qquad
+ g(s,u)>0\quad(0<u\le1),\\
+ a(s)=g(s,0)\ge0,\qquad g_u(s,0)>0\quad\text{if }a(s)=0,
+ \qquad A(s)=\int_0^s a(v)\dd v .
+ \end{gathered}
+\end{equation}
+Here $\zeta=1$ means Lipschitz continuity. We allow $a$ to
+decrease and even to vanish on intervals. For continuous positive
+diffusivity $D(\tau/T)$ in physical time $\tau$, take
+$t=\int_0^\tau D(v/T)\dd v$ and divide the physical reaction by
+$D$ at the corresponding time. We require \eqref{eq:g} in this
+clock. Multiplication by $D$ recovers velocities in $\tau$.
+
+The traces are measurable and for some fixed $B,m_0>0$ satisfy
+\begin{equation}\label{eq:seedmass}
+ 0\le u_0^T\le1,\qquad \int_{-B}^{B} u_0^T(x)\dd x\ge m_0 .
+\end{equation}
+We take the mild solution at time zero. Heat evolution and
+comparison give uniqueness, $0\le u\le1$ and classical regularity
+for $t>0$. For $0<\theta<1$ let
+\[
+ \Xt(t)=\sup\{x\in\R:u(t,x)\ge\theta\},
+ \qquad \sup\varnothing=-\infty .
+\]
+A narrow peak can have height one and exponentially small mass.
+We measure the initial tail by taking a supremum over unit
+intervals to the right of a given point.
+
+\begin{definition}\label{def:mass}
+With $-\log0=+\infty$, put for $\ell>0$
+\begin{equation}\label{eq:unitmass}
+ \M_T(x)=\sup_{w\ge x}\int_w^{w+1}u_0^T(v)\dd v,\qquad
+ H_T(\ell)=-T^{-1}\log \M_T(T\ell).
+\end{equation}
+Write $\Hm=\liminf_{T\to\infty}H_T$ and
+$\Hp=\limsup_{T\to\infty}H_T$ pointwise on $(0,\infty)$.
+A cost $H:[0,\infty)\to[0,\infty]$ has $H(0)=0$.
+We call it regular if either $H=\infty$
+on $(0,\infty)$ or $H$ is finite and continuous there and for some
+$d>0$
+\begin{equation}\label{eq:lowercost}
+ H(v)-H(w)\ge d(v-w)\qquad (0\le w<v).
+\end{equation}
+We set $\Hm(0)=\Hp(0)=0$. A jump at zero is allowed.
+\end{definition}
+
+Changing the interval length to any fixed positive number leaves
+the limiting costs unchanged by a finite covering. For a
+nonincreasing trace, $u_0^T(x+1)\le\M_T(x)\le u_0^T(x)$.
+For a fixed trace, write $\M=\M_T$. If $\underline k$ and
+$\overline k$ are the lower and upper limits of
+$-x^{-1}\log\M(x)$ as $x\to\infty$, then
+$\Hm(\ell)=\underline k\ell$ and $\Hp(\ell)=\overline k\ell$
+at every $\ell>0$. In particular, the step, fixed compactly
+supported data and a fixed Gaussian have infinite cost on
+the right. We denote this cost by $H_\infty$.
+
+\subsection{Displacements over a time interval}
+For fixed $s$ let $c_*(s)$ be the least speed of a decreasing wave
+$W_{s,c}$ satisfying
+\begin{equation}\label{eq:tw}
+ W''+cW'+f(s,W)=0,\quad W(-\infty)=1,\quad
+ W(+\infty)=0,\quad W(0)=1/2 .
+\end{equation}
+We shall prove that $c_*$ is positive and continuous, that
+$c_*\ge2\sqrt a$ and that the normalized wave exists uniquely
+for every $c\ge c_*$. We write $c_0=\min_{[0,S]} c_*$.
+The wave of speed $c_*(s)$ is pushed if $c_*(s)>2\sqrt{a(s)}$
+and linearly selected at equality.
+
+Consider the linearization at zero with a point mass
+$\exp(-Th)$ at time $Tr$. At a distance $2\lambda T(v-r)$
+from its source, for fixed $v>r$, the scaled logarithm of the
+solution is
+\[
+ A(v)-A(r)-h-\lambda^2(v-r)-\frac{\log(4\pi T(v-r))}{2T}.
+\]
+We require its limit as $T\to\infty$ to vanish at the end of a
+linear segment and to be nonpositive at every intermediate time.
+
+\begin{definition}\label{def:X}
+Set $X[H](0)=0$. For $0<s\le S$ let $X[H](s)$ be the supremum
+of the sums obtained by taking a finite partition of $[0,s]$
+and applying one of the following rules on each interval $[r,b]$.
+\begin{itemize}
+\item A wave segment contributes $\int_r^b c_*(v)\dd v$.
+\item A linear segment contributes $2\lambda(b-r)+\ell$.
+Ordinarily $\ell=h=0$. On the first interval only, one may
+choose $\ell>0$ and $h=H(\ell)<\infty$ instead. We require
+\begin{equation}\label{eq:prefix}
+ \lambda=\sqrt{\frac{A(b)-A(r)-h}{b-r}}\ \ge0,\qquad
+ A(v)-A(r)-h\le\lambda^2(v-r)\qquad(r<v<b),
+\end{equation}
+with nonnegative radicand.
+\end{itemize}
+For $Y=X[H]$, a linear segment ending at $s$ is \emph{active}
+if it satisfies \eqref{eq:prefix} with $b=s$ and
+\begin{equation}\label{eq:active}
+ Y(s)=z+2\lambda(s-r),\qquad
+ z=\begin{cases}
+ Y(r)&\text{for an ordinary start},\\
+ \ell&\text{for an initial start}.
+ \end{cases}
+\end{equation}
+Thus we use the supremum up to $r$, even if no finite partition
+attains it. Denote the set of active $\lambda$ by $\Lambda_H(s)$.
+\end{definition}
+For instance, take $g(v,u)=a(v)$ on $[0,1]$, so that
+$c_*=2\sqrt a$ by Lemma~\ref{lem:frozen}. In
+Figure~\ref{fig:prefix} both paths have $A(1)=1$.
+On the left $A(v)=(v+v^2)/2$ is convex. The chord on
+$[0,1]$ gives $X[H_\infty](1)=2$, since Cauchy--Schwarz
+bounds every sum by $2$. On the right $A(v)=(3v-v^2)/2$
+is strictly concave. No ordinary linear segment of positive
+length satisfies \eqref{eq:prefix}. Thus
+\[
+ X[H_\infty](1)=2\int_0^1\sqrt{3/2-v}\dd v
+ =\tfrac43\big((3/2)^{3/2}-(1/2)^{3/2}\big)<2 .
+\]
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{../figures/prefix.pdf}
+ \caption{Cumulative growth (solid) and the chord for a launch at zero
+ (dashed). Only the left chord satisfies \eqref{eq:prefix}.}
+ \label{fig:prefix}
+\end{figure}
+
+Figure~\ref{fig:partition} combines the two rules for a finite cost $H$.
+We use \eqref{eq:prefix} with $h=H(\ell)$ for $\ell>0$ to find
+$\lambda_1$ and with $h=0$ to find $\lambda_2$. The filled dots
+above the time axis mark successive sums. Along a dashed segment
+the disturbance can still be exponentially small. The supremum
+of the terminal sums over all admissible partitions and choices
+gives $X[H](s)$.
+
+\begin{figure}
+ \centering
+% The two rows have the same abscissa. The upper row measures distance,
+% the lower row shows the scaled logarithm only on linear intervals.
+% Coordinates in pt. A consistent schematic uses a(v)=v, g(v,u)=v+u,
+% r=1/5, b=1/2, s=4/5, ell=1/5 and H(ell)=3/400.
+% The scales are 384, 80 and 2000 pt per unit of time, distance
+% and scaled logarithm. The quadratic arcs use cubic Bezier controls.
+\begingroup
+\definecolor{ink}{HTML}{202833}
+\definecolor{wave}{HTML}{1769A3}
+\definecolor{linear}{HTML}{B04415}
+\definecolor{guide}{HTML}{808994}
+\begin{tikzpicture}[
+ x=.96pt,y=1pt,font=\small,text=ink,
+ every node/.style={inner sep=1.8pt,align=center},
+ guide/.style={draw=guide,line width=.5pt},
+ projection/.style={draw=guide,densely dotted,line width=.55pt},
+ launch/.style={draw=linear,line width=1.4pt,dash pattern=on 5pt off 2.8pt},
+ time/.style={guide,-{Stealth[length=4pt,width=4pt]}}]
+ \coordinate (L) at (0,16);
+ \coordinate (R) at (80,24);
+ \coordinate (B) at (200,52.84996);
+ \coordinate (S) at (320,91.54879);
+ \draw[time] (0,0) -- (335,0) node[right] {$v$};
+ \draw[time] (0,0) -- (0,88);
+ \node[anchor=west] at (3,86) {Displacement};
+ \draw[projection] (R) -- (80,0);
+ \draw[projection] (B) -- (200,0);
+ \draw[projection] (S) -- (320,0);
+ \draw[launch] (L) -- (R);
+ \draw[wave,line width=1.55pt] (R) .. controls
+   (120,31.91960) and (160,41.53625) .. (B);
+ \draw[launch] (B) -- (S);
+ \draw[draw=linear,fill=white,line width=1pt] (L) circle[radius=2.4pt];
+ \foreach \point in {R,B,S}{\fill[ink] (\point) circle[radius=2.25pt];}
+ \node[left=3pt] at (L) {$\ell$};
+ \node[anchor=south east] at (318,94) {Sum $\le X[H](s)$};
+ \node[text=linear] at (42,45) {Linear, $h=H(\ell)$\\$\ell+2\lambda_1r$};
+ \node[text=wave] at (137,62) {Wave\\$\int_r^b c_*(v)\dd v$};
+ \node[text=linear] at (260,36) {Linear, $h=0$\\$2\lambda_2(s-b)$};
+ \foreach \x/\t in {0/0,80/r,200/b,320/s}{
+   \draw[guide] (\x,0) -- (\x,-3);
+   \node at (\x,-10) {$\t$};
+ }
+ % Each logarithm is measured from its own launch.
+ \fill[linear!11] (0,-27) -- (0,-42) .. controls
+   (26.66667,-50.33333) and (53.33333,-45.33333) .. (80,-27) -- cycle;
+ \fill[linear!11] (200,-27) .. controls
+   (240,-57) and (280,-57) .. (320,-27) -- cycle;
+ \draw[guide] (0,-27) -- (80,-27) (200,-27) -- (320,-27);
+ \draw[guide] (0,-27) -- (0,-42);
+ \draw[linear,line width=1.05pt] (0,-42) .. controls
+   (26.66667,-50.33333) and (53.33333,-45.33333) .. (80,-27)
+   (200,-27) .. controls (240,-57) and (280,-57) .. (320,-27);
+ \foreach \x/\y in {0/-42,80/-27,200/-27,320/-27}{
+   \fill[linear] (\x,\y) circle[radius=1.8pt];
+ }
+ \node[left=2pt] at (0,-27) {$0$};
+ \node[left=2pt] at (0,-42) {$-h$};
+ \node[right=2pt] at (320,-27) {$0$};
+ \node at (140,-37) {Growth constraint\\\eqref{eq:prefix}};
+ \node at (40,-60) {$A(v)-H(\ell)-\lambda_1^2 v$};
+ \node at (260,-60) {$A(v)-A(b)-\lambda_2^2(v-b)$};
+\end{tikzpicture}
+\endgroup\par
+
+ \caption{A mixed partition (schematic). Both lower curves
+ stay nonpositive and reach zero at arrival.}
+ \label{fig:partition}
+\end{figure}
+
+\subsection{Selection and convergence}
+Reducing the cost can only increase the predicted displacement
+or leave it unchanged, as we show in \eqref{eq:startcompact}.
+For families with possibly oscillating tails put
+\[
+ X=X[\Hm],\qquad Z=X[\Hp].
+\]
+We compare the entire functions, since the time at which a
+particular part of the initial tail matters can be short.
+
+\begin{theorem}\label{thm:selection}
+Assume \eqref{eq:g}, \eqref{eq:seedmass} and regularity of both
+$\Hm,\Hp$ in Definition~\ref{def:mass}.
+Then $Z\le X$. For every $s\in(0,S]$ and every $0<\theta<1$,
+\begin{equation}\label{eq:limits}
+ Z(s)\le\liminf_{T\to\infty}\frac{\Xt(sT)}{T}
+ \le\limsup_{T\to\infty}\frac{\Xt(sT)}{T}=X(s).
+\end{equation}
+Finite limits at every such $s$ for one fixed $\theta$ exist
+if and only if $Z=X$ on $[0,S]$. In this case, for each compact
+interval $\Theta\subset(0,1)$ and some $t_0=t_0(\Theta)>0$,
+\begin{equation}\label{eq:position}
+ \sup_{\theta\in \Theta,\,t_0\le t\le ST}
+ \left|\frac{\Xt(t)}T-X(t/T)\right|\longrightarrow0 .
+\end{equation}
+For nonincreasing traces tending to one uniformly as
+$x\to-\infty$, the range can be extended to $0<t\le ST$.
+
+For any regular cost $H$, $Y=X[H]$ is Lipschitz.
+All active exponents are positive. On $(0,S)$ the function
+\begin{equation}\label{eq:defV}
+ V_H(s)=\max\left(\{c_*(s)\}\cup
+ \{\lambda+a(s)/\lambda:\lambda\in\Lambda_H(s)\}\right)
+\end{equation}
+is well defined, right continuous and has left limits, with
+$Y'_-(s)=V_H(s-)\le V_H(s)=Y'_+(s)$.
+Thus $Y$ is differentiable except for at most countably many
+upward corners.
+
+If $Z=X$ and $X$ is differentiable at $s\in(0,S)$, then along
+every sequence $T\to\infty$, $t/T\to s$, for each compact
+interval $\Theta\subset(0,1)$,
+\begin{equation}\label{eq:vel}
+ \begin{split}
+ \sup_{\theta\in \Theta}\left|(\Xt)'(t)-X'(s)\right|&\longrightarrow0,\\
+ u(t,X_{1/2}^T(t)+\,\cdot\,)&\longrightarrow W_{s,X'(s)}
+                              \quad\text{in }C^2_{\loc}(\R).
+ \end{split}
+\end{equation}
+The rightmost levels in \eqref{eq:vel} are differentiable for
+all sufficiently large $T$ along the sequence.
+\end{theorem}
+
+In \eqref{eq:limits} only the upper limit is identified in
+general. A low cost at a single well-chosen initial point can
+produce a large displacement along a subsequence. A high cost
+at that point alone need not limit the contribution from other
+points. When $X\ne Z$, Lemma~\ref{lem:exposed} isolates a
+time at which one point is indispensable.
+
+In \eqref{eq:vel}, $(\Xt)'$ is the derivative in physical
+time $t$ and $X'$ the derivative in slow time $s$.
+Even when $X'(s)>c_*(s)$, the selected wave is a frozen wave.
+The speed of the line in \eqref{eq:active} is $2\lambda$,
+whereas the speed of its point of arrival in \eqref{eq:defV} is
+$\lambda+a(s)/\lambda$. The distinction will allow us to
+identify the time at which a disturbance left the front.
+
+Figure~\ref{fig:roadmap} shows where the proof of \eqref{eq:vel}
+goes beyond \eqref{eq:position}. To control the instantaneous
+velocity we estimate $-u_x/u$ ahead of the front and compare
+reciprocal slopes at equal heights.
+
+\begin{figure}
+ \centering
+% The section headings and numbered estimates are internal links.
+% The outer arrow carries the upper slope estimate from Section 4.
+\begingroup
+\definecolor{ink}{HTML}{202833}
+\definecolor{main}{HTML}{1769A3}
+\definecolor{other}{HTML}{B04415}
+\definecolor{rule}{HTML}{647481}
+\newcommand{\partlink}[2]{\hyperref[#1]{\textbf{\S\ref*{#1}\enspace #2}}}
+\begin{tikzpicture}[
+ x=1pt,y=1pt,font=\small,text=ink,
+ every node/.style={align=center,inner sep=2pt},
+ flow/.style={draw=rule,line width=.75pt,-{Stealth[length=5pt,width=5pt]}},
+ use/.style={flow,draw=main},
+ tag/.style={fill=white,inner sep=2.5pt}]
+ \node (geo) at (82,0) {\partlink{sec:geom}{Supporting lines}\\
+   One-sided velocities \eqref{eq:defV}};
+ \node (waves) at (241,0) {\partlink{sec:waves}{Frozen waves}\\
+   Slopes at equal heights \eqref{eq:stepup}};
+ \node (bounds) at (161,-46) {\partlink{sec:pos}{Local mass and wave cutoffs}\\
+   Position bounds \eqref{eq:limits}};
+ \draw[flow] (geo.south) -- (120,-31);
+ \draw[flow] (waves.south) -- (202,-31);
+ \node (loss) at (74,-110) {\partlink{sec:costs}{One indispensable start}\\
+   No position limit at some $s$};
+ \node (pos) at (244,-110) {\partlink{sec:pos}{Position} \eqref{eq:position}\\
+   Filling behind the front \eqref{eq:fill}};
+ \draw[flow,draw=other] (123,-60) -- (74,-76) -- (loss.north);
+ \draw[use] (199,-60) -- (244,-76) -- (pos.north);
+ \node[tag,text=other] at (74,-76) {$Z<X$ somewhere};
+ \node[tag,text=main] at (244,-76) {$Z=X$ on $[0,S]$};
+ \node (edge) at (244,-152) {\partlink{sec:exterior}{Exterior decay}\\
+   Bounds on $-u_x/u$};
+ \draw[use] (pos.south) -- (edge.north);
+ \node (slope) at (244,-194) {\partlink{sec:speed}{Local inversion}\\
+   Comparison of reciprocal slopes};
+ \draw[use] (edge.south) -- (slope.north);
+ \draw[flow,rounded corners=4pt] (waves.east) -- (333,0)
+    -- (333,-194) -- (slope.east);
+ \node (point) at (89,-194) {$0<s<S$\\$X'(s)$ exists};
+ \draw[use] (point.east) -- (slope.west);
+ \node[text=main] (velocity) at (244,-230)
+   {\textbf{Velocity and profile} \eqref{eq:vel}};
+ \draw[use] (slope.south) -- (velocity.north);
+\end{tikzpicture}
+\endgroup\par
+
+ \caption{Main dependencies in the proof of
+ Theorem~\ref{thm:selection}.}
+ \label{fig:roadmap}
+\end{figure}
+
+\section{Geometry of the limiting position}\label{sec:geom}
+
+In this section we take $a,c_*$ continuous,
+$c_*\ge2\sqrt a\ge0$ and $c_0>0$, and work with
+$Y=X[H]$. We first allow a lower semicontinuous nondecreasing
+cost, with $H(\ell)\ge d\ell$ for some $d>0$. Such costs
+will occur on subsequences even when both limiting costs are
+regular. We impose regularity when proving the velocity formula.
+
+\subsection{Displacement at a prescribed initial cost}
+A subinterval of an admissible segment need not be admissible.
+To cut a segment, we must replace its chord by several chords
+and possibly some intervals of wave propagation.
+
+Write $\lc B$ for the least concave majorant of $B$ on $[r,s]$.
+We use functions Lipschitz in the interior whose endpoint
+values are at least their respective one-sided limits.
+The majorant agrees with $B$ at the endpoints. Its graph is the
+upper boundary of the convex hull of the closed hypograph and is
+affine on each component of $\{\lc B>B\}$. On the contact set
+$\lc B'=B'$ almost everywhere, by differentiation at density
+points. For $r<s$ the endpoint slopes are
+\begin{equation}\label{eq:endpoints}
+ (\lc B)'_+(r)=\sup_{r<v\le s}\frac{B(v)-B(r)}{v-r},
+ \qquad
+ (\lc B)'_-(s)=\inf_{r\le v<s}\frac{B(s)-B(v)}{s-v}.
+\end{equation}
+Indeed the lines of these slopes through the respective endpoints
+majorize $B$, while concavity gives the opposite bounds.
+The majorants below have bounded slopes. If $B(s)=\max B$,
+these slopes are nonnegative.
+
+For $0\le h\le A(s)-A(r)$ take
+\begin{equation}\label{eq:effective}
+ B(v)=\begin{cases}
+ 0,&v=r,\\
+ A(v)-A(r)-h,&r<v\le s,
+ \end{cases}\qquad
+ \cE(r,s;h)=2\int_r^s\sqrt{\lc B'(v)}\dd v .
+\end{equation}
+Use $\cE(r,r;0)=0$. All slopes in \eqref{eq:effective} are
+between zero and $\max a$. With $(r,z,h)=(r,Y(r),0)$ or
+$(0,\ell,H(\ell))$ as in Definition~\ref{def:X}, we have
+\begin{equation}\label{eq:Ed}
+ Y(s)\ge z+\cE(r,s;h).
+\end{equation}
+Indeed, each open interval off the contact set gives an admissible
+linear segment. For $h>0$ the first such interval starts at zero
+and pays the initial cost. On the contact set,
+$c_*\ge2\sqrt{\lc B'}$ almost everywhere. Using finitely many
+of the open intervals, including the first when $h>0$, and
+waves on the remaining gaps proves \eqref{eq:Ed} on passage to
+the limit. An ordinary start uses partitions approaching $Y(r)$.
+
+The cost affects only the largest slopes. Write $w_{r,s}$ for the
+derivative of the least concave majorant of $A$ on $[r,s]$.
+The next formula will also be useful for fixed exponential tails.
+
+\begin{lemma}\label{lem:cap}
+For $r<s$, let $m(h)=\sup_{r<v\le s}(A(v)-A(r)-h)/(v-r)$.
+In \eqref{eq:effective},
+\begin{equation}\label{eq:cap}
+ \lc B'=\min(w_{r,s},m(h)),\qquad
+ \int_r^s(w_{r,s}-\lc B')\dd v=h.
+\end{equation}
+The displacement $\cE$ is jointly continuous on its domain
+and strictly decreasing in $h$ for fixed $r,s$ with $A(s)>A(r)$.
+\end{lemma}
+
+\begin{proof}
+For $h>0$, some $b>r$ attains the supremum. The line
+$A(r)+h+m(h)(v-r)$ majorizes $A$ and touches it at $b$.
+It therefore has the same properties for $\lc A$.
+The graph of $\lc B$ consists of $m(h)(v-r)$ up to $b$ and
+$\lc A(v)-A(r)-h$ thereafter. This function is concave and
+majorizes $B$. Conversely every concave majorant dominates the
+first chord and, after addition of $A(r)+h$, majorizes $A$.
+This proves the slope formula, immediate also for $h=0$.
+Integration gives the second identity. As $h$ increases, the
+slopes decrease on a set of positive measure and increase
+nowhere. For continuity, rescale to $[0,1]$ when $r<s$.
+Uniform convergence of the functions, including the common
+value at zero, implies uniform convergence of the majorants.
+Their derivatives converge almost everywhere by concavity,
+and are uniformly bounded. On the diagonal use
+$\cE\le2(s-r)\sqrt{\max a}$.
+\end{proof}
+
+For $r<s$ define $D(r,s)$ by taking the supremum of the
+\emph{sum} of the displacements over all finite partitions
+of $[r,s]$ as in Definition~\ref{def:X}. Each interval can
+carry either a wave or an ordinary linear segment. These
+choices can be mixed, and no initial payment is allowed.
+Set $D(s,s)=0$. Isolating the possible use of the initial
+tail gives
+\begin{equation}\label{eq:startcompact}
+ Y(s)=\sup_{\substack{0\le r\le s,\ \ell\ge0\\ H(\ell)\le A(r)}}
+ \{\ell+\cE(0,r;H(\ell))+D(r,s)\}.
+\end{equation}
+An admissible first linear segment has affine majorant and
+thus gives exactly its indicated displacement. The reverse
+inequality follows from \eqref{eq:Ed} and concatenation.
+The choice $r=\ell=0$ includes the step value $D(0,s)$.
+If we reduce the cost, every feasible pair remains feasible
+and its value cannot decrease by Lemma~\ref{lem:cap}. Thus
+$Z\le X$ in Theorem~\ref{thm:selection}.
+
+For a step with $c_*=2\sqrt a$ throughout, the formula simplifies to
+\begin{equation}\label{eq:linear}
+ D(0,s)=2\int_0^s\sqrt{w_{0,s}(v)}\dd v .
+\end{equation}
+To prove the upper bound take $p=1/\sqrt{w_{0,s}}$, bounded and
+nondecreasing since $\min a>0$ in this case. On an ordinary
+linear interval $[r,b]$,
+\[
+ \int_r^b p(a-\lambda^2)\dd v
+ =-\int_r^b [A(v)-A(r)-\lambda^2(v-r)]\dd p(v)\ge0 .
+\]
+Thus both kinds of displacement are bounded by the integral
+of $p^{-1}+pa$, using $p^{-1}+p\lambda^2\ge2\lambda$.
+The measure $\dd p$ is supported on contacts of $\lc A$ with
+$A$, so $\int_0^s p(a-w_{0,s})=0$ by the same integration by
+parts. The lower bound is \eqref{eq:Ed}.
+\subsection{Truncation and supporting lines}
+From now on in this section take $H$ regular. We will need
+uniform control of the cost of cutting even where $a$ vanishes.
+
+\begin{lemma}\label{lem:trim}
+The suprema over partitions defining $Y$ and $D$ are unchanged
+if we retain all wave segments and restrict only the linear
+segments as follows. For ordinary starts require
+$\lambda\ge c_0/2$. For paid initial starts require $\lambda\ge d$
+with $d$ as in \eqref{eq:lowercost}. All active linear segments
+satisfy these bounds. The functions $Y$ and $D$ are Lipschitz, and
+$Y(s)-Y(r)\ge c_0(s-r)$. The supremum in \eqref{eq:startcompact}
+is attained and $H(Y(s))>A(s)$ for $s>0$.
+\end{lemma}
+
+\begin{proof}
+We first improve slow segments, then cut the remaining ones.
+
+\head{Step 1. Lower bounds on $\lambda$.}
+A wave improves any ordinary segment with $\lambda<c_0/2$.
+For an initial segment ending at $s$ with $\lambda<d$ we have
+$m(h)=\lambda^2$ in Lemma~\ref{lem:cap}. Decrease $h$ to
+$h'\ge0$ until $m(h')=d^2$, stopping at zero if $m(0)\le d^2$.
+The function $m$ is continuous for $h>0$ by compactness away
+from the starting point, and $m(h)\uparrow m(0)$ as $h\downarrow0$.
+If $h'>H(0+)$ write $h'=H(\ell')$. Otherwise set $\ell'=0$.
+In either case $h-h'\ge d(\ell-\ell')$, using
+$H(\ell)-H(0+)\ge d\ell$ in the second case.
+
+The new slopes $w$ in \eqref{eq:cap} lie between $\lambda^2$
+and $d^2$. Therefore
+\[
+ \cE(0,s;h')-2s\lambda
+ =2\int_0^s\frac{w-\lambda^2}{\sqrt w+\lambda}\dd v
+ >\frac{h-h'}d\ge\ell-\ell' ,
+\]
+where $0/0$ contributes zero. If $\ell'=0$ we may reduce
+the cost further to zero. If $\ell'>0$ the first new exponent
+is $d$. The finite approximations in \eqref{eq:Ed}, followed
+by replacement of slow ordinary segments, give the claimed
+strict improvement.
+
+\head{Step 2. A cut at $u$.}
+Consider a linear segment satisfying Step~1 on $[r,b]$
+with $r<u<b$.
+If $A(u)-A(r)\ge h$, the slopes $w$ for \eqref{eq:effective}
+on $[r,u]$ satisfy $0\le w\le\lambda^2$ by \eqref{eq:prefix}.
+The loss on cutting the segment is at most
+\begin{align}
+ 2\lambda(b-r)-\cE(r,u;h)
+ &=2\lambda(b-u)+
+       2\int_r^u\frac{\lambda^2-w}{\lambda+\sqrt w}\dd v,
+ \label{eq:cut}\\
+ \int_r^u(\lambda^2-w)\dd v&=\int_u^b(a-\lambda^2)\dd v .
+ \label{eq:budget}
+\end{align}
+This is $O(b-u)$ by Step~1. Otherwise the segment is initial,
+$\lambda^2 b\le\int_u^b a$, and $\ell\le A(b)/d$, so its
+entire value is $O(b-u)$. All segments to the right have
+value bounded by a constant times their length, including
+an initial segment when $u=0$. A wave may simply be cut.
+Taking suprema and appending waves give the two bounds on
+increments of $Y$.
+
+The estimate for the terminal argument of $D$ is uniform
+in the start. Appending partitions also gives
+$D(r,s)\ge D(r,u)+D(u,s)$ and $Y(s)\ge Y(u)+D(u,s)$.
+Deleting the beginning of an ordinary linear
+segment costs at most $2\lambda$ per unit time removed.
+Indeed every suffix average of $a$ is at least $\lambda^2$,
+so on the retained interval all slopes in \eqref{eq:effective}
+are at least $\lambda^2$. This proves Lipschitz continuity
+in the other argument as well. Now \eqref{eq:startcompact}
+has a compact feasible set and an upper semicontinuous
+objective by Lemma~\ref{lem:cap}. Finally, if $H(Y(s))\le A(s)$,
+take $\ell=Y(s)>0$ and $r=s$ there. Strict inequality would
+give positive additional displacement. Equality would yield
+an active initial segment with $\lambda=0$, excluded in Step~1.
+\end{proof}
+
+Two consequences compare the graph of $Y$ with straight lines.
+For every active linear segment,
+\begin{equation}\label{eq:support}
+ Y(v)\le z+2\lambda(v-r)\quad(r\le v\le s),
+ \qquad \lambda^2\le a(s).
+\end{equation}
+In fact the suffix argument in Lemma~\ref{lem:trim} gives
+$Y(s)\ge Y(v)+2\lambda(s-v)$, and we let the suffix length
+tend to zero in the average of $a$. Conversely, for either
+kind of start and $k\ge0$, if $z+2k(v-r)\ge Y(v)$ on
+$[r,s]$, then
+\begin{equation}\label{eq:line}
+ A(v)-A(r)-h\le k^2(v-r)\qquad(r\le v\le s).
+\end{equation}
+Otherwise a maximizing prefix of average greater than $k^2$
+would give an admissible segment overtaking the line. If the
+supremum is approached only as $v\downarrow r$, then $h=0$
+and $a(r)>k^2$. A short wave overtakes the line in that case.
+\subsection{Velocity at the end of a segment}
+We now compute the one-sided velocities. The main point is to
+control a change of the maximizing start when the observation
+time changes. There may be infinitely many such changes.
+
+\begin{proposition}\label{prop:reg}
+The maximum in \eqref{eq:defV} exists. On $(0,S)$ the function
+$V_H$ is right continuous with left limits, and
+$Y'_-(s)=V_H(s-)\le V_H(s)=Y'_+(s)$.
+At an interior differentiability point $s$ of $Y$,
+\begin{equation}\label{eq:strictdiff}
+ \lim_{u<v,\,u,v\to s}\frac{Y(v)-Y(u)}{v-u}=Y'(s).
+\end{equation}
+Every active exponent there solves
+$\lambda+a(s)/\lambda=Y'(s)$ and is at most $\sqrt{a(s)}$.
+\end{proposition}
+
+\begin{proof}
+We write $V=V_H$. We first bound secants by cutting a
+nearly optimal partition. Extension of a fast segment will
+then give both a right derivative and persistence of its
+lower bound for nearby times.
+
+\head{Step 1. Compactness of arrivals.}
+Consider restricted linear segments ending at $b\to s>0$
+with $Y(b)-z-2\lambda(b-r)\to0$, where $z$ is as in
+\eqref{eq:active}. All starts and costs are bounded.
+A limit of positive duration is active. The only issue
+is a limit of initial costs $h$ larger than $H(\ell)$
+at the limiting point, possibly zero. By \eqref{eq:prefix}
+the limiting displacement from that point is $\cE(0,s;h)$.
+Replacing $h$ by $H(\ell)$ strictly increases it by
+Lemma~\ref{lem:cap}, contradicting \eqref{eq:startcompact}.
+For vanishing duration the segments are ordinary,
+$\lambda^2\to a(s)$ and $\lambda\ge c_0/2$. The limiting
+arrival speed is then $2\sqrt{a(s)}\le c_*(s)$.
+These facts prove attainment in \eqref{eq:defV} and upper
+semicontinuity of $V$.
+
+\head{Step 2. Upper bounds on secants.}
+Take $u<v$ tending to $s>0$. Choose a restricted partition
+for $v$ as in Lemma~\ref{lem:trim} with error $o(v-u)$. Let $[r,b]$ be the interval
+with $r\le u<b$. All later intervals have displacement per
+unit time at most $c_*(s)+o(1)$ by continuity and their short
+length. This bound also applies to $[u,b]$ for a wave.
+
+If $[r,b]$ is linear, the deficit in Step~1 is at most
+the partition error, by replacement of the prefix through
+$b$. Pass to a convergent subsequence. For a positive
+limiting duration we eventually have $A(u)-A(r)\ge h$,
+since $A(b)-A(r)-h=\lambda^2(b-r)$ stays positive and
+bounded away from zero. For a vanishing duration $h=0$.
+For $r<u$, the slopes $w$ in \eqref{eq:cut} are uniformly $\lambda^2+o(1)$. The upper bound follows
+from the prefix condition. For the lower bound, take the
+infimum of the suffix slopes. Suffixes of positive limiting
+length satisfy the bound by \eqref{eq:prefix}, including
+the full interval with its cost. Shorter suffixes have
+average tending to $a(s)\ge\lim\lambda^2$.
+Consequently \eqref{eq:cut} and \eqref{eq:budget} give
+\begin{equation}\label{eq:cut1}
+ Y(b)-Y(u)\le
+ \big(\lambda+a(s)/\lambda+o(1)\big)(b-u)
+ +\text{partition error}.
+\end{equation}
+When $r=u$ the estimate follows from $h=0$ and continuity
+of $a$. By Step~1 the upper limit of the secants is at most
+$V(s)$.
+
+\head{Step 3. Right extension.}
+If $V(u)>c_*(u)$, a maximizing arrival has $\lambda^2<a(u)$
+by \eqref{eq:support}. Thus its average
+$(A(v)-A(r)-h)/(v-r)$ increases just to the right of $u$.
+All prefix inequalities persist, and the derivative of the
+extended displacement at $u$ is $\lambda+a(u)/\lambda$.
+If $V(u)=c_*(u)$ we append a wave. Together with Step~2
+this proves $Y'_+(u)=V(u)$. Moreover, locally in $(0,S)$, for any fixed
+$\delta>0$ the estimate
+\begin{equation}\label{eq:extension}
+ Y(v)-Y(u)\ge (V(u)-o(1))(v-u)\qquad(v\downarrow u)
+\end{equation}
+is uniform for $V(u)\ge c_*(u)+\delta$. Indeed the duration
+and $a(u)-\lambda^2$ are bounded below by positive constants
+by Step~1. The derivative of the extended displacement thus
+has a common modulus of continuity.
+
+\head{Step 4. One-sided continuity.}
+We claim that $\liminf(V(v)-V(u))\ge0$ for $u<v$ tending
+to any common interior point $s$. It suffices to consider
+$V(u)\ge c_*(u)+\delta$. Fix a small number $\alpha>0$,
+less than $\delta/4$. For all sufficiently close pairs,
+every partition as in Step~2 of error at most $(v-u)^2$
+has a linear crossing interval $[r,b]$ of duration bounded
+away from zero, with
+\[
+ \lambda+a(b)/\lambda\ge V(u)-\alpha .
+\]
+Indeed otherwise a sequence of such partitions contradicts
+\eqref{eq:extension} by Step~2, since waves, short segments
+and all later increments have speed at most $c_*(s)+o(1)$
+in the secant estimate. In particular $a(b)-\lambda^2$
+is bounded away from zero. We can extend the crossing
+segment from $b$ to $v$ at arrival speed at least $V(u)-2\alpha$
+throughout, by the argument of Step~3. This exceeds the
+displacement per unit time of every later segment. For each
+fixed pair let the partition error go to zero. The extended
+segments have deficits tending to zero at $v$, so by Step~1
+$V(v)\ge V(u)-2\alpha$. Letting $\alpha\downarrow0$ proves
+the claim.
+
+Upper semicontinuity now gives right continuity. Distinct left
+upper and lower limits would give arbitrarily close ordered
+pairs with a fixed downward difference. Thus $V(s-)$ exists
+and is at most $V(s)$. Jumps of size at least any fixed
+positive number are locally finite by these one-sided limits.
+Since $Y$ is Lipschitz with derivative $V$ almost everywhere,
+integration gives the left derivative and \eqref{eq:strictdiff}.
+
+Finally cut any fixed active segment at $u\uparrow s$.
+The calculation of \eqref{eq:cut1} has zero deficit here,
+so $Y'_-(s)\le\lambda+a(s)/\lambda\le V(s)$.
+At differentiability both bounds agree, and \eqref{eq:support}
+gives the asserted root.
+\end{proof}
+
+\section{Frozen waves and comparison at equal heights}\label{sec:waves}
+
+We now connect the two functions $a,c_*$ in the partition
+rule to \eqref{eq:pde}. We construct the least wave by evolution
+from a step. The same comparison that identifies this wave will
+give one of the bounds for the velocity of a front with rough
+initial data.
+
+\subsection{The spatial derivative at a level}
+On any decreasing part of the solution with $u_x<0$ use
+\[
+ U(y)=\frac{1}{1+\e^y},\qquad J=U(1-U),\qquad E=1-2U .
+\]
+Define $x(t,y)$ there by $u(t,x(t,y))=U(y)$ and set
+\[
+ p(t,y)=\frac1{x_y(t,y)}
+        =\frac{-u_x(t,x(t,y))}{J(y)} .
+\]
+We evaluate $g,g_u$ at $(t/T,U(y))$ unless specified otherwise.
+Here $U'=-J$ and $E'=2J$. Since $u_{xx}=J(Ep^2-pp_y)$
+and $p_t=-p^2(x_t)_y$,
+\begin{align}
+ x_t&=-p_y+Ep+g/p, \label{eq:x}\\
+ p_t&=p^2p_{yy}+(g-Ep^2)p_y+p(g_u-2p^2)J. \label{eq:p}
+\end{align}
+Spatial differentiation and inversion at positive times are
+justified by interior parabolic regularity in \eqref{eq:g}.
+We will use bounds independent of the initial trace.
+
+\begin{lemma}\label{lem:p}
+At $t\ge1$, for $v=u$ or $1-u$ with $0<v<1$,
+\begin{equation}\label{eq:grad}
+ |v_x|\le C v\sqrt{1+|\log v|},\qquad
+ |p(t,y)|\le C\sqrt{1+|y|}\quad\text{where defined}.
+\end{equation}
+The solution from $\1_{(-\infty,0]}$ has $p\ge m>0$ at all
+heights for $t>0$. Its slope $-u_x$ at a given height dominates
+that of any other solution with initial values in $[0,1]$
+at every occurrence of that height at the same time.
+The estimates include any frozen equation.
+\end{lemma}
+
+\begin{proof}
+We prove the gradient bound first. We then compare slopes with
+a fixed function of height and with the solution from a step.
+
+\head{Step 1. Heat estimates.}
+Write $G_h(x)=(4\pi h)^{-1/2}\exp(-x^2/(4h))$.
+For $0\le V\le1$, $0<b\le1$ and $G_h*V(x)\le b$,
+\begin{equation}\label{eq:heatgrad}
+ |G'_h|*V(x)\le C h^{-1/2} b\sqrt{1+|\log b|}.
+\end{equation}
+Split the integral at distance $2\sqrt{h(1+|\log b|)}$
+and integrate the outer Gaussian derivative. Since
+$|v_t-v_{xx}|\le C v$, comparison gives
+$G_h*v(t-h)\le\e^{Ch}v(t)$ for $0<h\le t$. Differentiating
+the heat formula over one time unit and using \eqref{eq:heatgrad}
+with $b=\min(1,\e^{Ch}v(t,x))$ gives \eqref{eq:grad}, since
+$h^{-1/2}$ is integrable. For $p$ take the smaller of $u$ and
+$1-u$.
+\head{Step 2. A positive lower bound for the step.}
+By comparison with translates and the strong maximum principle
+the step evolves into a strictly decreasing profile with $u_x<0$
+and end states $1,0$. For $F$ smooth and positive on $(0,1)$,
+the difference $w=-u_x-F(u)$ satisfies
+\begin{equation}\label{eq:defect}
+ w_t-w_{xx}=[f_u+F''(w+2F)]w+
+              F^2\big[(f/F)_u+F''\big].
+\end{equation}
+Take $F=\delta F_0$ where $F_0(u)=u(1-u)\e^{-Lu}$.
+By compactness and the condition at $a=0$ in \eqref{eq:g}
+we can choose $L>0$ with $\min(g_u+Lg)>0$.
+Then $(f/F_0)_u=\e^{Lu}(g_u+Lg)$, so the last term of
+\eqref{eq:defect} is nonnegative for small fixed $\delta>0$.
+The coefficient of $w$ is $O(1+t^{-1/2})$ near zero by the heat
+formula. For $\tau>0$, comparison therefore gives
+$w_-(t)\le C_t G_{t-\tau}*w_-(\tau)$ with $C_t$ independent of
+$\tau<t$. Since $w_-(\tau)\le F(u(\tau))\to0$ almost everywhere
+as $\tau\downarrow0$, we have $p\ge\delta\e^{-L}$.
+
+\head{Step 3. Comparison at equal height.}
+Translate the two solutions so that they agree at an observation
+point. Their difference, step solution first, solves a linear
+heat equation with bounded potential. Evolve the positive and
+negative parts of the initial difference separately with this
+potential, obtaining $v_+$ and $v_-$. Initially the positive
+support is to the left of the negative one. Thus
+\[
+ v_+(t,x_1)v_-(t,x_2)-v_+(t,x_2)v_-(t,x_1)\ge0
+ \qquad(x_1<x_2).
+\]
+Indeed this determinant solves the heat equation in the
+half-plane with potential the sum of the two potentials.
+It vanishes on the diagonal and has nonnegative initial data.
+At equality of the solutions, $v_+=v_-$ there. If both are
+positive, taking the derivative in $x_2$ at the diagonal gives
+$(v_+-v_-)_x\le0$. Otherwise both vanish identically by positivity
+of heat evolution.
+\end{proof}
+
+We record the compactness used below. On an inverse branch
+with $p\ge m>0$, $|y|\le K$ and $t\ge2$, one has
+\begin{equation}\label{eq:invertbound}
+ x_t=\frac{u_{xx}+f}{-u_x},\qquad
+ p_y=Ep-\frac{u_{xx}}{pJ},\qquad
+ |x_t|+|p_y|\le C(K,m).
+\end{equation}
+Indeed $-u_x=pJ\ge m\min_{[-K,K]}J$.
+Interior parabolic estimates on backward cylinders give common
+local H\"older bounds for $u_x,u_{xx}$ by \eqref{eq:g} and
+$0\le u\le1$. Since $x_y=1/p$ and $x_t$ are bounded,
+$p=-u_x/J$ and $p_y$ are locally equicontinuous in $(t,y)$.
+Thus time translates of $p$ and $p_y$ are locally precompact
+on any common strip of this kind.
+
+\subsection{The least speed and the two spatial roots}
+For a frozen wave the inverse height moves at constant speed.
+Write $P(y)=1/x_y=-W'(x(t,y)-ct)/J(y)$ for the normalized
+slope of $W(x-ct)$. By \eqref{eq:x},
+\begin{equation}\label{eq:ode}
+ P'=EP+g(s,U)/P-c .
+\end{equation}
+Conversely, a bounded positive solution on $\R$ gives a wave
+by inverting $z=\int_0^y P^{-1}$ and setting $W(z)=U(y)$.
+For $c\ge2\sqrt{a(s)}$ write
+\[
+ \nu_\pm(s,c)=\tfrac12\big(c\pm\sqrt{c^2-4a(s)}\big).
+\]
+
+\begin{lemma}\label{lem:frozen}
+There is a positive continuous speed $c_*(s)\ge2\sqrt{a(s)}$
+such that \eqref{eq:tw} has a decreasing solution precisely for
+$c\ge c_*(s)$. This solution is unique. The slopes
+$P(s,c,\cdot)$ depend continuously on $(s,c)$ in $C^1_{\loc}$
+and decrease strictly with $c$ at each height. They have limits
+\begin{equation}\label{eq:proots}
+ \begin{aligned}
+ P(-\infty)&=\tfrac12\big(\sqrt{c^2+4g(s,1)}-c\big),\\
+ P(+\infty)&=
+ \begin{cases}
+ \beta_*(s):=\nu_+(s,c_*),&c=c_*(s),\\
+ \nu_-(s,c),&c>c_*(s).
+ \end{cases}
+ \end{aligned}
+\end{equation}
+For $a(s)>0$ and $c>c_*(s)$ the convergence at both ends,
+including that of $P'$ to zero, is exponential.
+The least wave has $P_*(s,y):=P(s,c_*(s),y)\ge m>0$
+uniformly. For any initial traces in $[0,1]$ and $t/T\to s>0$
+as $T\to\infty$,
+\begin{equation}\label{eq:stepup}
+ -u_x(t,x)/J(y)\le P_*(s,y)+o(1)\qquad
+ \text{where }u(t,x)=U(y)
+\end{equation}
+uniformly for $y$ in compact intervals.
+\end{lemma}
+
+\begin{proof}
+We construct the least wave first and use it to solve the
+slope equation at other speeds.
+
+\head{Step 1. The autonomous step.}
+Freeze at $s$. Comparing the step solution after any positive
+time with a new step by Lemma~\ref{lem:p} shows that its slope
+at fixed height is nonincreasing in time. By \eqref{eq:invertbound}
+and the ensuing compactness, it converges locally in $C^1$
+in $y$ to some $P_*\ge m$. Every sequence of late time
+translates gives this stationary limit. Passing to the
+limit in $(1/p)_t=(x_t)_y$ in distributions and using
+\eqref{eq:x} gives \eqref{eq:ode} with some constant $c_*$,
+uniformly bounded by the estimate on $x_t$ in
+\eqref{eq:invertbound} at $y=0$.
+
+Every decreasing wave has strictly negative derivative at
+interior heights by its equation, and slope at most $P_*$
+by comparison with the step. All these slopes, including
+$P_*$, are bounded. In fact at large $P$ far to the right,
+\eqref{eq:ode} implies $P'\ge P/4$ and hence exponential growth,
+contrary to \eqref{eq:grad}. Far to the left the same argument
+backwards uses $P'\le-P/4$. Very small positive slopes far
+left would reach zero in finite backward distance since
+$g(s,1)>0$. The only possible left limit is the first root
+in \eqref{eq:proots}. To see existence, on any compact positive
+interval avoiding the zeros of the limiting right hand side of
+\eqref{eq:ode}, $P'$ eventually has fixed sign and is bounded
+away from zero. A repeated crossing or a limit inside that
+interval is impossible. Since the left root decreases with
+$c$, comparison with $P_*$ gives $c\ge c_*$. The same argument
+at the right end for $P_*\ge m$ gives a positive root of
+$P+a/P=c_*$. In particular $c_*>0$ and $c_*\ge2\sqrt a$.
+\head{Step 2. Other speeds.}
+Whenever a bounded positive $Q$ satisfies
+$Q'\ge EQ+g/Q-c$, solve \eqref{eq:ode} from $P(-N)=Q(-N)$.
+The trajectory stays below $Q$ and away from zero locally since
+$P'\ge1$ at sufficiently small $P$ on each bounded interval.
+This gives local lower bounds independent of $N$ a unit distance
+after entry into a slightly larger interval. Compactness as
+$N\to\infty$ gives a wave. In particular take $Q=P_*$ for
+$c>c_*$. For $g=a>0$, $Q=\sqrt a$ works at $2\sqrt a$, as
+used in Figure~\ref{fig:prefix}. Two bounded positive solutions for
+the same speed satisfy
+\[
+ (P_1-P_2)'=\left(E-\frac{g}{P_1P_2}\right)(P_1-P_2).
+\]
+The coefficient is at most $-1/2$ far left, so any nonzero
+difference would grow without bound as $y\to-\infty$.
+For $c_1<c_2$ we have $P_1>P_2$ far left by \eqref{eq:proots}.
+At a first intersection $(P_1-P_2)'=c_2-c_1>0$, which is
+impossible.
+
+For $a>0$ we have $g(s,U)\ge a/2$ far right, so $P'\ge1$
+there at sufficiently small slopes. This excludes small
+slopes as $y\to+\infty$. For $a=0$ the value zero is an additional possible
+limit by the crossing argument of Step~1. The larger root
+increases strictly above $c_*$, so the ordering excludes it at
+every larger speed. If the least wave had the smaller distinct
+root, we would have $a>0$. Take $b$ strictly between the two
+roots and $Y$ so large that $P_*(Y)<b$ and $Eb+g/b-c_*<0$
+with a uniform margin for $y\ge Y$. For $c$ slightly below
+$c_*$ the bounded solution from the left still reaches $Y$
+below $b$. Indeed on a far left half-line a common compact
+interval of positive slopes is invariant for all nearby speeds.
+Compactness and uniqueness there give continuous dependence
+at its right endpoint, followed by ordinary continuous dependence
+up to $Y$. The constant $b$ bounds this solution thereafter,
+contradicting minimality. This proves \eqref{eq:proots}.
+At a distinct positive smaller root the derivative of the
+limiting field is negative. Variation of constants for the
+difference from that root, with coefficient bounded above by
+a negative constant and forcing $O(\e^{-y})$, gives exponential
+convergence. At the left root integrate from $-\infty$ with
+forcing $O(\e^y)$. Equation \eqref{eq:ode} gives the derivative
+estimates.
+
+\head{Step 3. Variation of the reaction.}
+For $s_j\to s$ any subsequential limit of least speeds gives
+a wave at $s$. Indeed $m\le P_*(s_j,y)\le C\sqrt{1+|y|}$
+by Lemma~\ref{lem:p}, so \eqref{eq:ode} gives local compactness.
+The limiting solution is bounded by the two growth
+contradictions of Step~1. Thus $c_*$ is lower
+semicontinuous. For any $\eta>0$, $P_*(s,\cdot)$ is an upper
+function as in Step~2 with $g(s_j,U)$ and speed $c_*(s)+\eta$
+for large $j$. This proves continuity. For $c_j\to c$ with
+$c_j\ge c_*(s_j)$ the slopes are bounded above by
+$P_*(s_j,\cdot)$ and locally bounded below by the small-slope
+estimate in Step~2. By \eqref{eq:ode} and uniqueness they
+converge in $C^1_{\loc}$ to $P(s,c,\cdot)$.
+Finally compare over the last $R$ physical time units with a
+fresh step. For fixed $R$ this step solution converges with
+its first spatial derivative at elapsed time $R$ to the
+autonomous step at $s$, by the heat formula and interior
+regularity. Taking $R\to\infty$ gives \eqref{eq:stepup}.
+\end{proof}
+
+\section{Propagation from a bounded interval}\label{sec:pos}
+
+We prove the position estimates using two comparisons in physical
+space. A fixed amount of mass on a bounded interval suffices to
+start any finite sequence of ordinary segments. To bound the
+position from above we follow a slightly faster path than the
+one in Definition~\ref{def:X} and control all disturbances
+that enter the region ahead of it.
+
+\subsection{Growth from a seed}
+A seed will mean a lower bound on the integral of the solution
+over an interval of fixed length by a fixed positive number.
+The following estimates are uniform in the center of the
+interval and the starting time, as long as the evolution stays
+in the stated time range.
+
+\begin{lemma}\label{lem:massfill}
+From a seed at $(t_*,x_*)$ the solution tends to one uniformly
+on $|x-x_*|\le v_0(t-t_*)$ as $t-t_*\to\infty$, for some
+$v_0>0$ depending on the seed bounds and \eqref{eq:g}.
+At time one, for $d_1\ge1$,
+\begin{equation}\label{eq:envelope}
+ c\M_T(x)\le\sup_{w\ge x}u(1,w)
+      \le C\big(\M_T(x-d_1)+\e^{-d_1^2/8}\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:g} there is $\kappa>0$ with
+$f(s,u)\ge\kappa u^2(1-u)$ uniformly. Indeed $g(s,u)/u$
+is bounded below by a positive constant near a zero of
+$a$ by the derivative assumption, and elsewhere by compactness.
+Translate the seed to the origin. At time $N^2$ the heat
+contribution alone is at least $c/N$ on $[-N,N]$ for large
+$N$. With $j=\pi/(2N)$ take
+\[
+ w(x)=16j^2\cos^2(jx)/\kappa\quad(|x|\le N),\qquad
+ w(x)=0\quad(|x|>N).
+\]
+Here $w''=32j^4/\kappa-4j^2w$ in the interval. If
+$w\ge8j^2/\kappa$, then $\kappa w^2(1-w)\ge32j^4/\kappa$
+for large $N$. Otherwise $w''\ge0$. Thus $w$ is a stationary
+lower solution below the heat bound. Evolution from $w$ with
+reaction $\kappa u^2(1-u)$ increases locally to one, since its
+bounded stationary limit is concave and nonzero on the line.
+This proves uniform filling on every fixed bounded interval.
+
+In particular after a fixed time the solution is at least
+$1/2$ on $[-1,1]$. From this bound it takes a fixed time $L$
+to obtain the same bound on $[-2,2]$, and hence to reproduce
+it on every unit translate in either direction. Iteration
+supplies seeds at every center within distance $n$ after $nL$
+additional time. Taking $v_0<1/(2L)$ leaves a time tending to
+infinity for local filling at each such center.
+
+For \eqref{eq:envelope} use
+$G_1*u_0^T\le u(1)\le\e^C G_1*u_0^T$.
+The lower bound follows by evaluating at the left endpoint of
+each unit interval. At a point $w\ge x$, the part of the
+convolution from $y<x-d_1$ is bounded by the Gaussian tail.
+On the rest, the sum of the kernel suprema over successive unit
+intervals is uniformly bounded.
+\end{proof}
+
+\subsection{Realizing the allowed displacements}
+Suppose a seed is available at time $rT$. For a linear segment on
+$[r,b]$ with $\lambda>0$ choose $0<v<2\lambda$. In a coordinate
+$z$ moving at speed $v$ we use, on $0<z<R$,
+\begin{equation}\label{eq:sine}
+ w=\delta\e^{-vz/2}\sin(\pi z/R)
+       \exp\{T[A(t/T)-A(r)-h-\lambda^2(t/T-r)]\}
+\end{equation}
+and extend by zero. The time factor is at most one and equals
+one at $bT$. In laboratory coordinates the residual satisfies
+\begin{equation}\label{eq:sineres}
+ w_t-w_{xx}-f(t/T,w)
+ \le(v^2/4+\pi^2/R^2+C\delta-\lambda^2)w\le0
+\end{equation}
+for large $R$ and then small $\delta$, since $f(s,w)\ge aw-Cw^2$.
+The positive jumps of $w_x$ at the ends have the required sign.
+At time $rT+1$ the heat contribution of the seed gives a positive
+lower bound on any chosen fixed interval around it. This starts
+\eqref{eq:sine} for $h=0$. More generally if at time zero a unit
+interval has mass at least $\exp(-Th')$ with $h'<h$, we may
+start the initial segment at time one since its exponential
+factor there is at most $\exp(-Th+O(1))$. In both cases a new
+seed is available at the end, within bounded distance of the
+starting point plus $vT(b-r)$.
+
+For a wave interval freeze at $s_0$, and choose $v<c_*(s_0)$
+positive and close to $c_*(s_0)$. At equality $c_*=2\sqrt a$,
+use the spatial factor of \eqref{eq:sine} alone, with
+$v^2/4+\pi^2/R^2+C\delta<a(s_0)$. In the pushed case write
+$c=c_*(s_0)$, $W=W_{s_0,c}$. Use the translating profile
+\begin{equation}\label{eq:pushtrial}
+ (W-\delta\psi)_+,\qquad
+ \psi(z)=1\ \text{far left},\qquad \psi(z)=\e^{-cz/2}\ \text{far right},
+\end{equation}
+with smooth positive interpolation. Since
+$-W'/W\to P(+\infty)>c/2$ by \eqref{eq:proots},
+the truncated profile vanishes sufficiently far right.
+On the set where $V=W-\delta\psi>0$ we have
+\[
+ V''+vV'+f(s_0,V)
+ =(v-c)W'-\delta(\psi''+v\psi'+f_u(s_0,\xi)\psi)
+\]
+for some $\xi$ between $V$ and $W$. The bracket
+is negative on both ends for small $\delta$, since
+$f_u(s_0,1)<0$ and $c^2/4-vc/2+a(s_0)<0$ for $v$ close
+to $c$. On the remaining compact interval $(v-c)W'>0$
+suffices after decreasing $\delta$. Taking the positive part
+preserves the lower inequality. These strict estimates persist
+for slow times near $s_0$, by the uniform margin far left
+and the fixed right cutoff.
+To start \eqref{eq:pushtrial} from a seed we work on the
+half-line to the right of its center. The profile has supremum
+strictly below one. After a bounded wait Lemma~\ref{lem:massfill}
+gives initial order up to the right cutoff and the required
+boundary order at the center for all later times. We start
+with $z=0$ there. At the end of the interval the translating
+profile supplies a seed. Thus no lower bound on the trace far
+to the left is needed.
+
+A finite covering and subdivision of each wave interval allow
+these speeds to approximate $c_*$ uniformly to any prescribed
+accuracy. For a fixed partition the finitely many waits and
+fixed spatial offsets cost $o(T)$ in position.
+The resulting bounds hold on subsequences as well.
+
+\begin{lemma}\label{lem:lower}
+Assume \eqref{eq:g} and \eqref{eq:seedmass}, and let $H$
+be a regular cost. For $s\in(0,S]$ the following implications
+hold, with the cost hypotheses imposed at all $\ell>0$.
+\[
+ \begin{aligned}
+ \limsup_{T\to\infty}H_T(\ell)\le H(\ell)
+    &\ \Longrightarrow\
+    \liminf_{T\to\infty,\,t/T\to s}\Xt(t)/T\ge X[H](s),\\
+ \liminf_{T\to\infty}H_T(\ell)=H(\ell)
+    &\ \Longrightarrow\
+    \limsup_{T\to\infty}\Xt(sT)/T\ge X[H](s).
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Take a time $b<s$ close to $s$ and approximate $X[H](b)$
+by a restricted finite partition as in Lemma~\ref{lem:trim}.
+If it uses an initial point $\ell>0$, fix $0<\alpha<\ell$
+and take
+$H(\ell-\alpha)<h'<H(\ell)$.
+A unit interval of mass at least $\e^{-Th'}$ has left endpoint
+at least $(\ell-\alpha)T$ for all large $T$ in the first
+assertion. In the second it exists along a subsequence for
+this particular start. Only one such choice is needed.
+Otherwise start with \eqref{eq:seedmass}. The constructions
+through time $bT$ produce a seed at a scaled position at least
+the chosen sum minus $\alpha$ and arbitrarily small speed
+errors, up to $o(1)$. The remaining time tends to infinity,
+so Lemma~\ref{lem:massfill} gives any prescribed height.
+Letting the errors tend to zero and $b\uparrow s$ gives
+both assertions by continuity.
+\end{proof}
+\subsection{An upper bound for all emission times}
+A full frozen wave would introduce its infinite tail ahead
+of the front at every time. We keep a finite part of the
+wave and estimate the error of truncation by a linear equation.
+
+\begin{lemma}\label{lem:upperH}
+Let $H$ be regular and $Y=X[H]$. Assume \eqref{eq:g},
+$0\le u_0^T\le1$ and $\liminf H_T(\ell)\ge H(\ell)$
+at every $\ell>0$. Then for each $\delta>0$,
+\begin{equation}\label{eq:upperFW}
+ \sup_{\substack{1\le t\le ST\\ x/T\ge Y(t/T)+\delta}}
+       u(t,x)\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $0<\eta<1$ and put $F(s)=Y(s)+\eta(1+s)$.
+We first bound heat propagation to the right of $TF(t/T)$.
+We then construct the part of the upper solution near the
+front and estimate the source at its cutoff.
+
+\head{Step 1. Decreasing exponential weights.}
+In $w=x-TF(t/T)>0$ let $D_1$ solve
+\begin{equation}\label{eq:halfheat}
+ (D_1)_t=(D_1)_{ww}+F'(t/T)(D_1)_w+
+                    (a(t/T)+\sigma)D_1
+\end{equation}
+with zero Dirichlet data at $w=0$ and bounded nonnegative
+measurable initial data at $rT$. Here $\sigma>0$ is small. For every bounded
+nonnegative nonincreasing $k$ on $[r,s]$,
+\begin{equation}\label{eq:tilt}
+ \|\e^{k(s-)w}D_1(sT)\|_\infty\le
+ \|\e^{k(r+)w}D_1(rT)\|_\infty
+ \exp\left(T\int_r^s(k^2-kF'+a+\sigma)\dd v\right).
+\end{equation}
+For constant $k$ use an exponential upper solution.
+At a downward jump the weighted norm decreases or stays the
+same, and step approximation gives \eqref{eq:tilt}. This
+argument applies to any Lipschitz $F$. For clarity, with
+bounded measurable drift the Dirichlet heat formula gives
+a bounded solution on each finite time interval by iteration.
+Write the drift as $\partial_w(F'D_1)$ and use the
+$O(t^{-1/2})$ integral norm of the differentiated kernel.
+Comparison follows by testing the difference with its positive
+part on bounded intervals and exhaustion, using a growing
+exponential barrier at infinity. The same comparison permits
+piecewise smooth upper functions with a downward jump of
+the spatial derivative and minima of upper functions.
+
+For a source at $rT$ choose $k$ to be half the derivative of
+the least concave majorant of $F$ on $[r,s]$. Then
+$0\le k\le\Lip(F)/2$ and
+\begin{equation}\label{eq:tiltgap}
+ \int_r^s(k^2-kF'+a)\dd v\le-\eta^2(s-r)/4 .
+\end{equation}
+At contacts use $2k=F'\ge2\sqrt a+\eta$ almost everywhere.
+On an interval off the contact set with chord slope $2k$,
+the graph of $Y$ lies below its chord of slope $2k-\eta\ge0$.
+By \eqref{eq:line} the average of $a$ is at most
+$(k-\eta/2)^2$. Since the average of $F'$ is $2k$, the
+mean integrand is at most $-k\eta+\eta^2/4\le-\eta^2/4$.
+
+\head{Step 2. Data already ahead at time one.}
+We claim that the contribution from $D_1(1,w)=u(1,w+TF(1/T))$
+is uniformly $O(\e^{-c_\eta T})$ for $1\le t\le ST$ if
+$\sigma$ is sufficiently small. By \eqref{eq:envelope},
+for each $\ell>0$,
+\begin{equation}\label{eq:onecost}
+ \liminf_{T\to\infty}-T^{-1}\log\sup_{x\ge T\ell}u(1,x)
+ \ \ge H(\ell),
+\end{equation}
+using $d_1=\alpha T$ and then $\alpha\downarrow0$.
+With $k=0$ this suffices for infinite $H$ and also beyond
+a large fixed slow distance when $H$ is finite.
+
+In the finite case split the remainder into finitely many
+bins $\ell\le x/T\le\ell+\eta/4$, $\ell\ge\eta$.
+Put $\ell'=\ell-\eta/2$. If $\ell'\ge Y(s)$ then
+$A(s)\le H(\ell')$ by \eqref{eq:line}, so again take $k=0$.
+Otherwise let $k$ be half the slope of the least concave
+majorant of $Y$ on $[0,s]$ with its initial value raised to
+$\ell'$. Its first chord ends at some $b>0$ with
+$Y(b)=\ell'+2k(0+)b$. Thus $A(b)-H(\ell')\le k(0+)^2b$
+by \eqref{eq:line}. On the rest apply the calculation of
+\eqref{eq:tiltgap} with $\eta=0$. We obtain
+\[
+ \int_0^s(k^2-kY'+a)\dd v+k(0+)\ell'\le H(\ell').
+\]
+The weights are bounded by $\Lip(Y)/2$. Starting at time
+one omits a slow interval of length $1/T$, an $O(1)$ error
+in the exponent of \eqref{eq:tilt}. Also $w/T\le\ell-3\eta/4$
+in the initial bin and $k(1/T+)\le k(0+)$. Since
+$H(\ell)-H(\ell')\ge d\eta/2$, \eqref{eq:onecost} proves the
+claim for $\sigma S<d\eta/4$.
+\head{Step 3. A finite wave profile.}
+Fix $\kappa>0$ small, then decrease $\sigma$ so
+$\sigma<\eta^2/8$ and, with $k_r=c_*(r)/2-\kappa>0$,
+\begin{equation}\label{eq:short}
+ k_r^2-k_r F'(v)+a(v)+\sigma\le-\sigma
+ \quad\text{a.e. on }[r,\min(S,r+\rho)]
+\end{equation}
+for some uniform $\rho>0$. This follows from $F'\ge c_*+\eta$,
+$k_r^2-k_rc_*(r)+a(r)\le\kappa^2$ and uniform continuity.
+
+Take a smooth partition of unity in slow time subordinate
+to a fine finite cover with centers $s_i$. Form the corresponding
+convex combination $P(s,y)$ of $P_*(s_i,y)$. These functions have a common upper bound and
+the uniform lower bound $m>0$ of Lemma~\ref{lem:frozen}. By
+convexity of $EP+g/P$ in $P>0$ and \eqref{eq:ode},
+\begin{equation}\label{eq:test}
+ -P_y+EP+g(s,U)/P\le c_*(s)+\eta/4,\qquad
+ P(s,y)\ge k_s+\kappa/2\quad(y\ge Y_0).
+\end{equation}
+For the first inequality use the oscillation of $c_*$ and
+$g/m$ on each member of the cover. The second follows from
+\eqref{eq:proots} at the finitely many centers for sufficiently
+fine cover and large $Y_0$.
+
+Define $\Phi(s,z)=U(y)$ by $z=\int_0^y P(s,l)^{-1}\dd l$.
+Thus $-\Phi_z=P\Phi(1-\Phi)$, and
+\[
+ |\Phi_s|\le C(1+|z|)\Phi(1-\Phi),\qquad
+ \Phi+|\Phi_z|+|\Phi_{zz}|\le C\e^{-(k_s+\kappa/2)z}
+ \quad(z\ge0).
+\]
+Indeed $P_s,P_y$ are bounded, and integrating the second
+inequality of \eqref{eq:test} bounds $U$ on the right.
+The first yields
+$-F'\Phi_z-\Phi_{zz}-f(s,\Phi)\ge(3\eta/4)m\Phi(1-\Phi)$.
+
+With $z=w-B_1$ let $\Psi=\min(1,(1+\gamma)\Phi(s,z))$.
+Choose $\gamma>0$ small, then $B_1$ large so $\Psi=1$ for
+$w\le0$. Multiply $\Psi$ by a smooth cutoff between zero and
+one, equal to one up to $z=R$ and zero beyond $R+1$, with
+bounded first two derivatives independent of $R$. Retain the
+notation $\Psi$ and put
+$\cL=\partial_t-\partial_{ww}-F'(t/T)\partial_w$.
+For $z\le R$ and $\Psi<1$ we have
+\begin{equation}\label{eq:core}
+ \cL\Psi-f(s,\Psi)\ge c_\eta\Phi(1-\Phi)
+\end{equation}
+at fixed large $R$ for sufficiently large $T$.
+Indeed $f(s,(1+\gamma)\Phi)-(1+\gamma)f(s,\Phi)$
+is at most $C\gamma\Phi(1-\Phi)$ where $(1+\gamma)\Phi\le1$,
+using $f_u(s,1)<0$ near one. The time derivative costs
+$C(1+B_1+R)\Phi(1-\Phi)/T$. In the cutoff interval the residual
+is bounded below by $-S_R$ with
+\[
+ S_R(s,w)=C\e^{-(k_s+\kappa/2)R}\1_{[R,R+1]}(z).
+\]
+\head{Step 4. The cutoff error.}
+Add the source $S_R$ to \eqref{eq:halfheat} with the initial
+values of Step~2. The resulting solution satisfies
+\begin{equation}\label{eq:Dsmall}
+ \lim_{R\to\infty}\limsup_{T\to\infty}
+       \sup_{1\le t\le ST,\,w>0}D_1(t,w)=0 .
+\end{equation}
+For $s-r\le\rho$, use $k_r$ in \eqref{eq:tilt}. The initial
+weighted source is $O(\e^{-\kappa R/2})$ and integration
+in physical time costs at most $1/\sigma$ by \eqref{eq:short}.
+For $s-r\ge\rho$, \eqref{eq:tiltgap} gives a total bound
+$CST\exp(CR-\eta^2\rho T/8)$.
+
+We compare with $\min(1,\Psi+D_1)$ on $w>0$. The initial
+and boundary orders hold. Where the sum is below one,
+\[
+ f(s,\Psi+D_1)-f(s,\Psi)-(a+\sigma)D_1
+ \le(C\Psi+CD_1-\sigma)D_1 .
+\]
+This is nonpositive for small $\Psi,D_1$, in particular
+throughout the cutoff interval for sufficiently large $R,T$.
+Otherwise $\Phi$ is bounded away from zero and
+$\Phi\le(1+\gamma)^{-1}$. Then \eqref{eq:core} absorbs the
+error by \eqref{eq:Dsmall}. This proves the upper inequality.
+Choose $\eta(1+S)<\delta$. The region in \eqref{eq:upperFW}
+is beyond the cutoff for fixed $R$ and sufficiently large
+$T$. Comparison and \eqref{eq:Dsmall} conclude the proof.
+\end{proof}
+
+\subsection{Uniform convergence and filling behind the front}
+Lemmas~\ref{lem:lower} and~\ref{lem:upperH} prove \eqref{eq:limits}.
+If $Z=X$, they also give \eqref{eq:position} along sequences
+with $t/T$ tending to a positive limit. For $t/T\to0$ the
+upper bound is still valid and $u(t,0)\ge\max \Theta$ for $t\ge t_0$
+by Lemma~\ref{lem:massfill}. This proves uniformity by compactness,
+using the two endpoint heights of $\Theta$. For nonincreasing
+traces with $u_0^T(x)\to1$ as $x\to-\infty$ uniformly in $T$,
+we can choose one fixed negative $x_-$ with
+$u(t,x_-)\ge(G_t*u_0^T)(x_-)\ge\max\Theta$ for $0<t\le t_0$. For the upper bound for $0<t\le1$, split the
+convolution in $u\le\e^{Ct}G_t*u_0^T$ at $\alpha T$. On the
+right $u_0^T(x)\le\M_T(\alpha T-1)$ almost everywhere.
+This gives uniform smallness beyond $2\alpha T$ for every
+$\alpha>0$.
+
+When $Z=X$ we also have, uniformly on compact slow intervals
+in $(0,S]$, for every fixed $\delta>0$,
+\begin{equation}\label{eq:fill}
+ \inf_{0\le x\le T(X(s)-\delta)}u(sT,x)\longrightarrow1
+\end{equation}
+whenever the interval is nonempty. To see this take any sequence
+$s\to s_*>0$, $x/T\to l$ in this region. If $l>0$, choose
+$r<s_*$ with $X(r)=l$. At time $rT$ the half-height is
+within $o(T)$ of $x$ and gives a seed by \eqref{eq:grad}.
+For $l=0$ use the original seed. Lemma~\ref{lem:massfill}
+then proves \eqref{eq:fill}.
+
+\section{When does a tail determine a single motion?}\label{sec:costs}
+
+The estimates so far leave a possible gap between $Z$ and $X$.
+Even if the mass varies with $T$, each individual displacement
+uses at most one point of the initial tail.
+
+\subsection{Necessity of equality of the two paths}
+Suppose $X>Z$ somewhere. We first find an observation time
+at which every maximizing choice in \eqref{eq:startcompact}
+uses the same initial position.
+
+\begin{lemma}\label{lem:exposed}
+If $X\ne Z$, there is $s\in(0,S)$ such that the maximum
+in \eqref{eq:startcompact} for $X$ has a unique pair
+$(s,\ell_*)$, with $\ell_*>0$ and $\Hm(\ell_*)<\Hp(\ell_*)$.
+\end{lemma}
+
+\begin{proof}
+For $\eta>0$ put
+\[
+ F(v)=X(v)-Z(v)-\eta v,\qquad M(v)=\max_{0\le w\le v}F(w).
+\]
+Choose $\eta$ so small that $M(S)>0$. Since $M$ is
+Lipschitz and $M(0)=0$, we have $M'>0$ on a set of positive
+measure. Choose $s\in(0,S)$ with $M'(s)>0$ and $X'(s)$
+defined. If $F(s)<M(s)$, then $M$ is locally constant at $s$,
+a contradiction. Thus $F(s)=M(s)\ge F(r)$ for $r<s$, giving
+\begin{equation}\label{eq:strictrecord}
+ X(s)-Z(s)>X(r)-Z(r)\qquad (0\le r<s).
+\end{equation}
+In particular
+\[
+ X(s)> X(r)+D(r,s)
+\]
+since $Z(s)\ge Z(r)+D(r,s)$. Thus every maximizing pair has
+$r=s$ and $\ell>0$. Its cost $h=\Hm(\ell)$ is positive.
+The first chord of the majorant in \eqref{eq:effective} must
+reach $s$. Otherwise at its first positive contact $b<s$
+the displacement up to $b$ is at most $X(b)$. Beyond $b$ the
+majorant restricts to the majorant on $[b,s]$, since its
+noncontact intervals there are chords with contact endpoints.
+Hence the remaining displacement is at most $D(b,s)$ by the
+finite approximations in \eqref{eq:Ed}. The chord is
+therefore an active initial segment. By Proposition~\ref{prop:reg}
+its exponent is uniquely determined as the smaller root of
+$\lambda^2-X'(s)\lambda+a(s)=0$. Hence
+$\ell_*=X(s)-2s\lambda$ is unique. Equal costs there would
+allow the same arrival for $Z$, contradicting \eqref{eq:strictrecord}.
+\end{proof}
+
+To complete the necessity assertion of Theorem~\ref{thm:selection},
+take $\alpha,\delta>0$ small with
+$\Hp(\ell_*-\alpha)>\Hm(\ell_*+\alpha)+2\delta$ and
+$\ell_*-\alpha>0$. This is possible by regularity.
+On a subsequence, monotonicity gives
+$H_T\ge\Hm+\delta$ throughout
+$[\ell_*-\alpha,\ell_*+\alpha]$. Add to $\Hm$ a nonnegative
+triangular function supported on this interval, positive at
+$\ell_*$, of height at most $\delta$ and Lipschitz constant
+at most $d/2$. The resulting cost $H'$ is regular and on
+this subsequence $\liminf H_T\ge H'$ everywhere on $(0,\infty)$.
+By attainment in \eqref{eq:startcompact} and strict decrease
+in Lemma~\ref{lem:cap},
+\[
+ X[H'](s)<X(s).
+\]
+Indeed equality would require a maximizing pair for $\Hm$
+at which the cost did not increase. Lemma~\ref{lem:upperH}
+now bounds the upper limit along the subsequence strictly
+below the full upper limit in \eqref{eq:limits}, for every
+fixed height.
+\subsection{A threshold for fixed data}
+For fixed data the question reduces to the two numbers
+$\underline k,\overline k$ defined after Definition~\ref{def:mass}.
+Put $W_\infty(s)=D(0,s)$ and write $W_k$ for the position
+with cost $k\ell$, $0<k<\infty$. These functions of slow time
+will always have a single subscript, in distinction to the
+profiles $W_{s,c}$. The threshold can be computed from the step
+motion and the growth history alone. Set $G_k(0)=0$ and
+\begin{equation}\label{eq:Gk}
+ \begin{aligned}
+ G_k(s)&=\int_0^s\left(2\sqrt{w_{0,s}}+
+               \frac{(\sqrt{w_{0,s}}-k)_+^2}{k}\right)\dd v,\\
+ k_c&=\sup_{s>0}\inf\{k>0:G_k(s)\le W_\infty(s)\}.
+ \end{aligned}
+\end{equation}
+Here $w_{0,s}(v)$ is the derivative at $v$ of the least
+concave majorant of $A$ on $[0,s]$. The inner set contains
+all positive $k\ge\sqrt{\max_{[0,s]}a}$ by \eqref{eq:Ed}.
+
+\begin{theorem}\label{thm:fixedgeneral}
+Assume \eqref{eq:g} on each finite slow interval and
+$a\not\equiv0$ on $[0,\infty)$. Let $u_0$ be fixed and
+satisfy \eqref{eq:seedmass}.
+The scaled rightmost positions have finite limits at every
+positive slow time for one fixed height if and only if
+\begin{equation}\label{eq:fixedtest}
+ \underline k>0,\qquad
+ \underline k=\overline k\ \text{ or }\ \underline k\ge k_c .
+\end{equation}
+Then the limit at every height is $W_{\underline k}$.
+It agrees with $W_\infty$ throughout exactly when
+$\underline k\ge k_c$. The uniform and instantaneous conclusions
+\eqref{eq:position} and \eqref{eq:vel} apply on each finite
+interval with the time restrictions of Theorem~\ref{thm:selection}.
+\end{theorem}
+
+\begin{proof}
+We first optimize over the starting position. For $k>0$,
+\begin{equation}\label{eq:Gkbest}
+ \begin{split}
+ \max_{0\le h\le A(s)}\{h/k+\cE(0,s;h)\}&=G_k(s),\\
+ W_k(s)&=\max_{0\le r\le s}\{G_k(r)+D(r,s)\}.
+ \end{split}
+\end{equation}
+Indeed write $w=w_{0,s}$ and $w_h=\min(w,m(h))$.
+The first objective integrates $(w-w_h)/k+2\sqrt{w_h}$.
+For each $v$ it is optimal to take $w_h=\min(w,k^2)$.
+The value $h=\max_{0\le v\le s}(A(v)-k^2v)$ realizes this
+choice. If $h>0$ then $m(h)=k^2$, and otherwise $m(0)\le k^2$.
+This proves both identities by \eqref{eq:cap} and
+\eqref{eq:startcompact}.
+
+By concatenation $W_k=W_\infty$ throughout exactly when
+$G_k\le W_\infty$ throughout. The latter is equivalent to
+$k\ge k_c$ by monotonicity and continuity in $k$. Suppose
+$0<k<j\le\infty$ and $W_k=W_j$ throughout. If the common
+position exceeds $W_\infty$ somewhere, then $j<\infty$.
+At such a time take a maximizing $r$ for $W_j$ in
+\eqref{eq:Gkbest}. We have $G_j(r)>\cE(0,r;0)$ since
+$\cE(0,r;0)+D(r,s)\le W_\infty(s)$. Thus $w_{0,r}>j^2$
+on a set of positive measure, whence $G_k(r)>G_j(r)$.
+Using the same $r$ contradicts equality of the positions.
+Theorem~\ref{thm:selection}, applied on each finite interval,
+now gives \eqref{eq:fixedtest} and its consequences for
+$\underline k>0$.
+
+If $\underline k=0$, take $0<r<s$ with $A(r)>0$.
+For every $\ell>0$ there is a subsequence on which
+$H_T(\ell)\to0$. Fix $0<h<A(r)$. The first chord in
+\eqref{eq:effective} on $[0,r]$ with cost $h$ has positive
+exponent since $m(h)>0$. Starting \eqref{eq:sine} on a unit
+interval at or beyond $\ell T$ with mass at least $\e^{-Th/2}$
+and allowing the seed at arrival to grow until $sT$ gives
+$\limsup \Xt(sT)/T\ge\ell$. This excludes a finite limit.
+\end{proof}
+
+When $a\equiv0$, every trace with $\underline k>0$ gives
+the step motion by \eqref{eq:Gkbest} and
+Theorem~\ref{thm:selection}, since $G_k=0$ for $0<k<\infty$.
+At zero lower rate the example
+$g=u$ already admits every wave speed $c>c_*$. The fixed
+trace $W_{0,c}$ has rate zero by \eqref{eq:proots}, and its
+scaled position tends to $cs$.
+
+For nondecreasing $a$, $w_{0,s}=A(s)/s$, so $G_k(s)$ equals
+$ks+A(s)/k$ if $k<\sqrt{A(s)/s}$ and $2\sqrt{sA(s)}$ otherwise.
+Solving the inequality in \eqref{eq:Gk} gives
+\begin{equation}\label{eq:kc}
+ k_c=\sup_{s>0}
+ \frac{W_\infty(s)-\sqrt{W_\infty(s)^2-4sA(s)}}{2s}.
+\end{equation}
+For example, when $a$ and $c_*$ are constant with $a>0$,
+this is precisely $\nu_-(0,c_*)$. For $k$ below this threshold
+the speed is $k+a/k$ by \eqref{eq:Gkbest}.
+
+Even with $a(s)=s$ the threshold can be finite. To see this
+take $b(s)=2(1+s)/5$. Use Proposition~\ref{prop:implicit}
+in Appendix~\ref{sec:noncubic} with $h(u)=10^{-3}u^2\cos u$
+to choose $B(s)$ in $g=s+2B(s)^2u+h(u)$. Its hypotheses
+hold since $s/b(s)^2\le25/16$ and
+$\|(h/u)'\|_\infty\le 10^{-3}<b^2/20$. The least speed
+is $2\sqrt s$ on $[1/4,4]$ and $b+s/b$ outside, so $c_*\ge b$.
+Consequently $W_\infty(s)\ge 2(s+A(s))/5$.
+Rationalizing \eqref{eq:kc} gives $k_c\le5$. For instance
+\[
+ u_0(x)=
+ \begin{cases}
+ 1,&x<1,\\
+ \exp[-x(6+\tfrac14\sin(\log x))],&x\ge1
+ \end{cases}
+\]
+is nonincreasing with $\underline k=23/4$ and
+$\overline k=25/4$ by the unit-interval bounds following
+Definition~\ref{def:mass}. It selects the step motion.
+For the same $a(s)=s$ with $g=s+u$, the calculation of
+$k_c=\infty$ in Corollary~\ref{cor:fixed} shows by
+\eqref{eq:fixedtest} that this trace has no single limiting
+motion on the whole time axis.
+
+\section{Decay just ahead of the front}\label{sec:exterior}
+
+It remains to prove \eqref{eq:vel}. The $o(T)$ position error
+in \eqref{eq:position} may be large on a unit interval of
+physical time. We therefore work first with the logarithmic derivative
+at very small amplitudes. The initial costs may still oscillate
+when the position has a limit.
+
+Assume henceforth in Sections~\ref{sec:exterior}
+and~\ref{sec:speed} that $Z=X$ under the hypotheses of
+Theorem~\ref{thm:selection}. Given any sequence $T\to\infty$,
+pass to a subsequence on which $H_T$ converges at all
+positive rationals, allowing infinity. Put
+\begin{equation}\label{eq:subcost}
+ H(\ell)=\sup_{0<q<\ell,\,q\in\mathbb Q}\lim H_T(q)
+ \quad(\ell>0),\qquad H(0)=0 .
+\end{equation}
+This nondecreasing left continuous cost satisfies
+$\Hm\le H\le\Hp$ by regularity, so $X[H]=X$ by
+\eqref{eq:startcompact}. At any $x_T/T\to\ell>0$,
+\begin{equation}\label{eq:subone}
+ \liminf -T^{-1}\log u(1,x_T)\ge H(\ell),
+\end{equation}
+by \eqref{eq:envelope} applied from rational points to the
+left. The proof of \eqref{eq:line} uses only $X=X[H]$ and
+the constraint \eqref{eq:prefix}. Thus \eqref{eq:line} holds
+even if this $H$ fails \eqref{eq:lowercost}.
+
+By Lemma~\ref{lem:trim}, $\Hm(X(s))>A(s)$ for $s>0$.
+For every compact interval $K_0\subset(0,S]$ we may therefore
+choose $\rho,\delta>0$ such that
+\begin{equation}\label{eq:marginI}
+ H(\ell)\ge\Hm(\ell)\ge A(s)+\delta
+ \qquad(s\in K_0,\ \ell\ge X(s)-\rho).
+\end{equation}
+We work over such an interval, enlarged slightly at its
+interior endpoints when needed.
+\subsection{The cost of reaching an exterior point}
+Fix $\xi=X(s)+z$ with $0<z\le z_0$. Consider starts
+$(r,l,h)=(r,X(r),0)$, $0\le r<s$, and
+$(0,\ell,H(\ell))$ with $0<\ell\le\xi$, $H(\ell)<\infty$.
+Use only those for which the straight line from $(r,l)$
+to $(s,\xi)$ lies on or above $X$ throughout. Define
+\begin{equation}\label{eq:rate}
+ I(s,\xi)=\min\left\{h+\frac{(\xi-l)^2}{4(s-r)}
+                           -A(s)+A(r)\right\}.
+\end{equation}
+Write $K(s,\xi)$ for the set of half-slopes
+$k=(\xi-l)/(2(s-r))$ of minimizing lines.
+
+A line of duration $z/L$ from the front is available for fixed
+$L>\Lip(X)$ and small $z_0$, and gives $I\le C z$.
+Costs of ordinary lines tend to infinity as $r\uparrow s$
+locally uniformly for $z>0$. Hence the minimum is attained
+by compactness and lower semicontinuity, counting $\ell=0$
+as an ordinary start. All costs are nonnegative by
+\eqref{eq:line}, and equality would give a permitted arrival
+beyond $X(s)$. Thus $I>0$. Choose $Cz_0<\delta/4$ with
+$\delta$ as in \eqref{eq:marginI}. Every minimizing initial
+start then has $\ell<X(s)-\rho$. All minimizing half-slopes
+are bounded below by $\min(c_0/2,\rho/(2S))>0$.
+
+To estimate the solution from above we need to consider every
+emission time, including starts whose straight lines would
+cross the front. Remove the line constraint and allow initial
+starts beyond $\xi$ as well. With $k$ ranging over bounded,
+nonnegative, nonincreasing functions on $[r,s]$, put
+\begin{equation}\label{eq:dual}
+ \begin{split}
+ \cJ_{r,l,h}(s,\xi)=h+\sup_k\bigg\{&
+     \int_r^s (kX'-k^2-a)\dd v\\
+     &+k(s-)(\xi-X(s))-k(r+)(l-X(r))\bigg\}.
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{lem:dual}
+On this exterior region, $I=\inf_{r,l,h}\cJ_{r,l,h}$ and
+$I$ is continuous. For each fixed interior point and $b\to0$
+there are numbers $\mu_b$ such that
+\begin{equation}\label{eq:minor}
+ I(s,\xi+b)\ge I(s,\xi)+\mu_b b,\qquad
+ \dist(\mu_b,K(s,\xi))\longrightarrow0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $l<\xi$ let $B$ be the least concave majorant of $X$ on
+$[r,s]$ with endpoint values raised to $l,\xi$. It is
+nondecreasing. Integration by parts against $-\dd k\ge0$
+bounds the linear terms in \eqref{eq:dual} by $\int_r^s kB'$.
+Equality holds for $k=B'/2$, whose variation in the interior
+is supported on contacts. Completing the square gives
+\begin{equation}\label{eq:termweight}
+ \begin{aligned}
+ \cJ_{r,l,h}&=h+\int_r^s((B')^2/4-a)\dd v,\\
+ k(s-)&=\tfrac12\min\left\{\frac{\xi-l}{s-r},\
+          \inf_{r<v<s}\frac{\xi-X(v)}{s-v}\right\}.
+ \end{aligned}
+\end{equation}
+The final straight portion of $B$ starts either at $r$ or at
+a later contact. In the latter case the preceding cost is
+nonnegative. Indeed on each interval off the contact set use
+\eqref{eq:line}, paying $h$ on the first if $l>X(r)$,
+and on the contact set use $X'\ge2\sqrt a$ almost everywhere.
+Thus $\cJ_{r,l,h}\ge I$, with the straight line cost itself
+when the line is permitted. For $l\ge\xi$, $k=0$ already
+gives a lower bound $\delta$ by \eqref{eq:marginI}.
+This proves the equality of infima.
+
+Lower semicontinuity of $I$ follows by compactness of minimizing
+starts. For upper semicontinuity keep such a start fixed in
+\eqref{eq:dual}. Nearby maximizing weights are bounded by
+half the larger of $\Lip(X)$ and $(\xi-l)/(s-r)$ at the
+corresponding endpoint. This follows from the initial slope
+in \eqref{eq:endpoints}, since $l\ge X(r)$. Rescale
+to a common interval. The linear part varies uniformly on
+this bounded monotone class by integration by parts and
+continuity of $X$, and the remaining integrals do also.
+Hence $\cJ$ at the fixed start is continuous.
+
+For \eqref{eq:minor} select a minimizing start at $\xi+b$.
+In its dual functional use the maximizing weight for $\xi$
+at that same start. Its terminal value $\mu_b$ gives the
+inequality. Each limit of these starts minimizes at $\xi$
+by continuity and lower semicontinuity of the initial cost.
+The terminal weight in \eqref{eq:termweight} varies continuously
+with the start near these limits. Indeed $\xi-X(s)>0$, so
+$(\xi-X(v))/(s-v)\to\infty$ as $v\uparrow s$. Thus we may
+restrict the infimum to times bounded away from $s$, including
+$v=r$ by continuity. For a permitted limiting line the terminal
+weight is its half-slope. This gives the distance assertion.
+\end{proof}
+\subsection{Exponential order and logarithmic slopes}
+The minimization describes both the size of $u$ and a range
+of possible spatial derivatives. The derivative estimate needs
+a separate argument even where the minimizing line is unique.
+
+\begin{proposition}\label{prop:rate}
+Along the subsequence of \eqref{eq:subcost}, locally uniformly
+for $s\in K_0$ and $0<\xi-X(s)<z_0$,
+\begin{equation}\label{eq:Ilaw}
+ -T^{-1}\log u(sT,\xi T)\longrightarrow I(s,\xi).
+\end{equation}
+At converging slow coordinates in this region the values of
+$-u_x/u$ are bounded, with all limits in
+$[\min K(s,\xi),\max K(s,\xi)]$ at the limiting point.
+The limit \eqref{eq:Ilaw} also holds with $u(sT,\xi T)$
+replaced by $\sup_{x\ge T\xi}u(sT,x)$.
+\end{proposition}
+
+\begin{proof}
+We establish the lower and upper bounds on the solution, then
+estimate its derivative over a shorter final time interval.
+
+\head{Step 1. Lower bound on the solution.}
+At the limit of the observation points choose a minimizing line
+with half-slope $k>0$. For an ordinary start $r>0$ we have
+a seed at distance $o(T)$ from $TX(r)$ by \eqref{eq:position}
+and \eqref{eq:grad}. For $(r,l,h)=(0,0,0)$ use
+\eqref{eq:seedmass}. For $(0,\ell,H(\ell))$ with $\ell>0$
+we must locate mass near $T\ell$.
+We have
+$H(\ell+\alpha)>H(\ell)$ for all $\alpha>0$. Indeed if $H$
+were constant just to the right, increasing the start slightly
+would preserve the line constraint and strictly reduce the
+cost. Thus there are rational points arbitrarily close on the
+left and right with limiting costs respectively at most and
+strictly above $H(\ell)$. For small $\tau>0$ this gives a unit
+interval at distance at most $\alpha T+1$ from $T\ell$ of
+mass at least $\e^{-T(H(\ell)+\tau)}$, for all large $T$.
+Here $\tau$ is chosen smaller than the strict cost gap on
+the right.
+
+After one heat time unit use \eqref{eq:sine}, changing
+$\lambda^2$ to $k^2+\eta$ and, for an initial start, increasing
+$h$ by $2\tau$. The time factor stays at most one by
+\eqref{eq:line}, including at nearby terminal times by the
+strict margin near $s$. Choose the physical speed so the
+midpoint of the moving interval reaches the observation point.
+It differs from $2k$ by $O(\alpha)+o(1)$. For fixed $\eta>0$
+take $\alpha$ sufficiently small, then $R$ large and the
+amplitude small. The residual in \eqref{eq:sineres} is
+nonpositive with $k^2+\eta$ in place of $\lambda^2$.
+At the midpoint we therefore have
+\[
+ \limsup_{T\to\infty}-T^{-1}\log u(t,x)
+ \le I(s,\xi)+\eta(s-r)+2\tau
+ \qquad\big((t,x)/T\to(s,\xi)\big).
+\]
+Let $\tau,\eta$ decrease to zero.
+
+\head{Step 2. Upper bound on the solution.}
+Fix small $\alpha,\sigma>0$ and work on
+$w=x-T(X(t/T)+\alpha)>0$ from time one.
+Lemma~\ref{lem:upperH} gives $f(t/T,u)\le(a(t/T)+\sigma)u$
+there for large $T$. Multiply $u$ by a smooth cutoff vanishing
+near $w=0$ and equal to one for $w\ge1$. By \eqref{eq:grad}
+the product is bounded above by the solution of
+\eqref{eq:halfheat} with $F'=X'$, the cut-off initial values
+and source $C\1_{[0,1]}(w)$.
+For the source at time $rT$ with $s-r$ bounded below, use
+\eqref{eq:tilt} with the maximizing weight in \eqref{eq:dual}
+for $(r,X(r),0)$. Its bound is uniform for observations on a
+compact subset of the region. At any $x\ge T\xi$, the logarithm
+of this contribution divided by $T$ is at most
+\[
+ -\cJ_{r,X(r),0}(s,\xi)+\sigma S+C(\alpha+T^{-1}).
+\]
+For short durations first take a constant weight large enough
+that its product with the minimum distance $\xi-X(s)$ exceeds
+$\sup I+1$ on the compact set. Then take $\alpha$ and the
+durations sufficiently small. For this constant $k$ the
+scaled logarithm is at most
+$-k(\xi-X(s)-\alpha)+C_k(s-r)+O(1/T)\le-\sup I$
+for large $T$, by \eqref{eq:tilt}. Integrating the source
+costs only a factor $O(T)$.
+
+For the initial data choose $R_0$ so large that
+$\Hm(R_0)>A(S)+\sup I+2$. Beyond $TR_0$ use
+\eqref{eq:onecost} and weight zero. Divide the remaining
+initial data into $O(\sqrt T)$ intervals of length at most
+$\sqrt T$. For each $T$ select one interval whose
+contribution has largest supremum on the observed right
+half-line. The sum is bounded by this supremum times
+$O(\sqrt T)$. Along a sequence of observations tending to
+$(s,\xi)$, pass to a subsequence on which the left endpoint
+of the selected interval divided by $T$ tends to $l$.
+All its points have the same scaled limit. By \eqref{eq:subone}
+the limiting lower bound on the cost of this interval is
+$H(l)$, with the trivial bound zero at $l=0$.
+If $H(l)=\infty$, weight zero suffices. Otherwise,
+for $l<\xi$ use the maximizing weight for $(0,l,H(l))$
+at the limiting observation, rescaled linearly from $[0,s]$
+to the actual slow interval starting at $1/T$. The linear
+terms in \eqref{eq:tilt} converge by integration by parts,
+as in Lemma~\ref{lem:dual}. The bin width gives an $o(1)$
+error in slow space. For $l\ge\xi$ take weight zero and use
+\eqref{eq:marginI}. In either case the upper limit of the
+scaled logarithm is at most
+$-I(s,\xi)+\sigma S+C\alpha$ with $C$ independent of
+$\alpha,\sigma$. All terminal weights are nonnegative, so
+the bound holds uniformly farther right too. Taking
+$\alpha,\sigma\downarrow0$ proves \eqref{eq:Ilaw}.
+
+\head{Step 3. The gradient.}
+On nested compact neighborhoods in the exterior let
+$u\le\e^{-cT}$ on the larger and $u\ge\e^{-CT}$ on the
+smaller. For fixed small $h>0$ propagate $u$ over the last
+$hT$ units by diffusion and linear growth $a$ alone, obtaining
+$L_h$. On the smaller neighborhood, for $h$ sufficiently small,
+\begin{equation}\label{eq:heatclose}
+ |u-L_h|+|u_x-(L_h)_x|\le\e^{-c'T}u
+\end{equation}
+for some $c'>0$. Indeed the omitted source is $O(u^2)$.
+For time lag $l\le hT$ and distances less than $\alpha T$,
+choose $h,\alpha$ small enough to stay in the larger set and
+bound one factor by $\e^{-cT}$. For the other use
+$G_l*u(t-l)\le u(t)$ and \eqref{eq:heatgrad} with $b=u(t,x)$.
+The resulting relative error is bounded by a polynomial in
+$T$ times $\exp((\|a\|_\infty h-c)T)$. The outer Gaussian
+tails, also for the derivative, cost at most a polynomial
+times $\exp((\|a\|_\infty h-\alpha^2/(8h))T)$ in absolute
+value. Taking $h$ last proves \eqref{eq:heatclose}.
+
+The function $-T^{-1}\log L_h(sT,\xi T)$ has second $\xi$
+derivative at most $1/(2h)$. Indeed after extraction of the
+Gaussian quadratic the logarithm of the remaining exponential
+integral is convex by H\"older's inequality. The first
+derivative differs from $-u_x/u$ by $o(1)$ by
+\eqref{eq:heatclose} and \eqref{eq:grad}. The upper tangent
+bound with remainder $b^2/(4h)$, applied at increments $b$
+of both signs, now bounds these derivatives by fixed secants
+and an $O(|b|/h)$ error. Every limit $p_0$ satisfies
+\[
+ I(s,\xi+b)\le I(s,\xi)+p_0 b+b^2/(4h).
+\]
+Combining with \eqref{eq:minor} and letting $b$ tend to
+zero first from the right and then from the left gives
+$p_0\ge\min K(s,\xi)$ and $p_0\le\max K(s,\xi)$.
+\end{proof}
+\subsection{Limiting exponents on approach to the front}
+A minimizing line of positive limiting duration must become
+active. A line of vanishing duration has a different lower
+bound on its cost. These two observations give the boundary
+information needed at small heights.
+
+\begin{lemma}\label{lem:edge}
+Suppose $X$ is differentiable at $s\in(0,S)$ with
+$a_0=a(s)>0$. Write $c=X'(s)$ and $n=\nu_-(s,c)$.
+For $v\to s$, $z\downarrow0$ and $k\in K(v,X(v)+z)$,
+\begin{equation}\label{eq:Kedge}
+ \liminf k\ge n,\qquad k\to n\quad\text{if }c>c_*(s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $I(v,X(v)+z)\le C z$. A limiting minimizing line
+of positive duration therefore satisfies the equalities
+of an active segment, with limiting cost $h$. For an initial
+line $h\ge\Hm(\ell)$ at the limiting start, even if $\ell=0$.
+The prefix inequalities follow from \eqref{eq:line} before
+passage to the limit. Strict cost reduction is impossible by
+\eqref{eq:startcompact} and Lemma~\ref{lem:cap}. Thus the
+limit is active for $\Hm$ and its half-slope is $n$ by
+Proposition~\ref{prop:reg}. A line of duration $l\to0$
+is ordinary and has half-slope $(c+o(1)+z/l)/2$ by
+\eqref{eq:strictdiff}. This proves the lower bound.
+
+If $c>c_*(s)$, $V_{\Hp}$ is continuous at $s$ by
+Proposition~\ref{prop:reg} and $Z=X$. At each nearby $v$ take
+a maximizing arrival for $\Hp$. Its length is bounded below
+by Step~1 of Proposition~\ref{prop:reg} since
+$V_{\Hp}(v)-c_*(v)$ stays positive and bounded away from zero.
+Its exponent tends to $n$ by \eqref{eq:support} and
+\eqref{eq:defV}. For an initial arrival at $v$ from $\ell$,
+if $H(\ell)<\Hp(\ell)$, Lemma~\ref{lem:cap} and
+\eqref{eq:startcompact} give
+\[
+ X[H](v)\ge\ell+\cE(0,v;H(\ell))
+ >\ell+\cE(0,v;\Hp(\ell))=X[\Hp](v)=X(v),
+\]
+contrary to $X[H]=X$. Thus the initial cost is the same.
+Raising the endpoint by $z$ keeps the line above $X$ by
+\eqref{eq:support}. Thus $I(v,X(v)+z)\le(n+o(1))z$ by
+\eqref{eq:rate}. For a short line put
+$c_l=(X(v)-X(v-l))/l$, $a_l=(A(v)-A(v-l))/l$. Its cost
+divided by $z$ is
+\[
+ \frac{c_l}2+\frac{z}{4l}+\frac lz\left(\frac{c_l^2}4-a_l\right)
+ \ge\frac{c_l+\sqrt{c_l^2-4a_l}}2
+ \longrightarrow\nu_+(s,c)>n .
+\]
+Here $c>2\sqrt{a_0}$ guarantees the strict gap. Hence no such
+line minimizes, proving \eqref{eq:Kedge}.
+\end{proof}
+
+\section{From small amplitudes to instantaneous velocity}\label{sec:speed}
+
+To use \eqref{eq:x} we need to invert the solution in space.
+There may be many crossings of a given height at early times.
+We first find an interval about the right front on which the
+solution is strictly decreasing and obtain a quantitative
+bound on its slope. We then compare reciprocal slopes with
+those of frozen waves. We continue along the subsequence of
+\eqref{eq:subcost}.
+
+\subsection{Local order and inversion}
+We work over a compact slow interval in $(0,S]$ and use the
+results of Section~\ref{sec:exterior} on a slightly larger
+one. All bounds in the following lemma are on this time range.
+
+\begin{lemma}\label{lem:strip}
+For some $\gamma_0,\delta_0,m>0$ and all sufficiently large
+$T$, $u_x(t,x)<0$ for $|x/T-X(t/T)|\le\gamma_0$.
+The rightmost inverse there exists for $|y|\le\delta_0T$
+and satisfies
+\begin{equation}\label{eq:pbound}
+ m\le p(t,y)\le C\sqrt{1+|y|}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We prove strict order by reflection, followed by a comparison
+for a normalized derivative.
+
+\head{Step 1. Reflection.}
+Fix $s=t/T$ and $x$ in the asserted band.
+Choose a small fixed $h>0$, then $\gamma_0$ sufficiently
+small compared with $h$ and $\min X$ on the interval. Thus
+\[
+ c_0h/2\le x/T-X(s-h)\le C h,\qquad 2Ch<z_0,
+ \qquad 2x/T\ge X(s)+\gamma_0 .
+\]
+We compare $u$ at $x-l,x+l$, $0\le l\le x$, from time
+$(s-h)T$ to $sT$. At the starting time, if
+$(x-l)/T\ge X(s-h)+\alpha$ with small fixed $\alpha>0$,
+the entire segment lies in a compact subset of the exterior
+band. There $u_x<0$ by Proposition~\ref{prop:rate} and the
+positive lower bound on minimizing half-slopes. Otherwise
+the value at $x+l$ is at most $\e^{-cT}$ for a fixed $c>0$
+independent of $\alpha$, by the same proposition at distance
+$c_0h/2$ and its uniform upper bound farther right.
+The value at $x-l$ is at least $\e^{-C_1\alpha T}$ for
+large $T$. Indeed use \eqref{eq:fill} up to slow position
+$X(s-h)-\alpha$. In the remaining band use the heat contribution
+of a seed at the half-height at time $(s-h-\alpha)T$,
+at distance at most $C_2\alpha T$ by \eqref{eq:position}
+and Lipschitz continuity of $X$. Choose $\alpha$ small to
+give strict initial order for $l>0$.
+
+At $l=x$ the order persists by filling at zero and exterior
+smallness at $2x$, using monotonicity of $X$. At $l=0$ there
+is equality. The difference solves a linear parabolic
+equation in $l$ with bounded potential. Comparison and the
+boundary point lemma at $l=0$ give $-2u_x(t,x)>0$.
+
+\head{Step 2. A lower bound entering from the right.}
+As in Step~2 of the proof of Lemma~\ref{lem:p}, choose $L>0$
+so that $\min_{[0,S]\times[0,1]}(g_u+Lg)>0$. Put
+$F_0(u)=u(1-u)\e^{-Lu}$ and $R=-u_x/F_0(u)$. Then
+\begin{equation}\label{eq:ratio}
+ R_t=R_{xx}-2F_0'(u)R R_x+
+ R F_0(u)\big((f/F_0)_u+F_0''(u)R^2\big).
+\end{equation}
+The last term is nonnegative for $0\le R\le m_1$ with
+$m_1$ sufficiently small. We work on short observation
+intervals and then take a finite cover. Start at $s_i>0$
+just before such an interval, choosing it so $X$ varies
+by less than $\gamma_0/4$ up to the right endpoint. We
+use Step~1 on this enlarged interval. For
+$0<\eta<\min(\gamma_0/4,z_0)$ set
+\[
+ B(t)=T(X(t/T)+\eta),\qquad
+ b(t)=B(s_iT)+(c_0/2)(t-s_iT).
+\]
+On $b(t)\le x\le B(t)$ the function
+$m_1(1-\e^{-\gamma(x-b(t))})$ is a lower solution of
+\eqref{eq:ratio} if $\gamma+2\|F_0'\|_\infty m_1<c_0/2$.
+Indeed its time derivative is $-c_0/2$ times its positive
+spatial derivative and its second derivative is $-\gamma$
+times that derivative. The interval expands from a point
+and stays within the band of Step~1. At $b(t)$ the trial
+vanishes. At $B(t)$ we have $R\ge-u_x/u$, bounded below by
+a positive constant independent of small fixed $\eta$ for
+sufficiently large $T$ depending on $\eta$, by
+Proposition~\ref{prop:rate}. Decrease $m_1$ to bound the
+trial there as well. Comparison is valid also at the initial
+vertex by strict positivity and continuity there.
+
+Take $\eta$ small compared with the slow time before the
+observation interval. Then $TX(t/T)-b(t)$ is bounded below
+there by a positive multiple of $T$, and the half-height
+differs from $TX(t/T)$ by $o(T)$. Hence $R\ge m_1/2$ for
+a physical distance of order $T$ on each side of that height.
+Integrating $-u_x/(u(1-u))\ge m_1\e^{-L}/2$ proves the
+existence of the inverse and its lower bound on a strip
+$|y|\le\delta_0 T$. Beyond the band on the right the upper
+estimate of Proposition~\ref{prop:rate} at a fixed distance
+less than $\min(\gamma_0,z_0)$ gives $u\le\e^{-cT}$.
+Decreasing $\delta_0$ ensures that all these levels are
+rightmost. The upper bound is \eqref{eq:grad}.
+\end{proof}
+\subsection{Boundary estimates in height}
+Fix a differentiability point $s_0\in(0,S)$ and put
+$c=X'(s_0)$, $a_0=a(s_0)$, $\beta=\beta_*(s_0)$.
+For $a_0>0$ set $n=\nu_-(s_0,c)$. For every $\eta>0$,
+on $|t/T-s_0|\le\sigma$ with $\sigma$ small enough,
+\begin{equation}\label{eq:edge}
+ p(t,\delta T)>n-\eta,\qquad
+ p(t,\delta T)<n+\eta\quad\text{if }c>c_*(s_0)
+\end{equation}
+for all sufficiently small fixed $\delta>0$ and then
+sufficiently large $T$. In fact
+\[
+ c_1\delta\le x(t,\delta T)/T-X(t/T)\le C_1\delta .
+\]
+The upper estimate follows from \eqref{eq:pbound} and
+\eqref{eq:position}. For the lower one use \eqref{eq:Ilaw}
+at slow distance $c_1\delta$ where $I\le Cc_1\delta<\delta$
+for small $c_1$. Apply Proposition~\ref{prop:rate} at the inverse
+points, first at fixed $\delta$, and use Lemma~\ref{lem:edge}
+with $1-u\to1$ there. This proves \eqref{eq:edge}.
+
+We also need a bound between bounded heights and this
+exterior boundary. The larger root of the least wave suffices.
+
+\begin{lemma}\label{lem:rightstrip}
+Given $\eta>0$, there is $Y_0$ such that for all sufficiently
+small $\sigma>0$, all sufficiently small fixed $\delta>0$
+depending on $\sigma$, and then large $T$,
+\begin{equation}\label{eq:rightstrip}
+ p(t,y)\le\beta+\eta\qquad
+ (|t/T-s_0|\le\sigma,\quad Y_0\le y\le\delta T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $B=\beta+\eta/3$. For $y\ge Y_0$ large enough,
+$|t/T-s_0|\le2\sigma$ small enough and $P\ge B$,
+\[
+ g-EP^2\le-\rho P^2,\qquad P(g_u-2P^2)J\le CP\e^{-y}
+\]
+for some $\rho>0$, since $\beta\ge\sqrt{a_0}$. Take $Y_0$
+also so large that $P_*(s_0,Y_0)<B$. By \eqref{eq:stepup}
+and continuity, $p(t,Y_0)\le B$ for small $\sigma$ and large
+$T$. Start at $t_i=(s_0-2\sigma)T$ and set $N=2\delta T$
+within the strip of Lemma~\ref{lem:strip}. On $[Y_0,N]$ take
+the upper function
+\[
+ B+\frac{\eta}{3}(1-\e^{-(y-Y_0)/2})
+ +C_1\sqrt{1+N}
+ \big(\e^{\gamma(y-Y_0-v(t-t_i))}+\e^{\gamma(y-N)}\big).
+\]
+At its value $P$ the operator
+$\partial_t-P^2\partial_{yy}-(g-EP^2)\partial_y$
+is nonnegative on both exponentials for
+$0<\gamma<\rho/2$, $0<v<\rho B^2/2$.
+On the increasing bounded term it gives at least
+$c_2\eta P^2\e^{-(y-Y_0)/2}$, enough to absorb the reaction
+in \eqref{eq:p} for large $Y_0$. Initial and boundary orders
+follow from \eqref{eq:pbound} for large $C_1$. Taking
+$\delta<v\sigma/2$ and restricting to $y\le N/2$ after
+time $\sigma T$ proves the estimate.
+\end{proof}
+\subsection{Comparison with a frozen slope}
+The equations for reciprocal slopes have a useful divergence
+form. For a fixed smooth $Q=Q(y)>0$ put
+\[
+ W=\frac1p-\frac1Q,\qquad D=pQ,\qquad b=g-ED,\qquad
+ S_Q=\partial_y(-Q'+EQ+g/Q).
+\]
+In this subsection $D$ is a diffusion coefficient in the height
+variable. Since $p-Q=-DW$ and $(1/p)_t=(x_t)_y$, we have
+\begin{equation}\label{eq:div}
+ W_t=(DW)_{yy}+(bW)_y+S_Q .
+\end{equation}
+The sign of $b/D$ far to the right decides whether a boundary
+estimate is needed there.
+
+\begin{lemma}\label{lem:kato}
+On a strip $[-N,N]$ suppose \eqref{eq:pbound} holds and $Q$
+is bounded above and away from zero, uniformly in $N$.
+Assume $b/D\ge\rho>0$ for $y<-Y_0$. On $y>Y_0$ assume either
+\[
+ \text{\rm(i)}\quad b/D\ge\rho,\qquad\text{or}\qquad
+ \text{\rm(ii)}\quad b/D\le-\rho.
+\]
+Let $H=W_+$ or $(-W)_+$, requiring in (i) that $H$ vanish
+near $N$ throughout the time interval.
+For sufficiently large $N$ there is a positive weight $\phi$,
+comparable to $\e^{\gamma y}$ in (i) and to $\e^{-\gamma|y|}$
+in (ii), such that for almost every $t$
+\begin{equation}\label{eq:kato}
+ M'(t)\le-\kappa M(t)+
+ \int_{-N}^N\phi|S_Q|\dd y+C\sqrt{1+N}\e^{-\gamma N}.
+\end{equation}
+For a fixed smooth nondecreasing $\chi$ equal to zero on
+$(-\infty,1/4]$ and one on $[1,\infty)$, we use
+\[
+ M(t)=\int_{-N}^N\chi_N\phi H\dd y,\qquad
+ \chi_N(y)=
+ \begin{cases}
+ \chi(y+N)&\text{in (i)},\\
+ \chi(y+N)\chi(N-y)&\text{in (ii)} .
+ \end{cases}
+\]
+Any sufficiently small fixed $\gamma>0$ works, with constants
+$C,\kappa>0$ independent of $N$ and time.
+\end{lemma}
+
+\begin{proof}
+We construct weights with $D\phi''-b\phi'\le-\kappa\phi$.
+Note that $\inf D>0$ and $|b/D|$ is bounded.
+
+\head{(i)}
+Take a nonnegative compactly supported smooth $\psi$ equal to
+one on $[-Y_0,Y_0]$ and let
+\[
+ \phi(y)=\int_{-\infty}^y
+ \exp\left(\gamma l-C_0\int_{-\infty}^l\psi(v)\dd v\right)\dd l .
+\]
+For large $C_0$ and small $\gamma$,
+$\phi''/\phi'-b/D=\gamma-C_0\psi-b/D$ is uniformly negative.
+Since $\inf\phi'/\phi>0$, this gives the estimate.
+
+\head{(ii)}
+Use $\phi(y)=\exp(-\gamma\int_0^y h(v)\dd v)$ with smooth
+nondecreasing $h$ equal to $-1,1$ at the two ends and to
+a small positive multiple of $\sinh(Ky)$ on $[-Y_0,Y_0]$.
+For $K>\sup |b/D|+1$ and small $\gamma$,
+$\gamma h^2-h'+(b/D)h$ is uniformly negative on the middle
+interval. Outside it the same holds by the signs of $b/D$
+and $h$ and the positive lower bound on $|h|$. Multiplying
+by $\gamma D\phi$ gives the estimate.
+
+In either case $H_t\le(DH)_{yy}+(bH)_y+|S_Q|$ in distributions.
+Indeed convex approximation and $D>0$ give
+\[
+ \1_{\{DW>0\}}(DW)_{yy}\le((DW)_+)_{yy}=(DW_+)_{yy}.
+\]
+The first derivatives obey the chain rule. The same applies to $-W$.
+Integrating against $\chi_N\phi$ produces the error
+\[
+ \int_{-N}^N H\big[D(\chi_N''\phi+2\chi_N'\phi')
+                      -b\chi_N'\phi\big]\dd y .
+\]
+In (i) there is no right endpoint term since $H$ vanishes
+there on a neighborhood. The first two derivatives of
+$\chi_N$ are uniformly bounded and supported on end intervals
+of length one where $\phi+|\phi'|\le C\e^{-\gamma N}$.
+Since $H$ is bounded and $|D|+|b|\le C\sqrt{1+|y|}$,
+the error is bounded by the last term in \eqref{eq:kato}.
+\end{proof}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:selection}]
+We prove \eqref{eq:vel} for $t/T\to s_0$. A strict speed
+perturbation permits the comparison even when the least
+wave has a double spatial root.
+
+\head{Case 1. Positive linear growth.}
+Suppose $a_0>0$. Use $c'=c+\eta$ with $\eta>0$.
+If $c>c_*(s_0)$, take $\eta<c-c_*(s_0)$ and use $c'=c-\eta$
+as well. For each speed used put $Q=P(s_0,c',\cdot)$ and
+$n'=\nu_-(s_0,c')$. We compare first at $N=\delta T$ on
+$|t/T-s_0|\le\sigma$. Choose $\varepsilon>0$ such that
+\[
+ 3\varepsilon<|n-n'|
+   =|\nu_-(s_0,c)-\nu_-(s_0,c')|
+\]
+for every speed used. The small root decreases strictly with
+speed even from a double root. By \eqref{eq:edge} with tolerance
+$\varepsilon$ and $|Q(N)-n'|<\varepsilon$ from \eqref{eq:proots},
+\[
+ \begin{array}{ll}
+ c'=c+\eta\!: & p(t,N)>n-\varepsilon>n'+\varepsilon>Q(N),\\
+ c'=c-\eta\!: & p(t,N)<n+\varepsilon<n'-\varepsilon<Q(N)
+                     \quad(c>c_*(s_0)).
+ \end{array}
+\]
+Thus $W_+$ in the first comparison and $(-W)_+$ in the second
+vanish near $N$ by continuity on the closed time interval.
+
+For the drift we use the product of the roots at the least
+speed. Since $c'>c_*(s_0)$ and $\beta=\nu_+(s_0,c_*(s_0))$,
+\begin{equation}\label{eq:gap}
+ \beta n'<\beta\,\nu_-(s_0,c_*(s_0))=a_0 .
+\end{equation}
+Choose $\omega>0$ with $(\beta+\omega)(n'+\omega)<a_0-2\omega$
+for each comparison. By \eqref{eq:rightstrip} and
+\eqref{eq:proots}, for $Y_0\le y\le N$ we can ensure
+$p\le\beta+\omega$, $Q\le n'+\omega$ and $g(t/T,U)\ge a_0-\omega$.
+Hence
+\[
+ b/D=g/(pQ)-E\ge\frac{a_0-\omega}{a_0-2\omega}-1>0.
+\]
+On the left use $-E\to1$. These estimates hold for fixed
+large $Y_0$, small $\sigma$, small fixed $\delta$ depending
+on $\sigma$, and then large $T$. In particular the drift
+bounds in Lemma~\ref{lem:kato}(i) are independent of
+$\sigma,\delta$ at fixed $\eta$.
+
+Since $Q$ solves \eqref{eq:ode} with $g(s_0,U)$,
+\[
+ |S_Q|=\left|\partial_y\frac{g(t/T,U)-g(s_0,U)}{Q}\right|
+ \le C\sigma^\zeta\min(1,\e^{-\rho_1 y})
+\]
+for some $\rho_1>0$ by Lemma~\ref{lem:frozen}. Choose
+$\gamma<\rho_1$ in \eqref{eq:kato}. The initial integral at
+$(s_0-\sigma)T$ is at most $C\e^{\gamma\delta T}$. By
+observation at least $\sigma T/2$ units of time have elapsed.
+Taking $\gamma\delta<\kappa\sigma/2$ and integrating
+\eqref{eq:kato} yields $\limsup M(t)\le C\sigma^\zeta$.
+Letting $\sigma\downarrow0$ bounds every local limit of $p$
+from below by $P(s_0,c+\eta,\cdot)$ and, when available,
+from above by $P(s_0,c-\eta,\cdot)$. For $c=c_*(s_0)$
+the upper bound is \eqref{eq:stepup}. Let $\eta\downarrow0$.
+
+\head{Case 2. Zero linear growth.}
+If $a_0=0$, no active segment can end there by
+\eqref{eq:support} and Lemma~\ref{lem:trim}. Thus $c=c_*(s_0)$.
+Take $Q=P_*(s_0,\cdot)$ and apply (ii) to both signs.
+Indeed $g/(pQ)$ is uniformly small far right for small $\sigma$
+by the uniform positive lower bounds on $p,Q$. The weight
+is now integrable, $|S_Q|\le C\sigma^\zeta$ suffices and no
+right boundary order is needed. The same integration gives
+the common limit $P_*(s_0,\cdot)$.
+
+The compactness from \eqref{eq:invertbound} upgrades the
+convergence of $p$ to local $C^1$ convergence in $y$.
+Hence \eqref{eq:x} and \eqref{eq:ode} give $x_t\to c$
+uniformly on compact height intervals. Integrating
+$x_y=1/p$ from zero and inverting gives the profile limit
+in $C^2_{\loc}$. Lemma~\ref{lem:strip} ensures that the
+rightmost crossings vary differentiably near the observations.
+Every sequence has a subsequence of the form
+\eqref{eq:subcost}, and the limits just obtained are independent
+of that choice. This completes \eqref{eq:vel}.
+\end{proof}
+
+\section{Departure from a continued pushed wave}\label{sec:paths}
+
+When a pushed branch meets the linear spreading speed, the
+least speed alone no longer specifies how to continue the
+branch. There are waves at every speed above the minimum.
+We specify the continuation by its spatial exponent and compare
+its integrated speed with the variational position.
+
+Let $b>0$ be continuous. Suppose a wave of right exponent
+$b(s)$ exists at speed $c_b(s)=b(s)+a(s)/b(s)$, and
+\begin{equation}\label{eq:branch}
+ c_*=\begin{cases}
+ c_b,&a\le b^2,\\
+ 2\sqrt a,&a>b^2 .
+ \end{cases}
+ \qquad C(s)=\int_0^s c_b(v)\dd v .
+\end{equation}
+By right exponent we mean the limit of $-W'/W$ at $+\infty$.
+Assume the hypotheses of Theorem~\ref{thm:selection} and
+$Z=X$. For $a(0)<b(0)^2$ define the
+departure time on the given slow interval by
+\[
+ \sd=\inf\{s>0:X(s)\ne C(s)\},\qquad \inf\varnothing=\infty .
+\]
+At a finite departure $X(\sd)=C(\sd)$ by continuity.
+When $0<\sd<S$, the velocity is continuous there if the
+one-sided derivatives of $X$ agree, and jumps upwards otherwise.
+On an open interval of equality, \eqref{eq:vel} gives this
+branch as the limiting local wave with speed $c_b$.
+The comparison of scaled positions gives no bound on the
+phase in physical space.
+
+Starting with the frozen wave at time zero gives a fixed
+trace of rate $b(0)$, by integration of its logarithmic
+derivative and the unit-interval bounds of Section~\ref{sec:law}.
+Its scaled position tends to $W_{b(0)}$ by
+Theorem~\ref{thm:selection}. Exact translation requires a
+separate check. Indeed if $W(s,z)=W_{s,c_b(s)}(z)$ is
+differentiable in $s$, then for
+$v(t,x)=W(t/T,x-TC(t/T))$,
+\[
+ v_t-v_{xx}-f(t/T,v)=T^{-1}W_s(t/T,x-TC(t/T))
+\]
+by \eqref{eq:tw}. Unless stated otherwise we use the step
+position $X=W_\infty$ in this section.
+
+\subsection{A constant exponent and nonmonotone growth}
+When $b$ is constant, the accumulated excess of growth above
+$b^2$ decides whether the front still follows the branch.
+It is the largest past excess that matters. Set
+\[
+ D_b(s)=A(s)-b^2s,\qquad M(s)=\max_{0\le v\le s}D_b(v).
+\]
+
+\begin{theorem}\label{thm:record}
+Under \eqref{eq:branch} with constant $b$, for every $s>0$
+in the time range,
+\begin{equation}\label{eq:deficit}
+ C(s)-W_\infty(s)\ge
+ \frac{M(s)^2}{b(b+\sqrt{\max a})^2s},\qquad
+ W_\infty(s)=C(s)\ \Longleftrightarrow\ M(s)=0.
+\end{equation}
+With cost $H(\ell)=b\ell$, $W_b=C$ throughout.
+\end{theorem}
+
+\begin{proof}
+The loss relative to $C$ on a wave interval is the integral
+of $(\sqrt a-b)_+^2/b$. On an ordinary linear segment of
+length $l$ it is $l(\lambda-b)^2/b$. Define $j=(D_b')_+$
+on each wave interval and $j=(\Delta D_b)_+/l$ on each linear
+one. In the second case $D_b$ stays below its chord by
+\eqref{eq:prefix}, and $\Delta D_b=l(\lambda^2-b^2)$. Hence
+\[
+ M(s)\le\int_0^s j\dd v,\qquad
+ C(s)-\text{total displacement}\ \ge\
+ \frac{\int_0^s j^2\dd v}{b(b+\sqrt{\max a})^2}.
+\]
+Cauchy--Schwarz and the supremum over partitions give the bound.
+
+Suppose $M(s)=0$. For $\eta>0$, a positive maximum of
+$C(v)-W_\infty(v)-\eta v$ on $[0,s]$ cannot occur where
+$a(v)\le b^2$. Indeed the increment of $C-W_\infty$ over
+$[v-l,v]$ is at most $\int_{v-l}^v(c_b-c_*)=o(l)$.
+Where $a(v)>b^2$, $D_b$ increases near $v$ and
+$D_b(v)\le D_b(0)$. There is a last $r<v$ with
+$D_b(r)=D_b(v)$, and $D_b$ stays below this value on
+$(r,v)$. The chord from $r$ to $v$ with $\lambda=b$ is
+therefore admissible with zero loss. This again excludes a
+positive maximum. Let $\eta\downarrow0$.
+
+For cost $b\ell$ the initial segment has the same loss
+$l(\lambda-b)^2/b$, since $b\ell=A(l)-l\lambda^2$.
+Consider a positive maximum of $C(v)-W_b(v)-\eta v$.
+As above, we exclude $a(v)\le b^2$ by appending a wave.
+If $a(v)>b^2$ and some $r<v$ satisfies $D_b(r)=D_b(v)$,
+the chord from the last such $r$ again gives zero loss.
+Otherwise $D_b(w)<D_b(v)$ for every $w<v$, since $D_b$
+increases near $v$. In particular $D_b(v)>D_b(0)=0$.
+The initial point $\ell=D_b(v)/b$ now gives an admissible
+segment with $\lambda=b$ and zero loss. This excludes a
+positive maximum in every case. Letting $\eta\downarrow0$
+gives $W_b=C$.
+\end{proof}
+
+For the step, suppose $M(r)=0$ and $a>b^2$ on $(r,s)$.
+Then $W_\infty=C$ throughout $[r,s]$ exactly when
+$\int_r^s(a-b^2)\dd v\le-D_b(r)$. Once $M$ is positive,
+a later decrease of $a$ cannot restore equality, even if
+the instantaneous velocity returns to the branch speed.
+\subsection{Identifying a launch time}
+Now suppose $a$ is strictly increasing. Every ordinary linear
+segment is admissible. For $r<s$ define
+\[
+ \bav(r,s)=\frac{A(s)-A(r)}{s-r},\qquad
+ \lambda_{r,s}=\sqrt{\bav(r,s)},\qquad
+ L(r,s)=2(s-r)\lambda_{r,s},
+\]
+using the continuous diagonal values. Strict concavity gives
+\begin{equation}\label{eq:jensen}
+ L(u,r)+L(r,s)<L(u,s)\qquad (u<r<s).
+\end{equation}
+An interior launch therefore has a precise relation to the
+frozen wave at that time.
+
+\begin{proposition}\label{prop:pair}
+For the step and strictly increasing $a$, every active
+segment from $0<r<s$ satisfies
+\begin{equation}\label{eq:pair}
+ X'(r)=c_*(r)>2\sqrt{a(r)},\qquad
+ \lambda_{r,s}=\beta_*(r).
+\end{equation}
+At a differentiability point $s$ its exponent is also
+$\nu_-(s,X'(s))$. In particular, under \eqref{eq:branch},
+on any open interval with $X=C$ and $a>b^2$,
+each $s$ satisfies either $b(s)=\lambda_{0,s}$ or
+$b(s)=b(r)=\lambda_{r,s}$ for an interior launch.
+\end{proposition}
+
+\begin{proof}
+No linear segment is active at $r$, since otherwise
+\eqref{eq:jensen} improves the arrival at $s$. Writing
+$V=V_{H_\infty}$, we have
+$c_*(r)\le V(r-)\le V(r)=c_*(r)$ by continuity of $c_*$
+and Proposition~\ref{prop:reg}. Thus $X'(r)=c_*(r)$. Differentiate $X(v)+L(v,s)$
+at its maximum $r$ using
+\begin{equation}\label{eq:Lder}
+ \partial_s L=\lambda_{r,s}+a(s)/\lambda_{r,s},\qquad
+ \partial_r L=-\lambda_{r,s}-a(r)/\lambda_{r,s}.
+\end{equation}
+We obtain $c_*(r)=\lambda_{r,s}+a(r)/\lambda_{r,s}$
+with $\lambda_{r,s}>\sqrt{a(r)}$. This proves \eqref{eq:pair}.
+The exponent at arrival follows from Proposition~\ref{prop:reg}.
+On the stated interval $X'=c_b>c_*$, so there is such a
+linear arrival, possibly from zero, with exponent $b(s)$.
+\end{proof}
+\subsection{A single frozen transition}
+Suppose \eqref{eq:branch} holds with $a$ strictly increasing,
+$a,b$ of class $C^1$ at positive times, and
+$a<b^2$ before $\sfz\in(0,S)$, $a>b^2$ afterwards.
+Define
+\begin{equation}\label{eq:G}
+ G(r,s)=b(r)^2-\bav(r,s),\qquad
+ R(s)=a(s)^2-b(s)^2\bav(0,s).
+\end{equation}
+For $0<r<\min(s,\sfz)$,
+\[
+ \partial_r(C(r)+L(r,s))=
+ (b(r)-\lambda_{r,s})\left(1-\frac{a(r)}{b(r)\lambda_{r,s}}\right).
+\]
+Its sign is that of $G$. The next two cases describe a
+maximizing launch that moves continuously and a jump to
+a disturbance from time zero.
+
+\begin{proposition}\label{prop:signs}
+Under these assumptions, for the step the following tests
+hold, with the signs of $G_r$ imposed on
+$0<r<\min(s,\sfz)$ for all $0<s\le S$.
+\begin{enumerate}
+\item If $G_r<0$, then $X=C$ up to $\sfz$. For $s>\sfz$,
+\begin{equation}\label{eq:single}
+ X(s)=C(r)+L(r,s),\qquad X'(s)=\lambda_{r,s}+a(s)/\lambda_{r,s},
+\end{equation}
+where $r=0$ if $G(0,s)\le0$, and otherwise $r$ is the unique
+zero of $G(\cdot,s)$ in $(0,\sfz)$.
+\item If $G_r>0$ and $R$ has a single zero in $(0,\sfz)$
+with $R<0$ before and $R>0$ after it in this interval, then
+$\sd$ is the unique solution of $C(s)=L(0,s)$ in $(0,\sfz)$.
+We have $X=C$ up to $\sd$ and $X(s)=L(0,s)$ thereafter.
+There is an upward corner at $\sd$.
+\end{enumerate}
+At $s=S$ the derivative in \eqref{eq:single} is from the left.
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} For $s\le\sfz$ we have $G(s,s)\ge0$, so
+$C(r)+L(r,s)\le C(s)$ for $0\le r\le s$. By induction
+no partition improves on $C$, and waves attain it.
+Now let $s>\sfz$. In a finite partition split any wave
+interval containing $\sfz$ in its interior at $\sfz$.
+Leave a linear interval crossing $\sfz$ intact. Let $r$ be
+the last partition point at or before $\sfz$. The sum up to
+$r$ is at most $C(r)$. Every wave interval after $r$ lies
+entirely in $[\sfz,s]$, so its displacement is at most the
+linear one by concavity of the square root and \eqref{eq:branch}.
+By \eqref{eq:jensen} the sum from $r$ onwards is at most
+$L(r,s)$, including any crossing chord. Conversely waves up
+to $r$ and one chord thereafter attain $C(r)+L(r,s)$ for
+each $r\in[0,\sfz]$. Hence
+\begin{equation}\label{eq:postmax}
+ X(s)=\max_{0\le r\le\sfz}\{C(r)+L(r,s)\}.
+\end{equation}
+Since $G(\sfz,s)<0$ and $G$ decreases in $r$, the derivative
+test gives the asserted unique maximizer. It depends
+continuously on $s$ by compactness.
+Bounding the difference of two maxima by the differences at
+their respective optimizers gives the derivative by \eqref{eq:Lder}.
+
+\head{(2)}
+For $s\le\sfz$ the maximum of $C(r)+L(r,s)$ over
+$0\le r\le s$ is at an endpoint since $G$ is increasing in $r$.
+At $s=\sfz$ the unique maximizer is zero since
+$G(\sfz,\sfz)=0$ and $G_r>0$. The derivative of
+$L(0,s)-C(s)$ has the sign of $R$ for $s\le\sfz$, as
+$\lambda_{0,s}<\sqrt{a(s)}\le b(s)$. The difference therefore
+crosses zero exactly once in $(0,\sfz)$ with positive derivative.
+
+The proposed position is attainable. It dominates every appended
+wave increment, since its derivative is at least $c_*$
+away from the corner, using $\partial_s L(0,s)>2\sqrt{a(s)}$
+after $\sfz$. For a linear increment starting on $L(0,r)$
+use \eqref{eq:jensen}. For a start on $C(r)$ use the endpoint
+maximum when $s\le\sfz$, and $G(r,s)<0$ for $r\le\sfz$
+when $s>\sfz$ by strict increase of the average with $s$.
+Induction gives the upper bound for all partitions.
+\end{proof}
+
+To apply Proposition~\ref{prop:signs}, consider the cubic in
+\cite[Sec.~IV.2, (26)]{TMvK},
+\begin{equation}\label{eq:power}
+ g(s,u)=a(s)+(1+a(s))u,\qquad
+ a(s)=s^\alpha,\qquad b(s)^2=(1+a(s))/2,\quad\alpha>0 .
+\end{equation}
+Here $\sfz=1$ and \eqref{eq:branch} follows from the
+$h=0$ calculation at the start of Appendix~\ref{sec:noncubic},
+which allows all ratios $a/b^2$. For $0<r<\min(s,1)$,
+\[
+ G_r(r,s)=\int_0^1(1-v)
+        \big[a'(r)-a'(r+v(s-r))\big]\dd v .
+\]
+For $0<\alpha<1$ we have $G_r>0$ and
+$R=a((2\alpha+1)a-1)/(2(\alpha+1))$. Thus departure
+precedes $1$ by Proposition~\ref{prop:signs}(2).
+
+For $\alpha>1$ we have $G_r<0$. By
+Proposition~\ref{prop:signs}(1) and
+$G(0,s)=1/2-s^\alpha/(1+\alpha)$ the launch is interior
+precisely on
+\[
+ 1<s<s_e:=((1+\alpha)/2)^{1/\alpha}.
+\]
+Here $G_s<0$, so the maximizing $r$ decreases from $1$ to
+zero. We have $\lambda_{r,s}=b(r)<b(s)<\sqrt{a(s)}$.
+Since $\lambda+a(s)/\lambda$ decreases on $(0,\sqrt{a(s)})$,
+\eqref{eq:single} gives $X'>c_b$. Thus $X>C$ by integration
+and $X>L(0,s)$ by uniqueness in \eqref{eq:postmax}.
+As $s\downarrow1$, $r\to1$ and $\lambda_{r,s}\to1$.
+Thus the velocity is continuous at departure, with both
+one-sided speeds equal to $2$. At $s_e$ and thereafter
+the launch is from zero.
+
+For $\alpha=1$ we have $G=(1-s)/2$ independently of $r$.
+For $s\le1$ the function $C(r)+L(r,s)$ is nondecreasing
+in $r$, so induction over the partition again gives $X=C$.
+Every $0\le r\le1$ gives $C(r)+L(r,1)=C(1)$. For $s>1$
+the merger in the proof of \eqref{eq:postmax} still applies,
+and the objective is strictly decreasing in $r$. Hence
+$X(s)=L(0,s)$ there. The left and right speeds at $1$ are
+$2$ and $3/\sqrt2$.
+These departure times concern the scaled step position.
+A crossing of a specified velocity fraction is a different
+observable.
+
+For comparison, start \eqref{eq:power} with its pushed wave
+$U(qx)$ at $s=0$, where $q=1/\sqrt2$. The frozen profile
+$U(b(s)x)$ now depends on $s$. Even agreement of the scaled
+position with $C$ fails at large $s$. Indeed $A(s)/s$ tends
+to infinity, so by \eqref{eq:Gkbest} and the formula for
+nondecreasing $a$ before \eqref{eq:kc},
+\[
+ W_q(s)\ge qs+\frac{s^{1+\alpha}}{q(1+\alpha)},
+ \qquad C(s)=O(s^{1+\alpha/2})
+ \qquad(s\to\infty).
+\]
+\subsection{Early, immediate and delayed departure in noncubic equations}
+We now keep the growth and the frozen transition time fixed.
+Consider the reactions
+\begin{equation}\label{eq:implicit}
+ g(s,u)=a(s)+2B(s)^2u+h(s,u),\qquad h(s,0)=h_u(s,0)=0.
+\end{equation}
+For $h=0$ the wave with $B=b$ has constant slope $P=b$.
+To continue this branch for small $h$, we determine $B$ and
+the wave together by requiring $P-b=O(U)$ at the right end.
+This condition specifies the rate of approach to the limiting
+slope and also selects a wave at the double root. The exact
+neighborhood and uniqueness statement are in
+Proposition~\ref{prop:implicit}.
+
+For $0\le s\le1$ take
+\begin{equation}\label{eq:kpaths}
+ a=\tfrac14+s,\quad b^2=\tfrac{13}{20}+\kappa(s-\tfrac25),
+ \qquad h(s,u)=0.015(1+s)u^2\cos u .
+\end{equation}
+For $\kappa=0.8,0.25,0$ we have $a<2b^2$ and
+$0.015(1+s)<b^2/20$, as can be checked at both endpoints.
+Since $|\cos u-u\sin u|\le1$ on $[0,1]$,
+Proposition~\ref{prop:implicit} constructs a smooth $B(s)$
+for each path satisfying \eqref{eq:branch}. In particular
+all three reactions have the same frozen crossing $\sfz=0.4$.
+\begin{corollary}\label{cor:three}
+For the step in \eqref{eq:implicit}--\eqref{eq:kpaths}, the
+departure times for $\kappa=0.8,0.25,0$ are respectively
+the unique positive root of $C(s)=L(0,s)$ in $(0,0.4)$,
+$0.4$ and $0.8$. The first departure has a velocity jump.
+The other two have continuous velocity, with $X'>c_b$
+just after the second departure and $X'<c_b$ just after
+the third.
+\end{corollary}
+
+\begin{proof}
+Here $G_r=\kappa-1/2$. At $\kappa=0.8$, $R$ is a quadratic
+with positive leading coefficient, negative at zero and
+positive at $0.4$. Proposition~\ref{prop:signs}(2) applies.
+For the two other paths the optimizer of
+Proposition~\ref{prop:signs}(1) after $\sfz$ is
+\[
+ r=\max\big(0,\sfz-(s-\sfz)/(1-2\kappa)\big).
+\]
+Its limit at $\sfz$ is $\sfz$, so the speed there is continuous.
+For $\kappa=0.25$ and $0.4<s<0.6$ we have
+$\lambda_{r,s}=b(r)<b(s)<\sqrt{a(s)}$. This gives the strict
+positive speed difference. For $\kappa=0$,
+$D_b(s)=s(s-0.8)/2$. Theorem~\ref{thm:record} gives equality
+up to $0.8$ and strict separation thereafter. At $0.8$ the
+start reaches zero continuously. For larger $s$,
+$b<\lambda_{0,s}<\sqrt{a(s)}$, giving the negative difference.
+\end{proof}
+
+For the first two examples allow small $C^1$ changes of $a,b$
+and small changes of $h$ in $C^1([0,1];C^2[0,1])$ within
+\eqref{eq:implicit}, recomputing $B$ by
+Proposition~\ref{prop:implicit}. Relative to the new frozen
+crossing, the first still has $\sd<\sfz$ and the second
+$\sd=\sfz$. Indeed $a-b^2$ has a transverse zero, the
+parameter bounds are strict and $G_r$ stays uniformly away
+from zero, since $\bav_r=\int_0^1(1-v)a'(r+v(s-r))\dd v$.
+In the first case the zero of $R$ is simple and its endpoint
+signs persist. In the second $b'$ stays strictly positive,
+so just after the crossing the interior launch again gives
+$\lambda_{r,s}<b(s)<\sqrt{a(s)}$.
+For equality $X=C$ to persist on an open interval with $a>b^2$,
+Proposition~\ref{prop:pair} requires at each $s$ there either
+$b(s)=\lambda_{0,s}$ or $b(s)=b(r)=\lambda_{r,s}$ for some
+$0<r<s$.
+
+Figure~\ref{fig:paths} compares the formulas with the motion
+at a finite ramp duration. For the early case the root is
+approximately $0.203645$. We give the computation and a mesh
+comparison in Appendix~\ref{sec:examples}.
+
+\begin{figure}
+ \centering
+ \includegraphics[width=\linewidth]{../figures/branches.pdf}
+ \caption{Limiting speeds relative to $c_b$ in \eqref{eq:kpaths}
+ (curves) and corresponding half-height estimates at
+ $T=6400$ (sample markers).}
+ \label{fig:paths}
+\end{figure}
+
+\section{Which Nagumo fronts follow the continued wave?}\label{sec:nag}
+
+For the ramp of \cite[Sec.~6, (6.3)]{AGGHS} the exponent
+is constant. Both the departure time and the initial points
+capable of changing it can be computed explicitly. Set
+\begin{equation}\label{eq:nag}
+ g(s,u)=s+u,\quad q=1/\sqrt2,\quad
+ C(s)=qs+s^2/(2q),\quad \lambda_0(s)=\sqrt{s/2}.
+\end{equation}
+By the $h=0$ calculation in Appendix~\ref{sec:noncubic},
+$b=q$ and $\sfz=1/2$. The normalized profile here is independent
+of $s$. For the initial pushed wave $U(qx)$ the solution is
+\begin{equation}\label{eq:exactN}
+ u(t,x)=U\big(q(x-TC(t/T))\big).
+\end{equation}
+Indeed $U'=-U(1-U)$ and $qC'=q^2+s$ with $2q^2=1$.
+For a related solution with time-dependent coefficients in
+the KPP range see \cite[Example~2, (2.18)]{NR}.
+Here we ask when general data give the same scaled position.
+
+\subsection{Exponential mass and an additional initial cost}
+A finite positive cost at arbitrarily small slow distances to
+the right can postpone the effect of an exponential tail.
+We include it in the comparison.
+
+\begin{theorem}\label{thm:exp}
+For \eqref{eq:nag}, the step position is
+\begin{equation}\label{eq:stepnag}
+ W_\infty(s)=
+ \begin{cases}
+ C(s),&s\le1,\\
+ 2s\lambda_0(s),&s\ge1 .
+ \end{cases}
+\end{equation}
+For $H(\ell)=B+k\ell$ on $\ell>0$ with $B\ge0$, $k>0$,
+the position agrees with $W_\infty$ up to $d_{B,k}$ and
+with $E_{B,k}(s)=ks+(s^2/2-B)/k$ thereafter.
+The time $d_{B,k}$ is specified by
+\begin{equation}\label{eq:earlyB}
+ (q-k)s\left(\frac{s}{2q}-k\right)=B,\quad
+ s\in[2qk,1]\qquad\text{if } k<q,\ B\le(q-k)^2 ,
+\end{equation}
+and in all other cases by
+\begin{equation}\label{eq:lateB}
+ s(\lambda_0(s)-k)^2=B,\qquad
+ s\ge\max(1,2k^2).
+\end{equation}
+Each equation has a unique root in the indicated range.
+For $k=q$, $B=0$ we have $d_{0,q}=1$ but the position is
+$C$ for all $s$, so $\sd=\infty$.
+\end{theorem}
+\begin{proof}
+Since $D_q(s)=s(s-1)/2$, Theorem~\ref{thm:record} gives
+the first piece of \eqref{eq:stepnag}. For $s>1$ use
+Proposition~\ref{prop:signs}(1) with $G(r,s)=(1-r-s)/2$,
+so the optimizer is zero.
+
+The need for mixed partitions is already visible at $s=3/4$.
+The wave alone loses speed relative to $c_b$ after $1/2$,
+and $C(s)-L(0,s)=qs(1-\sqrt{s})^2>0$ there. Yet the wave
+up to $r=1/4$ followed by the chord with
+$\lambda^2=(r+s)/2=q^2$ gives
+$C(r)+2q(s-r)=C(s)$.
+
+For initial points $\ell>0$ the growth is convex after
+integration and every affordable chord is admissible.
+The quantity to maximize at time $s$ is
+\[
+ \ell+2\sqrt{s(s^2/2-B-k\ell)},\qquad 0<k\ell\le s^2/2-B .
+\]
+If $s^2/2-B\le k^2s$, the value is at most $L(0,s)$
+whenever the set is nonempty. Otherwise the maximizer is
+$\ell=(s^2/2-B)/k-ks$ and the value is $E_{B,k}$. The
+differences $k(E_{B,k}-C)$ and $k(E_{B,k}-L(0,s))$
+are the left sides of \eqref{eq:earlyB} and \eqref{eq:lateB},
+respectively, minus $B$.
+
+For $s\le1$ a positive optimizer requires $k<q$. For this
+range of $k$, the expression in \eqref{eq:earlyB} is
+negative on $(0,2qk)$ and increases from zero to $(q-k)^2$
+on $[2qk,1]$. At a root there,
+$s^2/2-B-k^2s=ks(C(s)/s-2k)>0$. For $s\ge1$, a positive
+optimizer requires $s>2k^2$. On the interval in
+\eqref{eq:lateB} its left side increases strictly to infinity
+from $(q-k)^2$ for $k<q$ and from zero otherwise. At the
+root, $s^2/2-B-k^2s=2ks(\lambda_0(s)-k)\ge0$.
+Once positive, the optimizer stays positive since its
+derivative $s/k-k$ is then positive.
+It remains to check concatenations. The proposed position
+dominates every appended wave displacement. Indeed, after
+an early root with $s\le1/2$ we have
+$E'_{B,k}=k+s/k\ge q+s/q$ up to $1/2$, and for $s\ge1/2$
+we have $k+s/k\ge2\sqrt s$. For an ordinary chord from
+$r$ to $s$ starting on $W_\infty$, Definition~\ref{def:X}
+gives $W_\infty(r)+L(r,s)\le W_\infty(s)$. If the value
+at $r$ comes from a paid chord, set $h=B+k\ell$ for its
+maximizing start. Cauchy--Schwarz gives
+\[
+ \ell+2\sqrt{r(A(r)-h)}+L(r,s)
+ \le\ell+2\sqrt{s(A(s)-h)} .
+\]
+The merged chord is admissible by convexity of $A$ and
+$h\ge0$. Thus every partition is bounded by the
+proposed position, which is itself approached by the step
+or attained by the initial optimizer.
+\end{proof}
+
+For a concrete comparison let $B>0$ and take $T$ so large
+that $2\sqrt T<T^2$ and $B/T<k$. Let $L_T$ be the linear
+interpolant through
+\[
+ (\sqrt T,0),\qquad(2\sqrt T,BT),\qquad
+ (T^2,BT),\qquad(2T^2,0),
+\]
+extended by zero outside this interval. The traces
+\[
+ \min(1,\e^{-kx-L_T(x)})\quad\text{and}\quad
+ \min(1,\e^{-kx})
+\]
+agree on each fixed compact set for large $T$ and have
+identical ultimate tails for each $T$. Both are nonincreasing.
+For each fixed $\ell>0$, $L_T(T\ell)=L_T(T\ell+1)=BT$
+eventually, so the unit-interval bounds give limiting costs
+$B+k\ell$ and $k\ell$. At $k=q$ only the latter position
+agrees with $C$ for all $s$. The same conclusions hold for
+$U(qx+L_T(x))$ and $U(qx)$, since
+$\tfrac12\min(1,\e^{-y})\le U(y)\le\min(1,\e^{-y})$.
+Thus even exact agreement with the initial wave on every
+fixed compact interval for large $T$ and on $x\ge2T^2$
+leaves the cost at $x=T\ell$ undetermined.
+
+\subsection{A necessary and sufficient condition for persistence}
+For fixed traces, \eqref{eq:stepnag} gives an infinite threshold
+in \eqref{eq:kc}. Thus even tails that influence the motion
+only very late can be detected by observing all positive
+slow times.
+
+\begin{corollary}\label{cor:fixed}
+Let $u_0$ be any fixed measurable trace in $[0,1]$ with
+positive mass on a bounded interval. For \eqref{eq:nag},
+finite limits of $\Xt(sT)/T$ at all $s>0$ for one fixed
+height exist if and only if
+\begin{equation}\label{eq:tailrate}
+ k=\lim_{x\to\infty}-\frac1x\log\int_x^\infty u_0(v)\dd v
+ \ \in(0,\infty].
+\end{equation}
+The limit is $W_k$ at every height. At each positive
+differentiability point of $W_k$, \eqref{eq:vel} gives the
+physical velocity and the centered profile.
+The departure time from $C$ is
+\begin{equation}\label{eq:departure}
+ \sd=\begin{cases}
+ 2qk,&0<k<q,\\
+ \infty,&k=q,\\
+ 1,&q<k\le\infty .
+ \end{cases}
+\end{equation}
+For families satisfying \eqref{eq:seedmass} with regular
+$\Hm,\Hp$, convergence of the scaled positions to $C(s)$
+at every $s>0$ for one height is equivalent to
+$H_T(\ell)\to q\ell$ for every $\ell>0$.
+In this case, along $t/T\to s>0$ the level velocities
+converge to $q+s/q$ and the half-height centered profile to
+$U(q\,\cdot\,)$ in $C^2_{\loc}$.
+\end{corollary}
+
+\begin{proof}
+For $s\ge1$, \eqref{eq:stepnag} gives
+$W_\infty(s)^2=4sA(s)$. The whole quotient in \eqref{eq:kc}
+is therefore $W_\infty(s)/(2s)=\sqrt{s/2}$.
+Thus $k_c=\infty$ and Theorem~\ref{thm:fixedgeneral}
+requires a single positive rate, possibly infinite.
+With the convention $-\log\infty=-\infty$, put
+$M(x)=\int_x^\infty u_0(v)\dd v$. We have
+\[
+ \M(x)\le M(x)\le \sum_{j\ge0}\M(x+j).
+\]
+A positive limiting rate of $\M$ gives the same rate for
+$M$ by exponential comparison. Conversely an infinite rate
+for $M$ suffices immediately. For a finite positive rate of
+$M$ and any $\gamma>0$,
+\[
+ (1+\gamma x)\M(x)\ge M(x)-M((1+\gamma)x)
+                         =(1-o(1))M(x).
+\]
+This proves equivalence. Theorem~\ref{thm:exp} with $B=0$
+gives \eqref{eq:departure}.
+
+For a family converging to $C$ we have $X=Z=C$ by
+Theorem~\ref{thm:selection}. At $s>1$, $C'=q+s/q>2\sqrt s$.
+Thus for each of $\Hm,\Hp$ there is an active segment with
+exponent $q$ by Proposition~\ref{prop:reg}. An ordinary one
+would require $(s+r)/2=q^2$, which is impossible. The required
+initial point is $\ell=C(s)-2qs=s(s-1)/(2q)$ and its cost
+is $s^2/2-sq^2=q\ell$. As $s$ runs from $1$ to infinity
+these points cover $(0,\infty)$. The converse follows from
+Theorems~\ref{thm:selection} and~\ref{thm:record}. Since $C$
+is differentiable, \eqref{eq:vel} applies at every $s>0$
+in any window with $S>s$. The frozen profile at $C'(s)$ is
+$U(q\,\cdot\,)$ by \eqref{eq:tw} and uniqueness.
+\end{proof}
+
+For the step, one can now specify the order of limits for
+the spatial decay discussed in Section~\ref{sec:intro}.
+At fixed $s>0$, by \eqref{eq:vel}, \eqref{eq:stepnag} and
+\eqref{eq:proots},
+\[
+ \lim_{z\to\infty}\lim_{T\to\infty}
+ \frac{-u_x}{u}\big(sT,X_{1/2}^T(sT)+z\big)=
+ \begin{cases}q,&s\le1,\\ \sqrt{s/2},&s>1.\end{cases}
+\]
+For $s>1$ the smaller root corresponds to the speed
+$3\sqrt{s/2}>2\sqrt s$. At fixed $T$, however, the Gaussian
+upper bound $u(t,\cdot)\le\e^{(s+1)t}G_t*u_0$ for $0<t\le sT$
+gives $-x^{-1}\log u(sT,x)\to\infty$ as $x\to\infty$.
+By integration, the logarithmic derivative at fixed $T$
+cannot have a finite limit at infinity.
+
+For $k<q$ the speed jump at $2qk$ is
+$E'_{0,k}(2qk)-C'(2qk)=q-k$. It occurs before the frozen
+transition exactly when $k<q/2$, and at the transition for
+$k=q/2$. For $q<k<\infty$ there are two continuous changes.
+The speed after $1$ is $3\sqrt{s/2}$ until $s=2k^2$, then
+$k+s/k$. For $k=\infty$ the speed $3\sqrt{s/2}$ persists after $1$.
+
+The conclusion at $k=q$ allows an unbounded phase even for
+fixed data. Put $m(y)=2+\tfrac12(y+\sqrt{1+y^2})$ and
+$F=\log m$. Consider
+\[
+ v(t,x)=U\big(q(x-TC(t/T))-F(x-2qt)\big).
+\]
+Use $u_0=v(0,\cdot)$, which has rate $q$ since
+$m(x)\sim x$ as $x\to+\infty$. With $y=x-2qt$ one obtains
+\[
+ \frac{v_t-v_{xx}-v(1-v)(s+v)}{v(1-v)}
+ =-\frac{m''(y)}{m(y)}+2vF'(y)(F'(y)-2q)\le0
+\]
+by convexity of $m$ and $0\le F'\le1/2$. Hence $u\ge v$.
+For fixed $s>1$ and any fixed $L$, $v(sT,TC(s)+L)\to1$
+because $C(s)>2qs$. Thus $\Xt(sT)-TC(s)\to+\infty$
+although this difference is $o(T)$ and \eqref{eq:vel} holds.
+
+\appendix
+\section{A noncubic branch specified by its tail}\label{sec:noncubic}
+
+We justify the construction used in Corollary~\ref{cor:three}.
+The unknown coefficient $B$ in \eqref{eq:implicit} allows
+us to prescribe how the slope approaches its limit at zero
+amplitude. We suppress the time variable and treat $a,b,h$
+as parameters. For $h=0$ one has $P=b$ at $B=b$ by
+\eqref{eq:ode}. When $b>\sqrt a$ this is the larger spatial
+root and hence the least wave by \eqref{eq:proots}. When
+$b\le\sqrt a$ the constant $\sqrt a$ is an upper function
+at speed $2\sqrt a$, proving \eqref{eq:branch} for this cubic
+without restriction on $a/b^2$.
+
+For a nonzero perturbation the following estimates include
+the double root. The derivative of $h(u)/u$ is understood by
+continuity at zero.
+
+\begin{proposition}\label{prop:implicit}
+Suppose $b>0$, $0\le a/b^2<2$ and $h\in C^2[0,1]$ satisfies
+$h(0)=h'(0)=0$ and
+\begin{equation}\label{eq:hsmall}
+ \|(h(u)/u)'\|_\infty\le b^2/20 .
+\end{equation}
+For $g=a+2B^2u+h(u)$ there is a unique pair $B>0$, $P$ solving
+\eqref{eq:ode} subject to
+\begin{equation}\label{eq:rapid}
+ c=b+a/b,\qquad P=b(1+Uw),\qquad
+ \max(\|w\|_\infty,|2B^2/b^2-2|)\le3/100 .
+\end{equation}
+The pair depends smoothly on the parameters, $\partial_b B>0$
+at fixed $a,h$, and \eqref{eq:branch} holds. The wave
+in \eqref{eq:rapid} has tail $K\e^{-bx}(1+o(1))$ for some
+$K>0$. For $a>b^2$ the least wave instead has tail
+$K_* x\e^{-\sqrt a\,x}(1+o(1))$, $K_*>0$.
+\end{proposition}
+\begin{proof}
+We solve a linear equation with one free constant and use
+its inverse in a contraction. We then vary $b$ to determine
+the least speed and its tail.
+
+\head{Step 1. A bounded inverse.}
+Write $u=U(y)$, $\eta=a/b^2$, $\gamma=2-\eta\in(0,2]$.
+For a bounded continuous $F$ on $\R$ consider
+\begin{equation}\label{eq:shootode}
+ w'=(\gamma-5u)w+\sigma+F(y),\qquad \sigma\in\R .
+\end{equation}
+Let $\mu=u^\gamma(1-u)^{5-\gamma}$, and denote the mean
+against $\mu(y)\dd y$ by angle brackets. Since
+$\mu'=(5u-\gamma)\mu$ and $\mu$ decays exponentially at
+both ends, the only bounded solution is
+\begin{equation}\label{eq:betaop}
+ \sigma=-\langle F\rangle,\qquad
+ w(y)=\mu(y)^{-1}\int_{-\infty}^y
+            \mu(v)(F(v)-\langle F\rangle)\dd v .
+\end{equation}
+This is bounded, using the complementary integral at the
+right end. In particular $\langle u\rangle=\gamma/5$.
+If $F$ as a function of $u$ has Lipschitz constant $L$,
+then $\|w\|_\infty\le L/5$. Indeed multiplying the numerator
+by $\int\mu$ gives
+\[
+ \int_{v\le y<z}\mu(v)\mu(z)(F(v)-F(z))\dd v\dd z .
+\]
+The absolute difference is bounded by $L(U(v)-U(z))$,
+and for $F=u$ the solution is $w=1/5$.
+
+A second bound avoids derivatives. If $|F|\le Lu$, then
+$\|w\|_\infty\le2L$. To verify it let
+$M_-=\int_{-\infty}^y\mu$, $M_+=\int_y^\infty\mu$.
+Integrating $5u\mu=\mu'+\gamma\mu$ from either side gives
+\[
+ |w(y)|\le\frac L5
+ \min\left(1+2\gamma M_-/\mu,\ -1+2\gamma M_+/\mu\right).
+\]
+Under $v=U(z)$ the density becomes
+$v^{\gamma-1}(1-v)^{4-\gamma}\dd v$ with reversed orientation.
+For $u\le\gamma/5$ bound the second factor by one on $[0,u]$
+to get
+$\gamma M_+/\mu\le(1-\gamma/5)^{\gamma-5}\le(5/3)^3$.
+For $u\ge\gamma/5$ bound the first factor on $[u,1]$
+by $\max(1,u^{\gamma-1})$ to get
+\[
+ \gamma M_-/\mu\le
+ \frac{\gamma}{5-\gamma}(5/\gamma)^{\max(1,\gamma)}
+ \le25/6 .
+\]
+The upper bounds as functions of $\gamma$ increase up to $2$,
+as follows by logarithmic differentiation on either side of $1$.
+This proves the second bound.
+
+\head{Step 2. The nonlinear problem.}
+Set $H_0(u)=h(u)/(b^2u)$, $\sigma=2B^2/b^2-2$.
+Substituting \eqref{eq:rapid} into \eqref{eq:ode} gives the
+equation \eqref{eq:shootode} with
+\begin{equation}\label{eq:betaerror}
+ F=H_0(u)+R,\qquad
+ R=\frac{uw}{1+uw}\big((\eta+2u)w-\sigma-H_0(u)\big).
+\end{equation}
+On the closed ball of radius $m=3/100$ in the maximum norm
+for $(w,\sigma)\in C_b(\R)\times\R$, with $C_b$ the space of
+bounded continuous functions, we have $|R|\le ru$,
+where
+\[
+ r=\frac{m(5m+1/20)}{1-m}<0.0062.
+\]
+Since $H_0(0)=0$ and $\Lip H_0\le1/20$, the pair obtained
+from \eqref{eq:betaop} has norm at most
+$\max(1/100+2r,\,2(1/20+r)/5)<m$.
+By the quotient rule the Lipschitz constant of $R/u$ with
+respect to the pair is at most $(10m+1/20+r)/(1-m)$.
+Applying the second bound in Step~1, the map has Lipschitz
+constant less than $0.74$. Thus a unique fixed point exists.
+It gives $B>0$, $P>0$ and $g\ge a+1.92b^2u$. Since
+$P-b=O(\e^{-y})$ on the right, integration of $1/P$ gives
+the asserted exponential tail.
+\head{Step 3. Dependence on the exponent.}
+The operator $(w,\sigma)\mapsto w'-(\gamma-5u)w-\sigma$
+from $C_b^1(\R)\times\R$ to $C_b(\R)$ is affine in $\gamma$
+and has bounded inverse by \eqref{eq:betaop}, locally for
+$0<\gamma<5$. Thus the inverse depends smoothly on $\gamma$.
+Smooth dependence of the fixed point follows by the implicit
+function theorem, since the derivative of the contraction
+has norm less than one. At boundary parameter values this
+means restriction of a smooth local extension.
+
+At fixed $a,h$ write $L=E-g/P^2$. Differentiation gives
+\[
+ (\partial_y-L)(P_b-1)=L-1+\eta+4B B_b U/P .
+\]
+Multiply by $\exp(-\int_0^y L)$ and integrate on the line.
+The boundary terms vanish since $L$ is strictly negative
+far left, $L(+\infty)=1-\eta>-1$ and $P_b-1=O(U)$ on
+the right. Also
+\[
+ 1-\eta-L=2U+g/P^2-\eta
+ \ge 2U+\frac{\eta+1.92U}{(1+mU)^2}-\eta>0.
+\]
+Hence $B_b>0$. In particular one may locally prescribe $B$
+and solve for $b$.
+
+\head{Step 4. The least wave.}
+For $b>\sqrt a$, \eqref{eq:proots} implies minimality of
+the wave with the larger root. For $b=\sqrt a$ its speed is
+the linear lower bound. If $b<\sqrt a$, increase $b$ to
+$\sqrt a$ at fixed $a,h$. The assumptions remain valid and
+$B$ increases by Step~3. The slope at the larger $B$ is
+an upper function at speed $2\sqrt a$ for the smaller
+reaction. Lemma~\ref{lem:frozen} and its construction give
+\eqref{eq:branch}.
+
+In this last case put $\lambda=\sqrt a$. Both waves we now
+compare have speed $2\lambda$. Let $P$ be the slope of the
+least-speed wave at the original, smaller $B$, and let
+$P_0=\lambda+O(\e^{-y})$ be the slope of the critical wave
+constructed at the larger $B$. With $g$ at the smaller $B$
+and $\delta_1>0$ the increase in $2B^2$, \eqref{eq:ode} gives
+\[
+ D=P_0-P,\qquad
+ D'=(E-g/(P_0P))D+\delta_1 U/P_0.
+\]
+By \eqref{eq:proots}, $D(-\infty)>0$. A first zero would
+have $D'>0$, so $D>0$ throughout. Both slopes tend to
+$\lambda$. Hence
+$D\ge c_\alpha\e^{-\alpha y}$ far right for every $\alpha>0$,
+as the coefficient of $D$ tends to zero. Expanding gives
+$D'=-D^2/\lambda+O(D^3+\e^{-y})$. First $(1/D)'\to1/\lambda$
+by the exponential lower bound. Substituting $D\sim\lambda/y$
+back gives $1/D=y/\lambda+O(\log y)$ and
+$D=\lambda/y+O(y^{-2}\log y)$. Integration of $1/P$ yields
+$x=(y+\log y)/\lambda+\mathrm{const}+o(1)$ and proves the
+claimed tail.
+\end{proof}
+
+\section{Finite ramp durations in the noncubic example}\label{sec:examples}
+
+Figure~\ref{fig:paths} compares $V_{H_\infty}(s)-c_b(s)$
+with numerical estimates of $(X^T_{1/2})'(sT)-c_b(s)$ for
+the step in \eqref{eq:implicit}--\eqref{eq:kpaths}.
+Each limiting curve
+follows the zero line until departure. The open and filled
+circles at the early departure give the left and right limits
+of the macroscopic velocity difference. At this corner
+\eqref{eq:vel} gives no instantaneous limit. The vertical
+dotted line marks $\sfz$. For the limiting curves we use
+Corollary~\ref{cor:three} at $s=i/500$, $1\le i\le500$,
+and at $\sd$. At $s=0$ we use their common right limit, zero.
+The strict parameter bounds before
+Corollary~\ref{cor:three} persist slightly beyond $s=1$,
+so we can use \eqref{eq:vel} at $1$ by extending the paths.
+
+For each finite $T$ we sample at $s=0.05,0.06,\ldots,1$.
+The figure shows every eighth sample at $T=6400$, starting
+at $0.06,0.08,0.10$ for $\kappa=0.8,0.25,0$, respectively
+(blue diamonds, orange squares, green triangles). The ordinate
+is $100$ times each difference. Table~\ref{tab:gaps} gives
+the unscaled terminal differences and the sensitivity to a
+joint refinement. The finite-duration results have no
+certified error bounds.
+
+\begin{table}
+ \caption{Terminal speed minus $c_b(1)$ in \eqref{eq:kpaths}
+ and maximum absolute speed change under joint refinement.}
+ \label{tab:gaps}
+ \centering
+ \begin{tabular}{rrrr}
+ \toprule
+ $\kappa$ & $T=6400$ & Limit & Change at $T=1600$\\
+ \midrule
+ $0.8$  & $0.07057$  & $0.07049$  & $1.50\cdot10^{-6}$\\
+ $0.25$ & $0.01723$  & $0.01743$  & $3.65\cdot10^{-7}$\\
+ $0$    & $-0.04793$ & $-0.04726$ & $1.59\cdot10^{-7}$\\
+ \bottomrule
+ \end{tabular}
+\end{table}
+
+For $\kappa=0.8$, put $b_0=b(0)$ and
+$\phi(z)=(1+1/\kappa)z/3+1/4-b_0^2/\kappa$. Integration gives
+\[
+ C(s)=\frac{2}{\kappa}
+    \big[b(s)\phi(b(s)^2)-b_0\phi(b_0^2)\big].
+\]
+Writing $\mathcal D(s)=10^{23}(C(s)-2s\sqrt{1/4+s/2})$, we obtain
+\[
+ \begin{aligned}
+ \mathcal D(0.2036450648513)&\in[71140741,71140742],\\
+ \mathcal D(0.2036450648515)&\in[-123525875,-123525874].
+ \end{aligned}
+\]
+For these bounds enclose each square root between consecutive
+multiples of $10^{-40}$ by squaring.
+By Corollary~\ref{cor:three}, this brackets the limiting
+$\sd$ independently of the numerical evolution.
+
+\head{Shooting and interpolation.}
+For each $\kappa$ we compute $B$ at $s_i=i/128$,
+$0\le i\le128$. We integrate \eqref{eq:shootode} with
+\eqref{eq:betaerror} from $y=-36,36$ to zero, together with
+its derivative in $\sigma$. In the notation of
+Appendix~\ref{sec:noncubic} put
+\[
+ D_L=\sqrt{(1+\eta)^2+4(\eta+2+\sigma+H_0(1))}.
+\]
+At $y=-36$ and $36$ we initialize $(w,\partial_\sigma w)$
+with the respective limiting values
+\[
+ \left(\frac{D_L-1-\eta}{2}-1,\frac1{D_L}\right),\qquad
+ \left(-\frac{\sigma}{2-\eta},-\frac1{2-\eta}\right).
+\]
+Indeed $w(-\infty)=P(-\infty)/b-1$ by \eqref{eq:rapid}
+and \eqref{eq:proots}. On the right $F=O(U)$, so boundedness
+in \eqref{eq:shootode} gives $w(+\infty)=-\sigma/(2-\eta)$.
+
+For clarity, writing $p_0=1+uw$, $u=U(y)$ and
+$g_0=\eta+u(2+\sigma+H_0(u))$, the two equations used are
+\[
+ w'=(2-3u-g_0/p_0)w+\sigma+H_0(u),\qquad
+ (\partial_\sigma w)'=(2-3u-g_0/p_0^2)\partial_\sigma w+1/p_0.
+\]
+Starting at $\sigma=0$ we apply Newton's method to
+$w_L(0)-w_R(0)$, where the subscripts indicate integration
+from the left and the right. We update each of the 129
+components separately and integrate them together by DOP853 with
+relative and absolute tolerances $2\cdot10^{-12}$ and
+$2\cdot10^{-13}$. We stop when the largest absolute mismatch
+is below $4\cdot10^{-13}$, allowing ten evaluations.
+Write $B_i=b(s_i)\sqrt{1+\sigma_i/2}$ for the resulting
+values. The cubic spline $B_{65}$ through the even indices
+uses not-a-knot conditions at both ends. For each path
+\[
+ \max_{0\le i\le128}|B_{65}(s_i)-B_i|<3\cdot10^{-8}.
+\]
+This comparison includes the 64 intervening midpoints.
+
+\head{Time integration.}
+We evolve $\e^{jz}u(t,F(t)+z)$ in double precision with
+$j=1/\sqrt2$, $F(t)=TC(t/T)$ and $T=400,1600,6400$.
+Let $S_l(t)$ denote the following split step on $[t,t+l]$.
+The two reaction steps, each of duration $d=l/2$, use
+the same coefficients evaluated at $s=(t+l/2)/T$. In the
+nonlinear region we apply classical fourth-order Runge--Kutta
+to the physical value $u$ with these frozen coefficients,
+adding
+\[
+ \left(\e^{ad}-\sum_{i=0}^4(ad)^i/i!\right)u(1-u)
+\]
+to the update to preserve linear amplification at zero.
+Farther right we only multiply by $\e^{ad}$.
+
+Between the two reaction steps the heat update at $z$ is
+a weighted sum of the tilted values at $z+y$. For
+$\Delta F=F(t+l)-F(t)$ the weights are proportional to
+$G_l(y-\Delta F+2jl)$, with sum $\e^{j^2l-j\Delta F}$.
+We take $y=i\Delta z$ for
+$|i|\le\lceil(11\sqrt{2l}+5l)/\Delta z\rceil$.
+Exterior physical values are one on the left and zero on
+the right. When $t=0$ the step trace is unchanged by reaction.
+For this first diffusion we use the exact physical value
+$\tfrac12\operatorname{erfc}((z+\Delta F)/(2\sqrt l))$
+in the nonlinear region and set the field to zero beyond it.
+The advance through $l=\Delta t$ is
+\[
+ \tfrac13\big(4 S_{l/2}(t+l/2)\circ S_{l/2}(t)-S_l(t)\big).
+\]
+Thus the two shorter steps have their own midpoints.
+
+The main mesh uses $B_{65}$ and spacings
+$(\Delta z,\Delta t)=(0.125,0.08)$. Starting at zero we
+round the left and right extents $72+0.008T$ and
+$0.26T+9\sqrt{2T}$ outwards to mesh points. The nonlinear
+region consists of nodes $z<70+0.05T$. At $T=1600$ we
+also take $(0.0875,0.04)$, multiply both extents and the
+cutoff by $1.28$ before discretizing, and use a not-a-knot
+spline through all 129 shooting values.
+
+\head{Measurement.}
+In the nonlinear region, take the rightmost node with
+$u\ge1/2$. Use the polynomial through nine physical values
+centered at that node to locate the crossing in the next
+cell. In cell units we accept an endpoint with residual
+below $2\cdot10^{-13}$ in absolute value and otherwise use
+Brent's method with absolute tolerance $10^{-13}$. With
+spatial derivatives of this polynomial and coefficients
+at the observation time, the velocity estimate is
+$-(u_{xx}+f(s,1/2))/u_x$. We require $u_x<-10^{-7}$.
+The last column of
+Table~\ref{tab:gaps} gives the maximum absolute difference
+of the two estimates at the 96 paired times for $T=1600$.
+All refinement parameters change together.
+
+\pagebreak[4]\section*{Use of AI}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature,
+preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based
+on the arguments presented in the paper. The author takes responsibility for the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{ABGH}
+A. Alban, A. Bovier, A. Gros and L. Hartung,
+\emph{From $1$ to infinity: the log-correction for the maximum
+of variable-speed branching Brownian motion},
+Electron. J. Probab. \textbf{30} (2025), 1--46.
+\doi{10.1214/25-EJP1287}. See \arxiv{2405.03580}.
+
+\bibitem{AHR2}
+J. An, C. Henderson and L. Ryzhik,
+\emph{Front location determines convergence rate to traveling waves},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{42} (2025),
+895--932. \doi{10.4171/AIHPC/120}. See \arxiv{2307.09523}.
+
+\bibitem{AGGHS}
+M. Avery, O. Garcia-Lopez, R. Goh, B. Hosek and E. Shade,
+\emph{Fronts and patterns with a dynamic parameter ramp},
+Physica D \textbf{483} (2025), 134972.
+\doi{10.1016/j.physd.2025.134972}. See \arxiv{2506.12142v1}.
+
+\bibitem{AHS}
+M. Avery, M. Holzer and A. Scheel,
+\emph{Pushed-to-pulled front transitions: continuation, speed
+scalings, and hidden monotonicity}, \arxiv{2206.09989v1}.
+Published in J. Nonlinear Sci. \textbf{33} (2023), article 102.
+\doi{10.1007/s00332-023-09957-3}.
+
+\bibitem{ES}
+L. C. Evans and P. E. Souganidis, \emph{A PDE approach to geometric
+optics for certain semilinear parabolic equations}, Indiana Univ.
+Math. J. \textbf{38} (1989), 141--172.
+
+\bibitem{HN}
+F. Hamel and G. Nadin,
+\emph{Spreading properties and complex dynamics for monostable
+reaction--diffusion equations}, Comm. Partial Differential Equations
+\textbf{37} (2012), 511--537. \doi{10.1080/03605302.2011.647198}.
+Numbering follows the
+\href{https://www.i2m.univ-amu.fr/perso/francois.hamel/hn4.pdf}{authors' manuscript}.
+
+\bibitem{Lu}
+H. Lu, \emph{When a ramped Nagumo front leaves the pushed branch},
+unpublished manuscript (2026).
+
+\bibitem{MFP}
+V. M\'endez, J. Fort and T. Pujol,
+\emph{The speed of reaction--diffusion wavefronts in nonsteady media},
+J. Phys. A Math. Gen. \textbf{36} (2003), 3983--3993.
+\doi{10.1088/0305-4470/36/14/304}.
+
+\bibitem{NR}
+G. Nadin and L. Rossi,
+\emph{Propagation phenomena for time heterogeneous KPP
+reaction-diffusion equations},
+J. Math. Pures Appl. \textbf{98} (2012), 633--653.
+\doi{10.1016/j.matpur.2012.05.005}. See \arxiv{1104.3686}.
+
+\bibitem{NRR}
+J. Nolen, J.-M. Roquejoffre and L. Ryzhik,
+\emph{Power-like delay in time inhomogeneous Fisher--KPP equations},
+Comm. Partial Differential Equations \textbf{40} (2015), 475--505.
+\doi{10.1080/03605302.2014.972744}.
+Theorem numbering follows the
+\href{https://sites.math.duke.edu/~nolen/preprints/bigdelay-draft.pdf}{preprint of June 24, 2013}.
+
+\bibitem{TMvK}
+T. Tsubota, S. Mahajan, A. van Kan and E. Knobloch,
+\emph{Accurate simulation of pulled and pushed fronts in the
+nonautonomous Fisher--Kolmogorov--Petrovsky--Piskunov equation},
+Phys. Rev. E \textbf{114} (2026), 054216.
+\doi{10.1103/1kxy-mg8k}. See \arxiv{2602.10475v1}.
+\end{thebibliography}
+
+\end{document}

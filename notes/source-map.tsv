@@ -1,0 +1,36 @@
+reading_first	reading_last	file	file_first	file_last	kind
+1	96	paper/main.tex	1	96	source
+97	341	paper/introduction.tex	1	245	source
+342	342	paper/main.tex	97	97	input boundary
+343	499	paper/law.tex	1	157	source
+500	563	paper/partition.tikz	1	64	source
+564	564	paper/law.tex	158	158	input boundary
+565	644	paper/law.tex	159	238	source
+645	689	paper/roadmap.tikz	1	45	source
+690	690	paper/law.tex	239	239	input boundary
+691	694	paper/law.tex	240	243	source
+695	695	paper/main.tex	98	98	input boundary
+696	1039	paper/geometry.tex	1	344	source
+1040	1040	paper/main.tex	99	99	input boundary
+1041	1293	paper/waves.tex	1	253	source
+1294	1294	paper/main.tex	100	100	input boundary
+1295	1662	paper/propagation.tex	1	368	source
+1663	1663	paper/main.tex	101	101	input boundary
+1664	1852	paper/costs.tex	1	189	source
+1853	1853	paper/main.tex	102	102	input boundary
+1854	2188	paper/exterior.tex	1	335	source
+2189	2189	paper/main.tex	103	103	input boundary
+2190	2529	paper/velocity.tex	1	340	source
+2530	2530	paper/main.tex	104	104	input boundary
+2531	2907	paper/passage.tex	1	377	source
+2908	2908	paper/main.tex	105	105	input boundary
+2909	3149	paper/nagumo.tex	1	241	source
+3150	3150	paper/main.tex	106	106	input boundary
+3151	3151	paper/main.tex	107	107	source
+3152	3323	paper/noncubic.tex	1	172	source
+3324	3324	paper/main.tex	108	108	input boundary
+3325	3479	paper/computation.tex	1	155	source
+3480	3480	paper/main.tex	109	109	input boundary
+3481	3557	paper/references.tex	1	77	source
+3558	3558	paper/main.tex	110	110	input boundary
+3559	3559	paper/main.tex	111	111	source

@@ -1,0 +1,213 @@
+python3 code/history.py
+Position tests for the history with an infinite slope: 120
+History checks on 2048 grid paths
+Exact rational comparisons of capped slopes and lost growth: 67435
+Position comparisons at 50 decimal digits with tolerance 1E-40: 51200
+python3 code/identities.py
+OK slope at fixed height
+OK shape defect
+OK ratio in physical space
+OK cubic defect
+OK logistic wave speed
+OK perturbed wave
+OK logarithmic derivative of phase density
+OK nonlinear source primitive
+OK mixed logarithmic slope
+OK mixed reciprocal slope
+OK mixed velocity
+OK acceleration equation
+OK convexity in log height
+OK linear-ramp heat exponent
+OK linear-ramp upper profile
+OK completed square in the boundary estimate
+OK weighted Nagumo defect potential
+OK stationary transmitted defect
+OK shallow free exponent
+OK steep post-departure displacement
+OK affine slope response
+OK coefficient of log log T
+OK variance correction to velocity
+OK translation mode
+OK adjoint projection
+OK amplitude normalization
+OK Gaussian primitive interpolation
+OK finite-time moment
+OK Gaussian clock
+OK third derivative term in reciprocal equation
+OK third derivative term in velocity
+OK inverse level expansion
+OK third spatial logarithmic derivative
+OK fourth spatial logarithmic derivative
+OK fifth spatial logarithmic derivative
+OK quadratic logarithm of Gaussian mass
+OK second Gaussian level shift
+OK third Gaussian velocity coefficient
+OK Gaussian clock reversion
+python3 code/audit.py
+CSV inventory 45
+Boundary and range tests at recorded times 10
+Passages reconstructed from retained levels  4.743924364e-09 < 2e-07
+Midpoint offsets and widths [[  75.76   76.46  159.09   85.55]
+ [  94.1    99.08  100.86   85.55]
+ [ 118.24  121.71   88.05   85.55]
+ [  19.04  -10.81   78.53    9.09]
+ [  16.94  -12.36   81.27   10.03]
+ [  14.74  -13.94   82.43   11.  ]
+ [   4.79    4.47  129.18  124.26]
+ [   4.53    4.47  511.04  512.44]
+ [   4.5     4.47 2064.9  2065.15]]
+Integral offsets [17.96 15.86 13.76]
+Large log time, integral and expansion [-1283.487 -1283.5  ]
+Separated and joint grid changes  0.009338213 < 0.01
+Larger domain  9.999894246e-10 < 1e-07
+Long run grid, domain and weight  0.01295201 < 0.013
+Time derivative vs spatial velocity  2.362009175e-07 < 2.4e-07
+Logistic speeds  3.896187395e-07 < 4e-07
+Departure for alpha=1/2 0.84627
+Logarithmic factor for alpha=1/2 16.3204
+Frozen fraction times [-79.946 -36.282   5.606]
+Change of starting time and grid  0.0002561167534 < 0.0003
+Step phase and nonlinear moment [-1.32713  4.44717]
+Linear coefficient 1.288
+Quadratic slow time 1.09723735
+Two constant shifts [-4.4    4.469]
+Shooting interpolation  2.595305182e-08 < 3e-08
+Departure times [0.8      0.4      0.203645]
+Computed speed gaps [-0.04793  0.01723  0.07057]
+Limiting speed gaps [-0.04726  0.01743  0.07049]
+Shallow passage errors [ 1.77 -1.96 -0.07 -0.49]
+Critical implicit position  0.06681565292 < 0.067
+Steep leading speed  0.04103940102 < 0.0411
+Steep corrected speed  5.9335915e-05 < 6e-05
+Steep speed refinement  9.901626e-06 < 1e-05
+Large log time quadrature  2.142286348e-12 < 3e-10
+Finite part, pole subtraction vs extrapolation  6.72922329e-10 < 1e-08
+Reconstructed zeroth moment  0 < 1e-08
+Transmitted velocity vs inverse derivative  2.091029572e-10 < 1e-08
+Perturbation step change  2.365787603e-05 < 2.4e-05
+Final 20 units, rate derivative  3.504696089e-09 < 4e-09
+Projection constants [[ 0.391245 -3.42755   0.631487 -0.782022]
+ [ 1.503065 -5.065982  1.735684  1.601404]]
+Interpolation stride doubled  2.752593709e-10 < 4e-10
+Amplitude crossing [[ 1.101  1.657  1.067]
+ [ 1.369  1.657  1.362]
+ [-0.055  0.541 -0.098]
+ [ 0.247  0.541  0.222]]
+Scaled maximum velocity residual on two meshes [[0.7632 0.7646 0.7633 0.7684]
+ [0.4195 0.4224 0.42   0.4312]
+ [0.0232 0.0293 0.0221 0.0301]
+ [0.0413 0.0154 0.1285 0.0174]]
+Independent padding calculation  1.756816914e-12 < 2e-09
+Root and derivatives, larger integration interval  2.220446049e-16 < 1e-09
+Wave derivatives, alternative ODE calculation  3.966956541e-09 < 2e-07
+Wave response, domain and grid change  6.448950707e-09 < 3e-06
+Direct 2-derivative velocity calculation  8.141799998e-09 < 1e-05
+two_terms [-0.47810762 -0.10004161  0.11729773]
+three_terms [-0.05281282 -0.01775053 -0.00435185]
+grid_three_terms [-0.05250771 -0.01927263 -0.00477705]
+third_position [-0.03324418  0.03805042  0.01015604]
+grid_third_position [-0.02717242 -0.00708361 -0.00932364]
+Two-derivative residuals [-0.47811 -0.10004  0.1173 ]
+Three-derivative residuals [-0.05281 -0.01775 -0.00435]
+Sampled-mass residuals [-0.05251 -0.01927 -0.00478]
+Scaled phase residuals at j=7 [ 0.01016 -0.00932]
+Limiting discrepancy at y=4 0.43861
+Laguerre quadrature refinement  2.220446049e-16 < 1e-10
+Large-index third moment  1.614774983e-07 < 2e-07
+Oscillatory trace, last phase pair  2.105499997e-09 < 1e-06
+Displaced average quadrature  1.065814104e-14 < 1e-10
+Late normalized derivative quadrature  2.243360826e-10 < 1e-07
+Displaced average, last pair [1.16221 0.83785]
+Derivative at the cutoff, last positive phase [0.26454 0.04935]
+All finite checks passed
+python3 code/printed.py
+Section 23: 69 decimal cells in two tables and two arrays, 40 prose values matched
+python3 notes/checks/coefficients.py
+Symbolic inversions agree for arbitrary B, B', B'', L1, L1', L2 and target shift.
+Net coefficient of A1 is (Q(Y)-p)/(q Delta phi(Y)).
+A* = 0.391245, Ainf = 0.0, 15 pairs of height and Y. Maximum absolute coefficient difference 3.55e-14.
+A* = 1.503065, Ainf = 1.0, 15 pairs of height and Y. Maximum absolute coefficient difference 4.91e-14.
+Synthetic increasing amplitude for the sign check only.
+A* = 0.391245, Ainf = 1.0, 15 pairs of height and Y. Maximum absolute coefficient difference 8.88e-15.
+python3 notes/checks/displaced.py
+Maximum absolute errors over 41 w values from -2 to 2, amplitude then log derivative.
+trace   beta   L     limit             N=0                    N=1                   N=2
+critical  1   20     0.5961    0.03869      2.648    0.09451       1.75     0.1663      1.664     0.1412
+critical  1   80     0.1069   0.006831     0.3404    0.01174    0.02653  0.0009402   0.002898  0.0001033
+critical  1  200    0.03948    0.00251      0.121   0.004124   0.003322  0.0001142  0.0001276  4.391e-06
+critical  1  500    0.01523  0.0009661    0.04606   0.001563  0.0004795  1.632e-05  6.989e-06  2.378e-07
+critical -1   20     0.2888    0.06333     0.0836    0.01714    0.08675   0.001751    0.01621   0.002082
+critical -1   80     0.0546    0.01399    0.01352   0.003351  0.0009979  0.0001065  3.598e-05  9.269e-06
+critical -1  200    0.02126   0.005466   0.005152   0.001284  0.0001063  1.811e-05  2.027e-06   5.08e-07
+critical -1  500   0.008421   0.002166   0.002024  0.0005052  1.395e-05   2.96e-06  1.237e-07  3.091e-08
+steep    -1   20      2.352     0.2249      1.684    0.09046     0.8036     0.2644      1.027     0.8135
+steep    -1   80      1.208     0.1219     0.9846    0.02249     0.3551    0.01887     0.1989    0.02206
+steep    -1  200     0.9023    0.09777     0.7609    0.01375     0.2251   0.009627     0.1107   0.007584
+steep    -1  500     0.7186    0.08226     0.6203    0.01332     0.1525   0.005006    0.06477   0.003834
+steep    -2   20     0.2951    0.01991     0.7633    0.02364     0.1273   0.003782    0.02984  0.0009177
+steep    -2   80    0.08425    0.00536     0.2417   0.008024    0.01304  0.0004265  0.0009852  3.228e-05
+steep    -2  200    0.03527   0.002226     0.1038   0.003486   0.002421  8.075e-05  7.902e-05  2.637e-06
+steep    -2  500    0.01445  0.0009142    0.04302   0.001451  0.0004167  1.401e-05  5.649e-06  1.899e-07
+Comparison with ODE on 164 steep cases at beta=-1 [1.97708516e-12 4.70290473e-13]
+ODE for the reduced integral only. A is the center parameter.
+loglog(t)     A        A^2(H(0)-2)    A^2(V(0)-1/2)     A^2 w_at_2      A^2 w_at_1/2
+   6.21461   2.414676    0.802133442    -0.188497582    -0.862996752     0.746553417
+  20.00000   4.498697    0.542678157    -0.133874653    -0.550085017     0.535181746
+  80.00000   8.996182    0.509566505    -0.126991838    -0.511177438     0.507949343
+ 200.00000  14.191092    0.503771224    -0.125785479    -0.504402369     0.503139060
+ 500.00000  22.401867    0.501501987    -0.125312883    -0.501752734     0.501251075
+Limits from (21.22)                 0.5          -0.125             -0.5              0.5
+Section 23.4: ten additional rounded values matched
+Symbolic passage differences in (21.27) and exceptional coefficients 42 and 50 agree.
+Reduced critical integrals, beta=-2. Last column tends to 8-128 c.
+rho   c       rho^4(w_2-6/rho^2)   rho^4(w_v-6/rho^2)    rho^4(w_v-w_2)
+ 32  0.000        42.59532917           51.12534752            8.53001835
+ 64  0.000        42.14706074           50.27832333            8.13126259
+128  0.000        42.03665702           50.06939679            8.03273977
+256  0.000        42.00915711           50.01733935            8.00818224
+ 32  0.125        50.39496894           43.32636266           -7.06860628
+ 64  0.125        50.08530267           42.34012301           -7.74517966
+128  0.125        50.01843482           42.08762157           -7.93081325
+256  0.125        50.00391804           42.02257648           -7.98134156
+python3 notes/checks/peaks.py
+Discrepancies for W, W' and W'' divided by 1+absolute value, at rho=64.
+Spacing 0.0004 [3.58125535e-12 3.25269522e-08 6.52092401e-05]
+Spacing 0.0030 [2.54077929e-13 9.98699968e-10 1.38062123e-07]
+Spacing 0.0100 [1.52987008e-09 7.62035732e-07 1.45483167e-04]
+Reduced integrals only at p=1/2. Columns other than beta and rho are centered as follows.
+rho(rho-v_m)/2-L, rho^2(1-max W)/2-L, W''(v_m), rho(rho/2-v_-)/2, rho(v_+-rho)/2.
+L=log(rho^2/2). The last three columns refer to derivatives or roots in v.
+beta    rho       location       height       curvature       left          right
+-3.50    64    0.01754357    0.01927525   -0.49727591    1.99612387    0.00055310
+-3.50   128    0.00586480    0.00629367   -0.49923576    1.99902534    0.00013756
+-3.50   256    0.00189661    0.00200354   -0.49978790    1.99975598    0.00003435
+-3.50   512    0.00059662    0.00062333   -0.49994169    1.99993897    0.00000858
+     limit     0.00000000    0.00000000   -0.50000000    2.00000000    0.00000000
+-1.00    64    0.00724644    0.00773998   -0.49789182    1.99612387    0.00146568
+-1.00   128    0.00287963    0.00300209   -0.49938875    1.99902534    0.00036626
+-1.00   256    0.00104562    0.00107617   -0.49982607    1.99975598    0.00009156
+-1.00   512    0.00035752    0.00036515   -0.49995123    1.99993897    0.00002289
+     limit     0.00000000    0.00000000   -0.50000000    2.00000000    0.00000000
+-0.40    64    0.00523785    0.00543515   -0.49803930    1.99612387    0.00123010
+-0.40   128    0.00227735    0.00232633   -0.49942544    1.99902534    0.00030759
+-0.40   256    0.00086981    0.00088203   -0.49983523    1.99975598    0.00007690
+-0.40   512    0.00030724    0.00031029   -0.49995352    1.99993897    0.00001923
+     limit     0.00000000    0.00000000   -0.50000000    2.00000000    0.00000000
+ 1.00    64    0.00320569   -0.99954762   -0.49813810    3.99226260    0.00048603
+ 1.00   128    0.00153266   -0.99932390   -0.49944995    3.99805162    0.00012193
+ 1.00   256    0.00062450   -0.99963184   -0.49984134    3.99951202    0.00003051
+ 1.00   512    0.00023111   -0.99984354   -0.49995505    3.99987795    0.00000763
+     limit     0.00000000   -1.00000000   -0.50000000    4.00000000    0.00000000
+ 2.25    64    0.00229205   -2.25252096   -0.49813910    6.48745676   -0.00020201
+ 2.25   128    0.00109226   -2.25049091   -0.49945002    6.49683581   -0.00004982
+ 2.25   256    0.00046150   -2.25002935   -0.49984135    6.49920715   -0.00001241
+ 2.25   512    0.00017715   -2.24996935   -0.49995505    6.49980167   -0.00000310
+     limit     0.00000000   -2.25000000   -0.50000000    6.50000000    0.00000000
+Maximum absolute change of the displayed quantities on quadrature refinement 2.66e-15
+python3 notes/checks/clock.py
+First three derivatives of the linear level shift, velocity and acceleration differences, and passage signs verified.
+Critical heat transport and the steep defect including its sign verified.
+python3 notes/checks/passage_values.py
+Critical widths, mesh sensitivity 0.012350. Max timing errors for 30 events [5.861538 1.028323 0.512729]
+Steep passages, mesh sensitivity 0.023310. Corrected amplitude offsets ['-19.61', '20.56']
+Section 23.4, 26 signed event values and two mesh bounds matched.

@@ -1,0 +1,253 @@
+\section{Frozen waves and comparison at equal heights}\label{sec:waves}
+
+We now connect the two functions $a,c_*$ in the partition
+rule to \eqref{eq:pde}. We construct the least wave by evolution
+from a step. The same comparison that identifies this wave will
+give one of the bounds for the velocity of a front with rough
+initial data.
+
+\subsection{The spatial derivative at a level}
+On any decreasing part of the solution with $u_x<0$ use
+\[
+ U(y)=\frac{1}{1+\e^y},\qquad J=U(1-U),\qquad E=1-2U .
+\]
+Define $x(t,y)$ there by $u(t,x(t,y))=U(y)$ and set
+\[
+ p(t,y)=\frac1{x_y(t,y)}
+        =\frac{-u_x(t,x(t,y))}{J(y)} .
+\]
+We evaluate $g,g_u$ at $(t/T,U(y))$ unless specified otherwise.
+Here $U'=-J$ and $E'=2J$. Since $u_{xx}=J(Ep^2-pp_y)$
+and $p_t=-p^2(x_t)_y$,
+\begin{align}
+ x_t&=-p_y+Ep+g/p, \label{eq:x}\\
+ p_t&=p^2p_{yy}+(g-Ep^2)p_y+p(g_u-2p^2)J. \label{eq:p}
+\end{align}
+Spatial differentiation and inversion at positive times are
+justified by interior parabolic regularity in \eqref{eq:g}.
+We will use bounds independent of the initial trace.
+
+\begin{lemma}\label{lem:p}
+At $t\ge1$, for $v=u$ or $1-u$ with $0<v<1$,
+\begin{equation}\label{eq:grad}
+ |v_x|\le C v\sqrt{1+|\log v|},\qquad
+ |p(t,y)|\le C\sqrt{1+|y|}\quad\text{where defined}.
+\end{equation}
+The solution from $\1_{(-\infty,0]}$ has $p\ge m>0$ at all
+heights for $t>0$. Its slope $-u_x$ at a given height dominates
+that of any other solution with initial values in $[0,1]$
+at every occurrence of that height at the same time.
+The estimates include any frozen equation.
+\end{lemma}
+
+\begin{proof}
+We prove the gradient bound first. We then compare slopes with
+a fixed function of height and with the solution from a step.
+
+\head{Step 1. Heat estimates.}
+Write $G_h(x)=(4\pi h)^{-1/2}\exp(-x^2/(4h))$.
+For $0\le V\le1$, $0<b\le1$ and $G_h*V(x)\le b$,
+\begin{equation}\label{eq:heatgrad}
+ |G'_h|*V(x)\le C h^{-1/2} b\sqrt{1+|\log b|}.
+\end{equation}
+Split the integral at distance $2\sqrt{h(1+|\log b|)}$
+and integrate the outer Gaussian derivative. Since
+$|v_t-v_{xx}|\le C v$, comparison gives
+$G_h*v(t-h)\le\e^{Ch}v(t)$ for $0<h\le t$. Differentiating
+the heat formula over one time unit and using \eqref{eq:heatgrad}
+with $b=\min(1,\e^{Ch}v(t,x))$ gives \eqref{eq:grad}, since
+$h^{-1/2}$ is integrable. For $p$ take the smaller of $u$ and
+$1-u$.
+\head{Step 2. A positive lower bound for the step.}
+By comparison with translates and the strong maximum principle
+the step evolves into a strictly decreasing profile with $u_x<0$
+and end states $1,0$. For $F$ smooth and positive on $(0,1)$,
+the difference $w=-u_x-F(u)$ satisfies
+\begin{equation}\label{eq:defect}
+ w_t-w_{xx}=[f_u+F''(w+2F)]w+
+              F^2\big[(f/F)_u+F''\big].
+\end{equation}
+Take $F=\delta F_0$ where $F_0(u)=u(1-u)\e^{-Lu}$.
+By compactness and the condition at $a=0$ in \eqref{eq:g}
+we can choose $L>0$ with $\min(g_u+Lg)>0$.
+Then $(f/F_0)_u=\e^{Lu}(g_u+Lg)$, so the last term of
+\eqref{eq:defect} is nonnegative for small fixed $\delta>0$.
+The coefficient of $w$ is $O(1+t^{-1/2})$ near zero by the heat
+formula. For $\tau>0$, comparison therefore gives
+$w_-(t)\le C_t G_{t-\tau}*w_-(\tau)$ with $C_t$ independent of
+$\tau<t$. Since $w_-(\tau)\le F(u(\tau))\to0$ almost everywhere
+as $\tau\downarrow0$, we have $p\ge\delta\e^{-L}$.
+
+\head{Step 3. Comparison at equal height.}
+Translate the two solutions so that they agree at an observation
+point. Their difference, step solution first, solves a linear
+heat equation with bounded potential. Evolve the positive and
+negative parts of the initial difference separately with this
+potential, obtaining $v_+$ and $v_-$. Initially the positive
+support is to the left of the negative one. Thus
+\[
+ v_+(t,x_1)v_-(t,x_2)-v_+(t,x_2)v_-(t,x_1)\ge0
+ \qquad(x_1<x_2).
+\]
+Indeed this determinant solves the heat equation in the
+half-plane with potential the sum of the two potentials.
+It vanishes on the diagonal and has nonnegative initial data.
+At equality of the solutions, $v_+=v_-$ there. If both are
+positive, taking the derivative in $x_2$ at the diagonal gives
+$(v_+-v_-)_x\le0$. Otherwise both vanish identically by positivity
+of heat evolution.
+\end{proof}
+
+We record the compactness used below. On an inverse branch
+with $p\ge m>0$, $|y|\le K$ and $t\ge2$, one has
+\begin{equation}\label{eq:invertbound}
+ x_t=\frac{u_{xx}+f}{-u_x},\qquad
+ p_y=Ep-\frac{u_{xx}}{pJ},\qquad
+ |x_t|+|p_y|\le C(K,m).
+\end{equation}
+Indeed $-u_x=pJ\ge m\min_{[-K,K]}J$.
+Interior parabolic estimates on backward cylinders give common
+local H\"older bounds for $u_x,u_{xx}$ by \eqref{eq:g} and
+$0\le u\le1$. Since $x_y=1/p$ and $x_t$ are bounded,
+$p=-u_x/J$ and $p_y$ are locally equicontinuous in $(t,y)$.
+Thus time translates of $p$ and $p_y$ are locally precompact
+on any common strip of this kind.
+
+\subsection{The least speed and the two spatial roots}
+For a frozen wave the inverse height moves at constant speed.
+Write $P(y)=1/x_y=-W'(x(t,y)-ct)/J(y)$ for the normalized
+slope of $W(x-ct)$. By \eqref{eq:x},
+\begin{equation}\label{eq:ode}
+ P'=EP+g(s,U)/P-c .
+\end{equation}
+Conversely, a bounded positive solution on $\R$ gives a wave
+by inverting $z=\int_0^y P^{-1}$ and setting $W(z)=U(y)$.
+For $c\ge2\sqrt{a(s)}$ write
+\[
+ \nu_\pm(s,c)=\tfrac12\big(c\pm\sqrt{c^2-4a(s)}\big).
+\]
+
+\begin{lemma}\label{lem:frozen}
+There is a positive continuous speed $c_*(s)\ge2\sqrt{a(s)}$
+such that \eqref{eq:tw} has a decreasing solution precisely for
+$c\ge c_*(s)$. This solution is unique. The slopes
+$P(s,c,\cdot)$ depend continuously on $(s,c)$ in $C^1_{\loc}$
+and decrease strictly with $c$ at each height. They have limits
+\begin{equation}\label{eq:proots}
+ \begin{aligned}
+ P(-\infty)&=\tfrac12\big(\sqrt{c^2+4g(s,1)}-c\big),\\
+ P(+\infty)&=
+ \begin{cases}
+ \beta_*(s):=\nu_+(s,c_*),&c=c_*(s),\\
+ \nu_-(s,c),&c>c_*(s).
+ \end{cases}
+ \end{aligned}
+\end{equation}
+For $a(s)>0$ and $c>c_*(s)$ the convergence at both ends,
+including that of $P'$ to zero, is exponential.
+The least wave has $P_*(s,y):=P(s,c_*(s),y)\ge m>0$
+uniformly. For any initial traces in $[0,1]$ and $t/T\to s>0$
+as $T\to\infty$,
+\begin{equation}\label{eq:stepup}
+ -u_x(t,x)/J(y)\le P_*(s,y)+o(1)\qquad
+ \text{where }u(t,x)=U(y)
+\end{equation}
+uniformly for $y$ in compact intervals.
+\end{lemma}
+
+\begin{proof}
+We construct the least wave first and use it to solve the
+slope equation at other speeds.
+
+\head{Step 1. The autonomous step.}
+Freeze at $s$. Comparing the step solution after any positive
+time with a new step by Lemma~\ref{lem:p} shows that its slope
+at fixed height is nonincreasing in time. By \eqref{eq:invertbound}
+and the ensuing compactness, it converges locally in $C^1$
+in $y$ to some $P_*\ge m$. Every sequence of late time
+translates gives this stationary limit. Passing to the
+limit in $(1/p)_t=(x_t)_y$ in distributions and using
+\eqref{eq:x} gives \eqref{eq:ode} with some constant $c_*$,
+uniformly bounded by the estimate on $x_t$ in
+\eqref{eq:invertbound} at $y=0$.
+
+Every decreasing wave has strictly negative derivative at
+interior heights by its equation, and slope at most $P_*$
+by comparison with the step. All these slopes, including
+$P_*$, are bounded. In fact at large $P$ far to the right,
+\eqref{eq:ode} implies $P'\ge P/4$ and hence exponential growth,
+contrary to \eqref{eq:grad}. Far to the left the same argument
+backwards uses $P'\le-P/4$. Very small positive slopes far
+left would reach zero in finite backward distance since
+$g(s,1)>0$. The only possible left limit is the first root
+in \eqref{eq:proots}. To see existence, on any compact positive
+interval avoiding the zeros of the limiting right hand side of
+\eqref{eq:ode}, $P'$ eventually has fixed sign and is bounded
+away from zero. A repeated crossing or a limit inside that
+interval is impossible. Since the left root decreases with
+$c$, comparison with $P_*$ gives $c\ge c_*$. The same argument
+at the right end for $P_*\ge m$ gives a positive root of
+$P+a/P=c_*$. In particular $c_*>0$ and $c_*\ge2\sqrt a$.
+\head{Step 2. Other speeds.}
+Whenever a bounded positive $Q$ satisfies
+$Q'\ge EQ+g/Q-c$, solve \eqref{eq:ode} from $P(-N)=Q(-N)$.
+The trajectory stays below $Q$ and away from zero locally since
+$P'\ge1$ at sufficiently small $P$ on each bounded interval.
+This gives local lower bounds independent of $N$ a unit distance
+after entry into a slightly larger interval. Compactness as
+$N\to\infty$ gives a wave. In particular take $Q=P_*$ for
+$c>c_*$. For $g=a>0$, $Q=\sqrt a$ works at $2\sqrt a$, as
+used in Figure~\ref{fig:prefix}. Two bounded positive solutions for
+the same speed satisfy
+\[
+ (P_1-P_2)'=\left(E-\frac{g}{P_1P_2}\right)(P_1-P_2).
+\]
+The coefficient is at most $-1/2$ far left, so any nonzero
+difference would grow without bound as $y\to-\infty$.
+For $c_1<c_2$ we have $P_1>P_2$ far left by \eqref{eq:proots}.
+At a first intersection $(P_1-P_2)'=c_2-c_1>0$, which is
+impossible.
+
+For $a>0$ we have $g(s,U)\ge a/2$ far right, so $P'\ge1$
+there at sufficiently small slopes. This excludes small
+slopes as $y\to+\infty$. For $a=0$ the value zero is an additional possible
+limit by the crossing argument of Step~1. The larger root
+increases strictly above $c_*$, so the ordering excludes it at
+every larger speed. If the least wave had the smaller distinct
+root, we would have $a>0$. Take $b$ strictly between the two
+roots and $Y$ so large that $P_*(Y)<b$ and $Eb+g/b-c_*<0$
+with a uniform margin for $y\ge Y$. For $c$ slightly below
+$c_*$ the bounded solution from the left still reaches $Y$
+below $b$. Indeed on a far left half-line a common compact
+interval of positive slopes is invariant for all nearby speeds.
+Compactness and uniqueness there give continuous dependence
+at its right endpoint, followed by ordinary continuous dependence
+up to $Y$. The constant $b$ bounds this solution thereafter,
+contradicting minimality. This proves \eqref{eq:proots}.
+At a distinct positive smaller root the derivative of the
+limiting field is negative. Variation of constants for the
+difference from that root, with coefficient bounded above by
+a negative constant and forcing $O(\e^{-y})$, gives exponential
+convergence. At the left root integrate from $-\infty$ with
+forcing $O(\e^y)$. Equation \eqref{eq:ode} gives the derivative
+estimates.
+
+\head{Step 3. Variation of the reaction.}
+For $s_j\to s$ any subsequential limit of least speeds gives
+a wave at $s$. Indeed $m\le P_*(s_j,y)\le C\sqrt{1+|y|}$
+by Lemma~\ref{lem:p}, so \eqref{eq:ode} gives local compactness.
+The limiting solution is bounded by the two growth
+contradictions of Step~1. Thus $c_*$ is lower
+semicontinuous. For any $\eta>0$, $P_*(s,\cdot)$ is an upper
+function as in Step~2 with $g(s_j,U)$ and speed $c_*(s)+\eta$
+for large $j$. This proves continuity. For $c_j\to c$ with
+$c_j\ge c_*(s_j)$ the slopes are bounded above by
+$P_*(s_j,\cdot)$ and locally bounded below by the small-slope
+estimate in Step~2. By \eqref{eq:ode} and uniqueness they
+converge in $C^1_{\loc}$ to $P(s,c,\cdot)$.
+Finally compare over the last $R$ physical time units with a
+fresh step. For fixed $R$ this step solution converges with
+its first spatial derivative at elapsed time $R$ to the
+autonomous step at $s$, by the heat formula and interior
+regularity. Taking $R\to\infty$ gives \eqref{eq:stepup}.
+\end{proof}

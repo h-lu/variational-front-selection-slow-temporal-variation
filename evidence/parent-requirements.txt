@@ -1,0 +1,5 @@
+# Versions used for the bytewise reproduction in this project (CPython 3.14.4).
+numpy==2.5.2
+scipy==1.18.0
+sympy==1.14.0
+matplotlib==3.11.1

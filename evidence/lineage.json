@@ -1,0 +1,147 @@
+{
+  "archived_reference_files": {
+    "code/branches.py": "1bc9a5f45447b0d6cc398879cff69e196c208fc405c22da36007dbd361d3e0b5",
+    "code/front.py": "c206bfce9363b71a201202b83a7ad7ba957835e8a7c3734acc7b518a8a6c2ed4",
+    "code/reproduce.py": "b2e1e268b3b67cffc5e14e7cf3a3459e509b069148eacb924d2792155191c37e",
+    "data/branch_grids.csv": "500edf52b6133194366e22a8e82bf306a03c0583549417a190f2308486811d0e",
+    "data/branch_levels.csv": "24240c99c6b9bac0430a089aac17f769ebee60e4eacf4720a70b02732b714538",
+    "data/branch_limits.csv": "db221bb0f420ab55819e982d3ef16d39e987125bb8269c095c13840b832d8d1b",
+    "data/branch_waves.csv": "f159cbffd40a7313f7f480c634625ec4332732f96375c8c84ed74556e17dae40",
+    "notes/checks/audit.txt": "e81a9c67b5a71bb209a70ea7c74cb3c5163fa21ba53d686bcd48f2332872fd5a",
+    "notes/checks/comparison.txt": "80414a1dbd8c4566d87c1105a6902cdb7212deacecd147f583c3492c9e560a78",
+    "notes/checks/generated.sha256": "d2390b4f6abb68967540e0a004236e03620a4ca97a28ec32cb82a5227d90ab57",
+    "notes/checks/generators.sha256": "bc4a4253fba733facffb3158413601445e9defb03fc88e5c83201a61a7e87ba0",
+    "requirements.txt": "89875536962eb6f64448928464df35f77f0e51aa85f5b0132e6482ec88e8bf11"
+  },
+  "historical_clean_calculation": {
+    "directory_in_parent": "build/reproduction-eu4l7ifo",
+    "driver": "code/reproduce.py",
+    "entry_point": "code/branches.py",
+    "files_also_identical_in_archive": [
+      "code/branches.py",
+      "code/front.py",
+      "data/branch_grids.csv",
+      "data/branch_levels.csv",
+      "data/branch_limits.csv",
+      "data/branch_waves.csv",
+      "code/reproduce.py"
+    ],
+    "log_sha256": "9bdcb41e0c141797d10cc55d81786be58bd2d19edc05df2933d4a17a2ea472c6"
+  },
+  "inventory_sha256": "7b643691bf53383d1cf7c81ed249e0aea71548d4d4ced22c1e521f8bf27231df",
+  "parent": {
+    "frozen/Nagumo-ramp-37p.pdf": "bc7cece10d1701d2d6cfc9be5bf834e43449c5a4525b1f65520255d28a33e325",
+    "frozen/Nagumo-ramp-source.zip": "e7db2adcce2145feb0ff6675dadf5a1cbae6d9250bcc6a55cf1540de044de7ea",
+    "frozen/ORIGINAL-OBJECTIVE.md": "f545669e1986d88eee199ac40a4c9767085a8fda01bff7a80496c20c9f5a1cd0",
+    "handoff/Front-selection.pdf": "13d3c288458a7676f1cd903bb167d860afa44fb0f48b34737cdb626d0b08eb52",
+    "handoff/Guide.zh.html": "48843f33660f169da853238d7d58ea52ec6d6848b7185223782bae24a6d2ab26",
+    "handoff/Nagumo-strengthening-private.zip": "c0dcdbd8b2799525f83d5759b99a3cb6af20d19e8b2552594bb500ad58b354bb",
+    "work/checkpoints/22-corrections.tar.gz": "82c58e208707c8892839105619e9046e969cbb157f42a882b7a37a50a2099ec9",
+    "work/checkpoints/70-private-handoff.tar.gz": "d0e50097b99ec6c1a50f263d15756e975d169736c79f09dfbed5f33a397ac81a"
+  },
+  "portable_record": {
+    "coverage": {
+      "grids": {
+        "columns": [
+          "kappa",
+          "T",
+          "dx",
+          "dt",
+          "left",
+          "right",
+          "cut",
+          "min_u",
+          "max_u",
+          "left_deficit",
+          "last_nonlinear"
+        ],
+        "key_fields": [
+          "kappa",
+          "T",
+          "dx",
+          "dt"
+        ],
+        "rows": 12,
+        "sorted_keys_sha256": "7469614abb4d737506c051617d30a44c73861354292f315285021442e9835999"
+      },
+      "levels": {
+        "columns": [
+          "kappa",
+          "T",
+          "dx",
+          "dt",
+          "s",
+          "d",
+          "r",
+          "cb",
+          "position_gap",
+          "speed_gap",
+          "slope",
+          "limiting_position_gap",
+          "limiting_speed_gap"
+        ],
+        "key_fields": [
+          "kappa",
+          "T",
+          "dx",
+          "dt",
+          "s"
+        ],
+        "rows": 1152,
+        "sorted_keys_sha256": "d03a7ed71a67e86608f81ae1b669b8a9f73df346e1249ecb3901e018d54ba615"
+      },
+      "limits": {
+        "columns": [
+          "kappa",
+          "s",
+          "d",
+          "r",
+          "position_gap",
+          "speed_gap"
+        ],
+        "key_fields": [
+          "kappa",
+          "s"
+        ],
+        "rows": 1504,
+        "sorted_keys_sha256": "ad5d14873eba6b64104b11cc38e29c997f6e348548fdf4c8366a3aff1069cea4"
+      },
+      "waves": {
+        "columns": [
+          "kappa",
+          "s",
+          "b",
+          "B",
+          "p_half",
+          "residual",
+          "shooting_delta",
+          "spline_delta"
+        ],
+        "key_fields": [
+          "kappa",
+          "s"
+        ],
+        "rows": 387,
+        "sorted_keys_sha256": "d94a055c38df55c084f407bd95b82e6397ee48b7a2912982d5f7a7a5336b3f06"
+      }
+    },
+    "driver_sha256": "b2e1e268b3b67cffc5e14e7cf3a3459e509b069148eacb924d2792155191c37e",
+    "files": {
+      "code/branches.py": "1bc9a5f45447b0d6cc398879cff69e196c208fc405c22da36007dbd361d3e0b5",
+      "code/front.py": "c206bfce9363b71a201202b83a7ad7ba957835e8a7c3734acc7b518a8a6c2ed4",
+      "data/branch_grids.csv": "500edf52b6133194366e22a8e82bf306a03c0583549417a190f2308486811d0e",
+      "data/branch_levels.csv": "24240c99c6b9bac0430a089aac17f769ebee60e4eacf4720a70b02732b714538",
+      "data/branch_limits.csv": "db221bb0f420ab55819e982d3ef16d39e987125bb8269c095c13840b832d8d1b",
+      "data/branch_waves.csv": "f159cbffd40a7313f7f480c634625ec4332732f96375c8c84ed74556e17dae40"
+    },
+    "group_sha256": {
+      "algorithm": "be63aae997ed65248974ddeb78290d7867fb650bff1398f7cc35cc1baff4e38f",
+      "coverage": "b2c1ec05c85e34fb000e998e08962464a71d4902c2b0dd0b693ac41d3ec22795",
+      "dependencies": "25a4041021beb12330c467acfe8c76d492f6974857ca744d2bd96d3a1c433ba9",
+      "historical_checks": "9645cd00d660e0a182dd2b81f224075e61d5ff60c5828f8438d33d55ea38c645",
+      "numerical_inputs": "20b4bcb35283aa84f1649110df0b72f699a0d4ea3ed6c18bd9aedc347bda7b27",
+      "outputs": "6b28a71394c647d1cfafcb1417cdc95e8aca150fd02ffc69094f237497bf41fc"
+    },
+    "inputs_json_sha256": "86b4731758c6a50af55cb5e8cd743a8eee25f7655555bdb05de87675d970aa44"
+  }
+}
