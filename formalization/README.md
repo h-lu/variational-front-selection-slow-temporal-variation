@@ -4,7 +4,7 @@ This project formalizes the main mathematical results and important supporting s
 
 - **69 of 69 frozen targets locally proved:** 24 numbered results and 45 supporting propositions. Exact Challenge/Solution declaration types were checked; proof-side holes: zero.
 - **Local checks:** 376 separate Lean kernel replays; Con-Ron independently accepted 57,748 declarations of the joint export. The proofs use only `propext`, `Quot.sound` and `Classical.choice`.
-- The public official Palomar mechanical comparison uses 36 groups, an immutable workflow revision, and all 69 target names. The first official run is pending: no registry registration or official success is claimed.
+- The public official Palomar mechanical comparison uses 36 groups, an immutable workflow revision, and all 69 target names. The [original run](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52438052043) accepted 24 groups (48 targets); the [targeted re-verification](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52459227655) accepted the remaining 12 groups (21 targets). All 36 successful mechanical reports match the exact current Challenge, Solution, comparator, metadata and license blobs; Con-Ron and NanoDa accepted each group. No registry registration is claimed.
 
 [Theorem-to-paper map](theorem-map.tsv) · [Comparator configurations](comparators/) · [Verification workflow](../.github/workflows/lean.yml)
 

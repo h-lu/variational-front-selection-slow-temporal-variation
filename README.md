@@ -122,9 +122,9 @@ The reprint reuses the four verified CSV tables and regenerates the figures and 
 
 ## Lean formalization
 
-[![Lean official verification](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/workflows/lean.yml)
+[![Lean official verification: 69/69](https://img.shields.io/badge/Lean%20official%20verification-69%2F69-brightgreen)](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52459227655)
 
-The [Lean 4 formalization](formalization/) contains **69 locally verified theorem and support declarations** (24 numbered results and 45 supporting propositions), covering the PDE model and its variational front-selection conclusions. All proof-side targets are complete; 376 individual Lean kernel replays passed and independent Con-Ron accepted 57,748 declarations. The official mechanical verification is pending, with 36 comparator groups and all 69 targets.
+The [Lean 4 formalization](formalization/) contains **69 locally verified theorem and support declarations** (24 numbered results and 45 supporting propositions), covering the PDE model and its variational front-selection conclusions. All proof-side targets are complete; 376 individual Lean kernel replays passed and independent Con-Ron accepted 57,748 declarations. All **69 targets have passed official mechanical verification** in 36 groups: [24 groups / 48 targets](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52438052043) at the original source commit, and the [12 repaired comparator groups / 21 targets](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52459227655) at the repaired source commit. The original proof sources and paper are unchanged. Both independent kernels (Con-Ron and NanoDa) accepted all 36 verified groups; no registry registration is claimed.
 
 [Exact theorem map](formalization/theorem-map.tsv) · [Pinned Lean project](formalization/lakefile.toml) · [License scope](LICENSE-SCOPE.md)
 
