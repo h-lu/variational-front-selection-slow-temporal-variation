@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Power",
+  "solution_module": "Solutions.Power",
+  "theorem_names": [
+    "FrontSelection.power_ramp"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

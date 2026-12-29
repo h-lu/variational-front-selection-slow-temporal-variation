@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Noncubic",
+  "solution_module": "Solutions.Noncubic",
+  "theorem_names": [
+    "FrontSelection.cubic_branch",
+    "FrontSelection.proposition_A_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

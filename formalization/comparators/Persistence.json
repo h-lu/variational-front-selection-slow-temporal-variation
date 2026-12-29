@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Persistence",
+  "solution_module": "Solutions.Persistence",
+  "theorem_names": [
+    "FrontSelection.corollary_10_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

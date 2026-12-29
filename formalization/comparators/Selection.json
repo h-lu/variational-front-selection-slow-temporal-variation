@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Selection",
+  "solution_module": "Solutions.Selection",
+  "theorem_names": [
+    "FrontSelection.theorem_2_3",
+    "FrontSelection.step_selection"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Exterior",
+  "solution_module": "Solutions.Exterior",
+  "theorem_names": [
+    "FrontSelection.proposition_7_2",
+    "FrontSelection.lemma_7_3",
+    "FrontSelection.heat_approximation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

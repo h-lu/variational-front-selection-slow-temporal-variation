@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Transfer",
+  "solution_module": "Solutions.Transfer",
+  "theorem_names": [
+    "FrontSelection.slope_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

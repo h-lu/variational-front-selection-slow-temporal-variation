@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Kato",
+  "solution_module": "Solutions.Kato",
+  "theorem_names": [
+    "FrontSelection.reciprocal_equation",
+    "FrontSelection.lemma_8_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

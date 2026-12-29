@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Signs",
+  "solution_module": "Solutions.Signs",
+  "theorem_names": [
+    "FrontSelection.proposition_9_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

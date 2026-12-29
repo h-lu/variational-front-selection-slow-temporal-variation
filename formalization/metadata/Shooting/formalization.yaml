@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: A variational law for front selection under slow temporal variation
+  description: Exact PDE front selection, variational costs, arrival times, spatial
+    profiles, and sharp examples for a slowly varying monostable reaction–diffusion
+    equation.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.AP
+  - math.DS
+  msc2020:
+  - 35K57
+  - 35B40
+sources:
+- title: A variational law for front selection under slow temporal variation
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/variational-front-selection-slow-temporal-variation/blob/54da46bc44d28cb712ea803958d75aaa193e9240/Front-selection-illustrated.pdf
+  note: 37-page manuscript, fixed edition.
+status:
+  scope: 2 of 69 frozen theorem and support declarations in group Shooting.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: Proof-side status. Challenge has intentional placeholders. Exact local declaration
+    types and proofs checked; protected official verification pending.
+  main_results:
+  - declaration: FrontSelection.shooting_inverse
+    file: Solutions/Shooting.lean
+    sorry_count: 0
+    comparator_config: comparators/Shooting.json
+  - declaration: FrontSelection.shooting_contraction
+    file: Solutions/Shooting.lean
+    sorry_count: 0
+    comparator_config: comparators/Shooting.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3 Astra
+    tool_setup: Lean 4.36.0 and pinned Mathlib; local LeanChecker and Con-Ron.
+  notes: AI-assisted statement alignment, proof development and independent semantic
+    audit.
+alignment:
+  namespace: FrontSelection
+  statements:
+  - source: (A.3)–(A.4) ShootingInverse
+    lean: FrontSelection.shooting_inverse
+    module: Solutions.Shooting
+    status: proved
+  - source: (A.5), proof of Proposition A.1 ShootingContraction
+    lean: FrontSelection.shooting_contraction
+    module: Solutions.Shooting
+    status: proved
+review:
+  status: Independent semantic audit and local proof verification complete; official
+    mechanical verification pending.
+  notes: 69 exact frozen targets, 376 separate Lean kernel replays, independent Con-Ron
+    accepted 57,748 declarations.

@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Launch",
+  "solution_module": "Solutions.Launch",
+  "theorem_names": [
+    "FrontSelection.linear_derivatives",
+    "FrontSelection.proposition_9_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

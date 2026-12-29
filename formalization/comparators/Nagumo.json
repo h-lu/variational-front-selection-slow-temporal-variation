@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Nagumo",
+  "solution_module": "Solutions.Nagumo",
+  "theorem_names": [
+    "FrontSelection.exact_nagumo",
+    "FrontSelection.theorem_10_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Exposed",
+  "solution_module": "Solutions.Exposed",
+  "theorem_names": [
+    "FrontSelection.lemma_6_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

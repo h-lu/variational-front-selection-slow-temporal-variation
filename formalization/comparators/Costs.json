@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Costs",
+  "solution_module": "Solutions.Costs",
+  "theorem_names": [
+    "FrontSelection.mass_facts",
+    "FrontSelection.fixed_costs",
+    "FrontSelection.mass_length"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

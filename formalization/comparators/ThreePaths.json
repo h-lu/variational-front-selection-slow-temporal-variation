@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.ThreePaths",
+  "solution_module": "Solutions.ThreePaths",
+  "theorem_names": [
+    "FrontSelection.corollary_9_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

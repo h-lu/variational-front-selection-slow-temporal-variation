@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Core",
+  "solution_module": "Solutions.Core",
+  "theorem_names": [
+    "FrontSelection.finite_profile"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

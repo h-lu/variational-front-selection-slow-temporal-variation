@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Majorants",
+  "solution_module": "Solutions.Majorants",
+  "theorem_names": [
+    "FrontSelection.majorant_contacts",
+    "FrontSelection.lemma_3_1",
+    "FrontSelection.start_formula"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

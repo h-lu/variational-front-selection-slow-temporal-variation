@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Seeds",
+  "solution_module": "Solutions.Seeds",
+  "theorem_names": [
+    "FrontSelection.lemma_5_1",
+    "FrontSelection.sine_estimate",
+    "FrontSelection.linear_seed"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

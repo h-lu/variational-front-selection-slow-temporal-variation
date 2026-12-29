@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Subcost",
+  "solution_module": "Solutions.Subcost",
+  "theorem_names": [
+    "FrontSelection.subsequence_cost"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

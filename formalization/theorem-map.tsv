@@ -1,0 +1,70 @@
+paper	proposition	name	challenge	solution	config
+§2.1 (2.1)–(2.3)	CauchyProblem	FrontSelection.cauchy_problem	Challenges/Cauchy.lean	Solutions/Cauchy.lean	comparators/Cauchy.json
+§2.1, meaning of the mild trace	TraceRecovery	FrontSelection.trace_recovery	Challenges/Cauchy.lean	Solutions/Cauchy.lean	comparators/Cauchy.json
+§2.2 before Definition 2.2	LinearPropagation	FrontSelection.linear_propagation	Challenges/Cauchy.lean	Solutions/Cauchy.lean	comparators/Cauchy.json
+§2.1 change of time after (2.2)	DiffusionClock	FrontSelection.diffusion_clock	Challenges/Clock.lean	Solutions/Clock.lean	comparators/Clock.json
+Definition 2.1, (2.4) and adjacent bounds	MassFacts	FrontSelection.mass_facts	Challenges/Costs.lean	Solutions/Costs.lean	comparators/Costs.json
+§2.1 after Definition 2.1	FixedCosts	FrontSelection.fixed_costs	Challenges/Costs.lean	Solutions/Costs.lean	comparators/Costs.json
+§2.1 after Definition 2.1	MassLength	FrontSelection.mass_length	Challenges/Costs.lean	Solutions/Costs.lean	comparators/Costs.json
+Theorem 2.3	Selection	FrontSelection.theorem_2_3	Challenges/Selection.lean	Solutions/Selection.lean	comparators/Selection.json
+§1.1, step consequence of Theorem 2.3	StepSelection	FrontSelection.step_selection	Challenges/Selection.lean	Solutions/Selection.lean	comparators/Selection.json
+Theorem 2.3 under pointwise cost convergence	SingleCostLimit	FrontSelection.single_cost_limit	Challenges/Limits.lean	Solutions/Limits.lean	comparators/Limits.json
+(3.1), §3.1	MajorantContacts	FrontSelection.majorant_contacts	Challenges/Majorants.lean	Solutions/Majorants.lean	comparators/Majorants.json
+Lemma 3.1	SlopeCap	FrontSelection.lemma_3_1	Challenges/Majorants.lean	Solutions/Majorants.lean	comparators/Majorants.json
+(3.3), (3.5), (3.6), (3.10)	StartFormula	FrontSelection.start_formula	Challenges/Majorants.lean	Solutions/Majorants.lean	comparators/Majorants.json
+Lemma 3.2	Trimming	FrontSelection.lemma_3_2	Challenges/Geometry.lean	Solutions/Geometry.lean	comparators/Geometry.json
+Proposition 3.3	ArrivalLaw	FrontSelection.proposition_3_3	Challenges/Geometry.lean	Solutions/Geometry.lean	comparators/Geometry.json
+(3.7)–(3.8)	CutIdentity	FrontSelection.cut_identity	Challenges/Cuts.lean	Solutions/Cuts.lean	comparators/Cuts.json
+(3.12)–(3.13)	SecantBounds	FrontSelection.secant_bounds	Challenges/Cuts.lean	Solutions/Cuts.lean	comparators/Cuts.json
+(4.4)	KernelGradient	FrontSelection.kernel_gradient	Challenges/Gradients.lean	Solutions/Gradients.lean	comparators/Gradients.json
+(4.5), (8.2)	SlopeIdentities	FrontSelection.slope_identities	Challenges/Gradients.lean	Solutions/Gradients.lean	comparators/Gradients.json
+Lemma 4.1	GradientAndStep	FrontSelection.lemma_4_1	Challenges/Gradients.lean	Solutions/Gradients.lean	comparators/Gradients.json
+(4.1), (4.2), (4.6)	InverseEquations	FrontSelection.inverse_equations	Challenges/Inversion.lean	Solutions/Inversion.lean	comparators/Inversion.json
+(4.6)	InverseBound	FrontSelection.inverse_bound	Challenges/Inversion.lean	Solutions/Inversion.lean	comparators/Inversion.json
+Lemma 4.2	FrozenWaves	FrontSelection.lemma_4_2	Challenges/Waves.lean	Solutions/Waves.lean	comparators/Waves.json
+§4.2 near (4.7), Lemma 4.2 step 2	SlopeReconstruction	FrontSelection.reconstruction	Challenges/Waves.lean	Solutions/Waves.lean	comparators/Waves.json
+Lemma 5.1	MassFilling	FrontSelection.lemma_5_1	Challenges/Seeds.lean	Solutions/Seeds.lean	comparators/Seeds.json
+(5.2)–(5.3)	SineEstimate	FrontSelection.sine_estimate	Challenges/Seeds.lean	Solutions/Seeds.lean	comparators/Seeds.json
+§5.2 after (5.3)	LinearSeed	FrontSelection.linear_seed	Challenges/Seeds.lean	Solutions/Seeds.lean	comparators/Seeds.json
+(5.4)	PushedEstimate	FrontSelection.pushed_estimate	Challenges/WaveSeeds.lean	Solutions/WaveSeeds.lean	comparators/WaveSeeds.json
+§5.2 after (5.4)	WaveSeed	FrontSelection.wave_seed	Challenges/WaveSeeds.lean	Solutions/WaveSeeds.lean	comparators/WaveSeeds.json
+Lemma 5.2	LowerBounds	FrontSelection.lemma_5_2	Challenges/Bounds.lean	Solutions/Bounds.lean	comparators/Bounds.json
+Lemma 5.3	UpperBound	FrontSelection.lemma_5_3	Challenges/Bounds.lean	Solutions/Bounds.lean	comparators/Bounds.json
+§§5.2–5.3, subsequences	BoundsOnSequences	FrontSelection.sequence_bounds	Challenges/Bounds.lean	Solutions/Bounds.lean	comparators/Bounds.json
+(5.14)	InteriorFilling	FrontSelection.interior_filling	Challenges/Bounds.lean	Solutions/Bounds.lean	comparators/Bounds.json
+(5.6)–(5.7)	TiltEstimate	FrontSelection.tilt_estimate	Challenges/Weights.lean	Solutions/Weights.lean	comparators/Weights.json
+(5.8)	TiltGap	FrontSelection.tilt_gap	Challenges/Weights.lean	Solutions/Weights.lean	comparators/Weights.json
+(7.7)	TerminalWeight	FrontSelection.terminal_weight	Challenges/Weights.lean	Solutions/Weights.lean	comparators/Weights.json
+(5.9)	CostAtOne	FrontSelection.cost_at_one	Challenges/Cutoff.lean	Solutions/Cutoff.lean	comparators/Cutoff.json
+(5.10), (5.13)	CutoffDecay	FrontSelection.cutoff_decay	Challenges/Cutoff.lean	Solutions/Cutoff.lean	comparators/Cutoff.json
+(5.11)–(5.12)	FiniteProfile	FrontSelection.finite_profile	Challenges/Core.lean	Solutions/Core.lean	comparators/Core.json
+Lemma 6.1	ExposedStart	FrontSelection.lemma_6_1	Challenges/Exposed.lean	Solutions/Exposed.lean	comparators/Exposed.json
+Theorem 6.2	FixedTrace	FrontSelection.theorem_6_2	Challenges/FixedTrace.lean	Solutions/FixedTrace.lean	comparators/FixedTrace.json
+§6.2 proof of Theorem 6.2 when the lower rate is zero	ZeroRate	FrontSelection.zero_rate	Challenges/Threshold.lean	Solutions/Threshold.lean	comparators/Threshold.json
+(6.4), threshold characterization	GainFormula	FrontSelection.gain_formula	Challenges/Threshold.lean	Solutions/Threshold.lean	comparators/Threshold.json
+(6.5)	IncreasingThreshold	FrontSelection.increasing_threshold	Challenges/Threshold.lean	Solutions/Threshold.lean	comparators/Threshold.json
+(7.1)–(7.3)	SubsequenceCost	FrontSelection.subsequence_cost	Challenges/Subcost.lean	Solutions/Subcost.lean	comparators/Subcost.json
+Lemma 7.1	ExteriorDuality	FrontSelection.lemma_7_1	Challenges/Dual.lean	Solutions/Dual.lean	comparators/Dual.json
+Proposition 7.2	ExteriorLaw	FrontSelection.proposition_7_2	Challenges/Exterior.lean	Solutions/Exterior.lean	comparators/Exterior.json
+Lemma 7.3	EdgeExponents	FrontSelection.lemma_7_3	Challenges/Exterior.lean	Solutions/Exterior.lean	comparators/Exterior.json
+(7.9)	RelativeHeatEstimate	FrontSelection.heat_approximation	Challenges/Exterior.lean	Solutions/Exterior.lean	comparators/Exterior.json
+Lemma 8.1	DecreasingStrip	FrontSelection.lemma_8_1	Challenges/Strip.lean	Solutions/Strip.lean	comparators/Strip.json
+(8.3)	EdgeSlope	FrontSelection.edge_slope	Challenges/Strip.lean	Solutions/Strip.lean	comparators/Strip.json
+Lemma 8.2	RightStrip	FrontSelection.lemma_8_2	Challenges/Strip.lean	Solutions/Strip.lean	comparators/Strip.json
+(8.5)	ReciprocalEquation	FrontSelection.reciprocal_equation	Challenges/Kato.lean	Solutions/Kato.lean	comparators/Kato.json
+Lemma 8.3	ReciprocalEstimate	FrontSelection.lemma_8_3	Challenges/Kato.lean	Solutions/Kato.lean	comparators/Kato.json
+§8.3 end of proof of Theorem 2.3	SlopeLimit	FrontSelection.slope_limit	Challenges/Transfer.lean	Solutions/Transfer.lean	comparators/Transfer.json
+Theorem 9.1	ConstantBranch	FrontSelection.theorem_9_1	Challenges/Record.lean	Solutions/Record.lean	comparators/Record.json
+(9.3), (9.5)	LinearDerivatives	FrontSelection.linear_derivatives	Challenges/Launch.lean	Solutions/Launch.lean	comparators/Launch.json
+Proposition 9.2	PairedRoots	FrontSelection.proposition_9_2	Challenges/Launch.lean	Solutions/Launch.lean	comparators/Launch.json
+Proposition 9.3	LaunchTests	FrontSelection.proposition_9_3	Challenges/Signs.lean	Solutions/Signs.lean	comparators/Signs.json
+(9.9), step example	PowerRamp	FrontSelection.power_ramp	Challenges/Power.lean	Solutions/Power.lean	comparators/Power.json
+Corollary 9.4	ThreeDepartures	FrontSelection.corollary_9_4	Challenges/ThreePaths.lean	Solutions/ThreePaths.lean	comparators/ThreePaths.json
+(10.1)–(10.2)	ExactNagumo	FrontSelection.exact_nagumo	Challenges/Nagumo.lean	Solutions/Nagumo.lean	comparators/Nagumo.json
+Theorem 10.1	NagumoPositions	FrontSelection.theorem_10_1	Challenges/Nagumo.lean	Solutions/Nagumo.lean	comparators/Nagumo.json
+§10.2 proof of Corollary 10.2	TailConversion	FrontSelection.tail_conversion	Challenges/Tail.lean	Solutions/Tail.lean	comparators/Tail.json
+Corollary 10.2	NagumoPersistence	FrontSelection.corollary_10_2	Challenges/Persistence.lean	Solutions/Persistence.lean	comparators/Persistence.json
+Appendix A before Proposition A.1	CubicBranch	FrontSelection.cubic_branch	Challenges/Noncubic.lean	Solutions/Noncubic.lean	comparators/Noncubic.json
+Proposition A.1	NoncubicConstruction	FrontSelection.proposition_A_1	Challenges/Noncubic.lean	Solutions/Noncubic.lean	comparators/Noncubic.json
+(A.3)–(A.4)	ShootingInverse	FrontSelection.shooting_inverse	Challenges/Shooting.lean	Solutions/Shooting.lean	comparators/Shooting.json
+(A.5), proof of Proposition A.1	ShootingContraction	FrontSelection.shooting_contraction	Challenges/Shooting.lean	Solutions/Shooting.lean	comparators/Shooting.json

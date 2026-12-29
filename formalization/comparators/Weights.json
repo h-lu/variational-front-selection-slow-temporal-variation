@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Weights",
+  "solution_module": "Solutions.Weights",
+  "theorem_names": [
+    "FrontSelection.tilt_estimate",
+    "FrontSelection.tilt_gap",
+    "FrontSelection.terminal_weight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

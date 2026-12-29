@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Tail",
+  "solution_module": "Solutions.Tail",
+  "theorem_names": [
+    "FrontSelection.tail_conversion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

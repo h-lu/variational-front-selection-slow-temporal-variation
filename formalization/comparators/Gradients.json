@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Gradients",
+  "solution_module": "Solutions.Gradients",
+  "theorem_names": [
+    "FrontSelection.kernel_gradient",
+    "FrontSelection.slope_identities",
+    "FrontSelection.lemma_4_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

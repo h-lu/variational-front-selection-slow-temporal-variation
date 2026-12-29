@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Record",
+  "solution_module": "Solutions.Record",
+  "theorem_names": [
+    "FrontSelection.theorem_9_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

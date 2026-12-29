@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenges.Bounds",
+  "solution_module": "Solutions.Bounds",
+  "theorem_names": [
+    "FrontSelection.lemma_5_2",
+    "FrontSelection.lemma_5_3",
+    "FrontSelection.sequence_bounds",
+    "FrontSelection.interior_filling"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

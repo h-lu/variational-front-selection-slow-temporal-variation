@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Inversion",
+  "solution_module": "Solutions.Inversion",
+  "theorem_names": [
+    "FrontSelection.inverse_equations",
+    "FrontSelection.inverse_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

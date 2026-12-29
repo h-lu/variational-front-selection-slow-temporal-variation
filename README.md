@@ -120,8 +120,16 @@ make reprint
 
 The reprint reuses the four verified CSV tables and regenerates the figures and PDF. `make paper` builds only the LaTeX. `make reproduce` includes the supplementary symbolic and numerical checks. `make rerun-pde` optionally reruns the full PDE experiments; it is not necessary for ordinary paper reproduction. The theory is established analytically; numerical tests concern the printed examples and figures.
 
+## Lean formalization
+
+[![Lean official verification](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/workflows/lean.yml/badge.svg)](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/workflows/lean.yml)
+
+The [Lean 4 formalization](formalization/) contains **69 locally verified theorem and support declarations** (24 numbered results and 45 supporting propositions), covering the PDE model and its variational front-selection conclusions. All proof-side targets are complete; 376 individual Lean kernel replays passed and independent Con-Ron accepted 57,748 declarations. The official mechanical verification is pending, with 36 comparator groups and all 69 targets.
+
+[Exact theorem map](formalization/theorem-map.tsv) · [Pinned Lean project](formalization/lakefile.toml) · [License scope](LICENSE-SCOPE.md)
+
 ## Citation and license
 
-Haibo Lu, *A variational law for front selection under slow temporal variation*, preprint, December 2026, 37 pages. The article, TeX, and original scholarly figures are [CC BY 4.0](LICENSE.md).
+Haibo Lu, *A variational law for front selection under slow temporal variation*, preprint, December 2026, 37 pages. The article, TeX, and original scholarly figures are [CC BY 4.0](PAPER-LICENSE.md).
 
 OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.

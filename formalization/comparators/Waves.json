@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Waves",
+  "solution_module": "Solutions.Waves",
+  "theorem_names": [
+    "FrontSelection.lemma_4_2",
+    "FrontSelection.reconstruction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Clock",
+  "solution_module": "Solutions.Clock",
+  "theorem_names": [
+    "FrontSelection.diffusion_clock"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

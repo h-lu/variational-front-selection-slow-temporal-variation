@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Cuts",
+  "solution_module": "Solutions.Cuts",
+  "theorem_names": [
+    "FrontSelection.cut_identity",
+    "FrontSelection.secant_bounds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

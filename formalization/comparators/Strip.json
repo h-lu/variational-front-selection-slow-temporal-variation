@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Strip",
+  "solution_module": "Solutions.Strip",
+  "theorem_names": [
+    "FrontSelection.lemma_8_1",
+    "FrontSelection.edge_slope",
+    "FrontSelection.lemma_8_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

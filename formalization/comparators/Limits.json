@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Limits",
+  "solution_module": "Solutions.Limits",
+  "theorem_names": [
+    "FrontSelection.single_cost_limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

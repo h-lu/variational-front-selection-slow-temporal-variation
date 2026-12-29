@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Geometry",
+  "solution_module": "Solutions.Geometry",
+  "theorem_names": [
+    "FrontSelection.lemma_3_2",
+    "FrontSelection.proposition_3_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Threshold",
+  "solution_module": "Solutions.Threshold",
+  "theorem_names": [
+    "FrontSelection.zero_rate",
+    "FrontSelection.gain_formula",
+    "FrontSelection.increasing_threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

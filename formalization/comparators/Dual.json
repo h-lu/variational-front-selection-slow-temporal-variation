@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Dual",
+  "solution_module": "Solutions.Dual",
+  "theorem_names": [
+    "FrontSelection.lemma_7_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

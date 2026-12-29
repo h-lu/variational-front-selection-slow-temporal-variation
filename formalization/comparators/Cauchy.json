@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenges.Cauchy",
+  "solution_module": "Solutions.Cauchy",
+  "theorem_names": [
+    "FrontSelection.cauchy_problem",
+    "FrontSelection.trace_recovery",
+    "FrontSelection.linear_propagation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

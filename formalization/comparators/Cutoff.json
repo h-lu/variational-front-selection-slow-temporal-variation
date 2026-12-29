@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Cutoff",
+  "solution_module": "Solutions.Cutoff",
+  "theorem_names": [
+    "FrontSelection.cost_at_one",
+    "FrontSelection.cutoff_decay"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

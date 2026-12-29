@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenges.Shooting",
+  "solution_module": "Solutions.Shooting",
+  "theorem_names": [
+    "FrontSelection.shooting_inverse",
+    "FrontSelection.shooting_contraction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
