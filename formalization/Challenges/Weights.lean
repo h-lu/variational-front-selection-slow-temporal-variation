@@ -30,12 +30,30 @@ namespace FrontSelection
 
 /-- A scalar function on the whole real line. -/
 abbrev Scalar := ℝ → ℝ
+/-- The slow coefficient g, with arguments slow time and amplitude. -/
+abbrev Medium := ℝ → Scalar
 /-- A physical solution u(t,x), time first. -/
 abbrev Field := ℝ → Scalar
 /-- Costs on the nonnegative half-line, with actual extended values. -/
 abbrev Cost := ℝ → EReal
+/-- The amplitude interval. -/
+def unitI : Set ℝ := Icc 0 1
+/-- Linear growth at zero amplitude. -/
+def growth (g : Medium) (s : ℝ) := g s 0
 /-- Cumulative growth A, evaluated even across zero-growth intervals. -/
 def primitive (a : Scalar) (s : ℝ) := ∫ v in (0 : ℝ)..s, a v
+/-- Derivatives on the amplitude interval, including its one-sided endpoint jets. -/
+def jet (j : ℕ) (v : Scalar) (x : ℝ) := iteratedDerivWithin j v unitI x
+/-- (2.2). The same Hölder constant works for orders zero through two.
+At exponent one this is the Lipschitz bound. -/
+def Admissible (S : ℝ) (g : Medium) : Prop :=
+  0 < S ∧
+  (∀ s ∈ Icc 0 S, ContDiffOn ℝ 2 (g s) unitI ∧
+    (∀ u ∈ Ioc (0 : ℝ) 1, 0 < g s u) ∧ 0 ≤ growth g s ∧
+    (growth g s = 0 → 0 < derivWithin (g s) unitI 0)) ∧
+  ∃ ζ ∈ Ioc (0 : ℝ) 1, ∃ C > (0 : ℝ), ∀ s ∈ Icc 0 S, ∀ r ∈ Icc 0 S,
+    ∀ j : ℕ, j ≤ 2 → ∀ u ∈ unitI,
+      |jet j (g s) u - jet j (g r) u| ≤ C * |s - r| ^ ζ
 /-- The line heat kernel for diffusion coefficient one. Only positive lags
 occur inside the open time integrals. -/
 def kernel (t z : ℝ) : ℝ :=

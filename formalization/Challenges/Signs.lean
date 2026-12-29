@@ -32,6 +32,8 @@ namespace FrontSelection
 abbrev Scalar := ℝ → ℝ
 /-- The slow coefficient g, with arguments slow time and amplitude. -/
 abbrev Medium := ℝ → Scalar
+/-- A physical solution u(t,x), time first. -/
+abbrev Field := ℝ → Scalar
 /-- Costs on the nonnegative half-line, with actual extended values. -/
 abbrev Cost := ℝ → EReal
 /-- The amplitude interval. -/
@@ -54,6 +56,19 @@ def Admissible (S : ℝ) (g : Medium) : Prop :=
   ∃ ζ ∈ Ioc (0 : ℝ) 1, ∃ C > (0 : ℝ), ∀ s ∈ Icc 0 S, ∀ r ∈ Icc 0 S,
     ∀ j : ℕ, j ≤ 2 → ∀ u ∈ unitI,
       |jet j (g s) u - jet j (g r) u| ≤ C * |s - r| ^ ζ
+/-- Spatial derivative of a physical field. -/
+def dx (u : Field) (t x : ℝ) := deriv (u t) x
+/-- Spatial second derivative of a physical field. -/
+def dxx (u : Field) (t x : ℝ) := deriv (dx u t) x
+/-- Classical regularity and the pointwise PDE on the positive-time strip.
+At the last time the time derivative is from the left. -/
+def ClassicalPDE (S T : ℝ) (g : Medium) (u : Field) : Prop :=
+  let I := Ioc 0 (S*T)
+  let rhs := fun t x => dxx u t x + reaction g (t/T) (u t x)
+  (∀ w ∈ ({u, dx u, dxx u, rhs} : Set Field),
+    ContinuousOn (Function.uncurry w) (I ×ˢ univ)) ∧
+  ∀ t ∈ I, ContDiff ℝ 2 (u t) ∧
+    ∀ x, HasDerivWithinAt (fun r => u r x) (rhs t x) I t
 /-- Infinite cost for a positive start. -/
 def stepCost (l : ℝ) : EReal := if 0 < l then ⊤ else 0
 /-- The normalized ODE and both limits at infinity in (2.6). -/

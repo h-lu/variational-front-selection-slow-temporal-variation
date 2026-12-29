@@ -54,6 +54,10 @@ def Admissible (S : ℝ) (g : Medium) : Prop :=
   ∃ ζ ∈ Ioc (0 : ℝ) 1, ∃ C > (0 : ℝ), ∀ s ∈ Icc 0 S, ∀ r ∈ Icc 0 S,
     ∀ j : ℕ, j ≤ 2 → ∀ u ∈ unitI,
       |jet j (g s) u - jet j (g r) u| ≤ C * |s - r| ^ ζ
+/-- The line heat kernel for diffusion coefficient one. Only positive lags
+occur inside the open time integrals. -/
+def kernel (t z : ℝ) : ℝ :=
+  Real.exp (-(z ^ 2) / (4 * t)) / Real.sqrt (4 * Real.pi * t)
 /-- Infinite cost for a positive start. -/
 def stepCost (l : ℝ) : EReal := if 0 < l then ⊤ else 0
 /-- The normalized ODE and both limits at infinity in (2.6). -/

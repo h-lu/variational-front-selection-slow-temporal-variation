@@ -56,10 +56,23 @@ def Admissible (S : ℝ) (g : Medium) : Prop :=
   ∃ ζ ∈ Ioc (0 : ℝ) 1, ∃ C > (0 : ℝ), ∀ s ∈ Icc 0 S, ∀ r ∈ Icc 0 S,
     ∀ j : ℕ, j ≤ 2 → ∀ u ∈ unitI,
       |jet j (g s) u - jet j (g r) u| ≤ C * |s - r| ^ ζ
+/-- The line heat kernel for diffusion coefficient one. Only positive lags
+occur inside the open time integrals. -/
+def kernel (t z : ℝ) : ℝ :=
+  Real.exp (-(z ^ 2) / (4 * t)) / Real.sqrt (4 * Real.pi * t)
 /-- Spatial derivative of a physical field. -/
 def dx (u : Field) (t x : ℝ) := deriv (u t) x
 /-- Spatial second derivative of a physical field. -/
 def dxx (u : Field) (t x : ℝ) := deriv (dx u t) x
+/-- Classical regularity and the pointwise PDE on the positive-time strip.
+At the last time the time derivative is from the left. -/
+def ClassicalPDE (S T : ℝ) (g : Medium) (u : Field) : Prop :=
+  let I := Ioc 0 (S*T)
+  let rhs := fun t x => dxx u t x + reaction g (t/T) (u t x)
+  (∀ w ∈ ({u, dx u, dxx u, rhs} : Set Field),
+    ContinuousOn (Function.uncurry w) (I ×ˢ univ)) ∧
+  ∀ t ∈ I, ContDiff ℝ 2 (u t) ∧
+    ∀ x, HasDerivWithinAt (fun r => u r x) (rhs t x) I t
 /-- A cost in the sense of Definition 2.1. -/
 def IsCost (H : Cost) : Prop := H 0 = 0 ∧ ∀ l > (0 : ℝ), 0 ≤ H l
 /-- The alternative in (2.5), with a specified positive lower slope.

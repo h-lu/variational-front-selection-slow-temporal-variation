@@ -295,6 +295,9 @@ def RapidPair (a b : ℝ) (h : Scalar) (pair : ℝ × Scalar) : Prop :=
   0 < B ∧ SlopeODE (perturbed a B h) 0 (b+a/b) P ∧
     |2*B^2/b^2 - 2| ≤ 3/100 ∧
     ∀ y : ℝ, |correction b P y| ≤ 3/100 ∧ P y = b * (1 + logistic y * correction b P y)
+/-- Density μ in the bounded inverse of Appendix A. -/
+def betaDensity (γ y : ℝ) :=
+  (logistic y)^γ * (1 - logistic y)^(5-γ)
 /-- The step motion as an actual PDE limit on a finite window, including
 uniform position down to every positive time and the interior wave conclusion. -/
 def StepExperiment (S : ℝ) (g : Medium) : Prop :=

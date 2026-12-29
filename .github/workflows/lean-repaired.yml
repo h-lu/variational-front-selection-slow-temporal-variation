@@ -1,0 +1,57 @@
+name: Lean official mechanical verification (repaired groups)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - config: formalization/comparators/Core.json
+            metadata: formalization/metadata/Core/formalization.yaml
+            request: vf0320261229
+          - config: formalization/comparators/Cuts.json
+            metadata: formalization/metadata/Cuts/formalization.yaml
+            request: vf0620261229
+          - config: formalization/comparators/Geometry.json
+            metadata: formalization/metadata/Geometry/formalization.yaml
+            request: vf1120261229
+          - config: formalization/comparators/Launch.json
+            metadata: formalization/metadata/Launch/formalization.yaml
+            request: vf1520261229
+          - config: formalization/comparators/Majorants.json
+            metadata: formalization/metadata/Majorants/formalization.yaml
+            request: vf1720261229
+          - config: formalization/comparators/Noncubic.json
+            metadata: formalization/metadata/Noncubic/formalization.yaml
+            request: vf1920261229
+          - config: formalization/comparators/Persistence.json
+            metadata: formalization/metadata/Persistence/formalization.yaml
+            request: vf2020261229
+          - config: formalization/comparators/Shooting.json
+            metadata: formalization/metadata/Shooting/formalization.yaml
+            request: vf2520261229
+          - config: formalization/comparators/Signs.json
+            metadata: formalization/metadata/Signs/formalization.yaml
+            request: vf2620261229
+          - config: formalization/comparators/Tail.json
+            metadata: formalization/metadata/Tail/formalization.yaml
+            request: vf2920261229
+          - config: formalization/comparators/ThreePaths.json
+            metadata: formalization/metadata/ThreePaths/formalization.yaml
+            request: vf3020261229
+          - config: formalization/comparators/Weights.json
+            metadata: formalization/metadata/Weights/formalization.yaml
+            request: vf3520261229
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}
