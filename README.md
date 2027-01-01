@@ -1,5 +1,9 @@
 # A variational law for front selection under slow temporal variation
 
+[![Lean official verification: 69/69](https://img.shields.io/badge/Lean%20official%20verification-69%2F69-brightgreen)](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52459227655)
+
+**Formalization scope:** All 69 selected targets (24 numbered results and 45 supporting propositions) passed across the accepted groups of the initial and repaired official runs. See the paper-to-theorem map; the limsup scope is preserved. [initial partial run](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52438052043) · [official run 2](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52459227655).
+
 **Haibo Lu · Shanghai Institute of Technology** · 27 December 2026
 
 [**Read the article (PDF, 37 pages)**](Front-selection-illustrated.pdf) · [LaTeX source](paper/main.tex) · [Expanded reading source](reading/reading-copy.tex) · [Reproducibility archive](artifacts/front-selection-reproducibility.zip) · [Checksums](SHA256SUMS) · [Zenodo archive (DOI: 10.5281/zenodo.25675919)](https://doi.org/10.5281/zenodo.25675919) · [Hexagon 2612.09040v1](https://hexagonmath.org/2612.09040v1)
@@ -122,7 +126,7 @@ The reprint reuses the four verified CSV tables and regenerates the figures and 
 
 ## Lean formalization
 
-[![Lean official verification: 69/69](https://img.shields.io/badge/Lean%20official%20verification-69%2F69-brightgreen)](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52459227655)
+
 
 The [Lean 4 formalization](formalization/) contains **69 locally verified theorem and support declarations** (24 numbered results and 45 supporting propositions), covering the PDE model and its variational front-selection conclusions. All proof-side targets are complete; 376 individual Lean kernel replays passed and independent Con-Ron accepted 57,748 declarations. All **69 targets have passed official mechanical verification** in 36 groups: [24 groups / 48 targets](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52438052043) at the original source commit, and the [12 repaired comparator groups / 21 targets](https://github.com/h-lu/variational-front-selection-slow-temporal-variation/actions/runs/52459227655) at the repaired source commit. The original proof sources and paper are unchanged. Both independent kernels (Con-Ron and NanoDa) accepted all 36 verified groups; no registry registration is claimed.
 
